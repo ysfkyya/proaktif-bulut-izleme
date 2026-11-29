@@ -4,14 +4,14 @@
 > Yetkili görev tanımı: `yönergeler.md`. Resmî konu: `Tez Konusu Bildirimi Formu.docx`.
 
 ## Şu anki durum
-- **Aşama:** Aşama 2 (Bileşen 1: özellik seçimi + model × k). 480/480 deney TAMAM; taban çizgilerinden 2 SARIMA işi düzeltme sonrası yeniden koşuyor.
+- **Aşama:** Aşama 2 (Bileşen 1: özellik seçimi + model × k). 480/480 deney ve 18/18 taban çizgisi TAMAM; arka planda koşu yok.
 - **Sıradaki adım:** SARIMA bitince sonuçların toplanması (tablo, grafik, en iyi model/k), tezin Özellik Seçimi taslağı, ardından B kısmı (RSF/Cox).
 - **Onay bekleyen:** — (koşu bitince Aşama 2 raporu sunulacak). Push edilmemiş commit'ler var (`! git push origin main`).
 
 ## Arka plan koşuları (kullanıcı "devam edelim" deyince ÖNCE buraya bak)
 - Durum komutu: `make durum` (= `.venv/bin/python -m cloudmon.durum`) — biten/toplam, kalan süre, hata sayısı.
 - Aşama 2 deneyleri: `nohup setsid .venv/bin/python -m cloudmon.asama2 deney --isler 8` (2026-11-29 11:3x başlatıldı); çıktı `logs/asama2_deney.out`, kayıt `logs/asama2.log`, biten iş işaretleri `logs/asama2/*.done`, sonuçlar `results/asama2/runs/*.json`. Yarıda kalırsa aynı komut kaldığı yerden devam eder.
-- Taban çizgileri: 16/18 tamam; ıraksama düzeltmesi sonrası sarima__memory ve sarima__vcpu yeniden koşuyor (2026-11-29, `nohup nice -n 10 .venv/bin/python -m cloudmon.taban > logs/taban.log`; eski dosyalar `results/asama2/taban_eski/`) → iş başına `results/asama2/taban/*.json` (18 iş, kaldığı yerden devam), birleşik `results/asama2/taban.json`. ETS/SARIMA her başlangıçta yeniden kestirildiği için ~1,5 saat. İlk koşu 89 dk sonra SARIMA/ETS "LU decomposition error" ile çökmüş, hiçbir sonuç yazılmamıştı.
+- Taban çizgileri: 18/18 TAMAM (düzeltme sonrası SARIMA: vCPU 0,771 / bellek 1,525 / disk 0,702, başarısız kestirim 2/2/0) (2026-11-29, `nohup nice -n 10 .venv/bin/python -m cloudmon.taban > logs/taban.log`; eski dosyalar `results/asama2/taban_eski/`) → iş başına `results/asama2/taban/*.json` (18 iş, kaldığı yerden devam), birleşik `results/asama2/taban.json`. ETS/SARIMA her başlangıçta yeniden kestirildiği için ~1,5 saat. İlk koşu 89 dk sonra SARIMA/ETS "LU decomposition error" ile çökmüş, hiçbir sonuç yazılmamıştı.
 - Seçim önbelleği tamam: `results/asama2/secim/*.json` (24 dosya).
 
 ## Tez kimliği
