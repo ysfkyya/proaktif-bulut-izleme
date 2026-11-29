@@ -5,20 +5,29 @@
 
 ## Şu anki durum
 - **Aşama:** Aşama 0 (veri denetimi) TAMAMLANDI — rapor `results/denetim_raporu.md`.
-- **Sıradaki adım:** Hipotezlerin (H0/H1) deneylerden önce yazılması → Aşama 1 (log ayrıştırma + özellikler).
-- **Onay bekleyen:** — (Aşama 0 onaylandı, açık sorulara Claude karar verdi; hipotezler yazılıyor).
+- **Sıradaki adım:** Aşama 1 — log ayrıştırma (Drain) ve özellik üretimi (yönergeler §5).
+- **Onay bekleyen:** Hipotezlerin onayı (aşağıda) + `git push origin main` (izin denetimi engelledi; kullanıcı `! git push origin main` ile gönderecek).
 
 ## Tez kimliği
 - Başlık (formda onaylı): "Bulut Platformlarında Log ve Metrik Korelasyonuna Dayalı Yapay Zekâ Destekli Proaktif Sağlık ve Kapasite Yönetimi"
 - Formdaki iki problem: (1) kapasite tükenme zamanının tahmini, (2) log–metrik korelasyonu ile bozulma/hata artışının önceden tespiti; + SHAP açıklanabilirlik + operasyonel öneri.
 - Yönergelerdeki karşılığı: S1 (TTT), S2 (log ablasyonu), S3 (arıza öngörüsü), S4 (LLM öneri).
 
+## Tezin üç ana bileşeni ↔ yönergelerdeki aşamalar
+Kullanıcının tez tasarımı üç bileşenden oluşur; "Aşama" numaraları yönergelerdeki iş adımlarıdır (karışmasın diye ayrı adlandırılır).
+| Bileşen | Soru | Yönergeler aşamaları |
+|---|---|---|
+| ortak hazırlık | — | Aşama 0 (veri denetimi), Aşama 1 (log ayrıştırma + metrik/log özellik üretimi) |
+| **Bileşen 1 — Kapasite tahmini (eşiğe kalan gün)** | S1, S2 | Aşama 2 (özellik + model seçimi), Aşama 3 (TTT, ablasyon, SHAP) |
+| **Bileşen 2 — Loglardan arıza/hata öngörüsü (erken uyarı)** | S3 | Aşama 4 (anomali + sonraki H saatte arıza sınıflandırması) |
+| **Bileşen 3 — LLM ile proaktif öneri** | S4 | Aşama 5 (Bileşen 1–2 çıktıları → LLM → öneriler; kural motoruyla kıyas) |
+
 ## Adım planı (yönergeler §4–§12)
 | # | Aşama | Çıktı | Durum |
 |---|---|---|---|
 | H | Hazırlık: proje iskeleti, ortam (venv, lock), git, DURUM.md | çalışan ortam | tamam |
 | 0 | Veri denetimi | tanımlayıcı tablolar, genel bakış şekilleri, denetim raporu | tamam |
-| H0/H1 | Hipotezlerin deneyden ÖNCE yazılması (S1–S4) | bu dosyada "Hipotezler" | — |
+| H0/H1 | Hipotezlerin deneyden ÖNCE yazılması (S1–S4) | bu dosyada "Hipotezler" | yazıldı (onay bekliyor) |
 | 1 | Log ayrıştırma (Drain+regex) ve özellik üretimi | saatlik özellik matrisi, eşleşmeme oranı | — |
 | 2 | Özellik seçimi + model × k karşılaştırması | CSV/JSON, tablo, grafik | — |
 | 3 | ANA: Eşiğe kalan süre (TTT) [S1, S2] | TTT sonuçları, ablasyon, SHAP | — |
@@ -30,8 +39,57 @@
 | 8 | Özet/Abstract (en son), kontrol listesi denetimi | — | — |
 | 9 | (important.md) makale + ~100 slaytlık sunum | — | sonra |
 
-## Hipotezler (deneylerden önce yazılacak)
-_(Aşama 0 sonrasında, Aşama 1'den önce doldurulacak)_
+## Hipotezler (deneylerden ÖNCE yazıldı: 2026-11-29, Aşama 0 sonrası, hiçbir model çalıştırılmadan)
+Genel: anlamlılık düzeyi α = 0,05; üç kaynak (vCPU, bellek, disk) için yapılan testlerde Holm düzeltmesi.
+Ardışık başlangıçların hataları otokorelasyonlu olduğundan fark testleri blok bootstrap (blok = 30 gün,
+2000 yineleme, seed 42) ile yapılır; ufuk bazlı karşılaştırmalarda Diebold–Mariano (HLN). Yanıt kuralı her
+soru için aşağıdadır; sonuç ne çıkarsa çıksın "evet / hayır / kısmen" olarak yazılır.
+
+### S1 — Eşiğe kalan süre (TTT), basit trendden daha doğru ve güvenilir mi?
+- Tanım: günlük MAKSİMUM kullanım; gerçek TTT = mutlak kullanımın, başlangıçtaki kurulu kapasite × eşiği ilk aştığı güne kadar geçen gün (≤ 90); aşılmazsa sansürlü.
+- Karşılaştırma: doğrulamada seçilen TEK model vs en iyi basit trend taban çizgisi (doğrusal ya da Theil–Sen; hangisinin "en iyi" olduğu da doğrulamada belirlenir).
+- H0: Modelin TTT mutlak hata ortalaması (MAE, gün) taban çizgisininkinden küçük değildir.
+- H1: Modelin TTT MAE'si taban çizgisininkinden küçüktür (tek yönlü, blok bootstrap güven aralığının üst sınırı < 0).
+- Güvenilirlik ölçütü (önceden belirlendi): %80 aralığın ampirik kapsamı ile 0,80 arasındaki mutlak fark taban çizgisininkinden küçük ve geç tahmin oranı taban çizgisininkinden yüksek değil.
+- Değerlendirme kümesi: tüm zaman çizgisinde kayan başlangıçlı geriye dönük test (sansürsüz başlangıçlar MAE; sansürlüler C-index) + sabit test dönemi ayrıca.
+- Yanıt: evet = doğruluk H1 kabul + güvenilirlik ölçütü sağlandı (en az iki kaynakta, diğerinde kötüleşme yok); kısmen = yalnız biri ya da yalnız bazı kaynaklarda; hayır = hiçbiri.
+- Önceden bilinen sınırlılık: test döneminde bellek/disk aşımı yok, vCPU yalnız 1 gün → sabit testte TTT çoğunlukla sansürlü; S1'in ana kanıtı kayan başlangıçlı testtir.
+
+### S2 — Log özellikleri metrik tabanlı tahmine anlamlı katkı sağlar mı? (ablasyon)
+- Koşullar: yalnız metrik vs metrik+log; AYNI model ailesi, AYNI seçim protokolü (k ∈ {25, 50, 100, tümü}, aynı arama bütçesi).
+- H0: Metrik+log koşulunun hatası yalnız metrik koşulununkinden küçük değildir.
+- H1: Metrik+log koşulunun hatası daha küçüktür.
+- Testler: kullanım tahmininde 1, 7, 30 gün ufuklarında DM (HLN, tek yönlü); TTT MAE farkı için blok bootstrap.
+- Yanıt: evet = en az iki kaynakta TTT MAE'de anlamlı iyileşme ya da en az iki ufukta anlamlı DM; kısmen = tek kaynak/ufukta anlamlı; hayır = hiçbirinde. Ek kanıt: seçilen özellikler içindeki log payı ve SHAP payı (yorum için, karar ölçütü değil).
+
+### S3 — Ham loglardan, kabul edilebilir yanlış alarmla arıza öncesi erken uyarı kurulabilir mi?
+- Hedef olaylar: events.csv incident + degradation (71; eğitim 44 / doğrulama 17 / test 10). Bakım ve değişiklikler hedef değildir. capacity_exhaustion dahil; onsuz sonuç duyarlılık analizi olarak ayrıca raporlanır.
+- Ana ufuk H = 24 saat (6 ve 72 saat ikincil). Bir olay, başlangıcından önceki H saat içinde (başlangıçtan önce) en az bir uyarı varsa "önceden yakalanmış" sayılır.
+- Kabul edilebilir yanlış alarm (önceden belirlendi): günde en çok 1 yanlış alarm epizodu (ardışık uyarı saatleri tek epizot sayılır).
+- H0: Modelin olay düzeyi PR-AUC değeri robust z-skor (medyan–MAD) taban çizgisininkinden büyük değildir ve yanlış alarm ≤ 1/gün koşulunda olay düzeyi duyarlılık (recall) < 0,5'tir.
+- H1: Yanlış alarm ≤ 1/gün koşulunda olay düzeyi recall ≥ 0,5, medyan öncül süre ≥ 1 saat ve PR-AUC taban çizgisinden yüksek (olaylar üzerinde bootstrap).
+- Eşik ve hiperparametre eğitim+doğrulamada; test bir kez.
+- Yanıt: evet = H1'in üç koşulu; kısmen = recall ≥ 0,5 ancak yanlış alarm ya da öncül süre koşulu sağlanmıyor, ya da yalnız bazı olay türlerinde; hayır = recall < 0,5.
+- Önceden bilinen sınırlılık: test döneminde yalnız 10 olay → güven aralıkları geniş olacak.
+
+### S4 — LLM, olgulara dayalı, önceliklendirilmiş, uygulanabilir öneri üretebilir mi; kural motorundan yararlı mı?
+- Olgu tutarlılığı: önerideki her sayı/bileşen/tarih girdi JSON'unda var mı (otomatik). H1a: uydurma oranı ≤ %5.
+- Kararlılık: sıcaklık 0'da 5 tekrar; öneri başlıklarının ortalama Jaccard benzerliği ≥ 0,8 (H1b).
+- Yararlılık: kural motorunun önerilerini kapsama oranı ≥ 0,8 VE kural motorunda olmayan, olgu tutarlı ek öneri ≥ 1 (senaryo başına ortalama) (H1c). Ayrıca kör ikili karşılaştırma (doğruluk, öncelik, uygulanabilirlik ölçeği) ikincil olarak raporlanır.
+- H0: H1a–H1c'den en az biri sağlanmaz.
+- Yanıt: evet = H1a, H1b, H1c; kısmen = H1a sağlanıyor ama H1b ya da H1c sağlanmıyor; hayır = H1a sağlanmıyor (uydurma > %5).
+
+### Model seçimi için önceden belirlenen birincil doğrulama metrikleri (Aşama 2–4)
+- Kullanım/TTT modelleri: doğrulama dönemindeki başlangıçlardan, hedefi yine doğrulama içinde kalan ufuklarda
+  (h ∈ {1, 7, 14, 30} gün) günlük maks. kullanılan miktar tahmininin ortalama MASE değeri (üç kaynak ayrı; ortak
+  model ailesi gerekirse üç kaynağın ortalaması). Gerekçe: doğrulamada az sayıda eşik aşımı var, TTT MAE tek başına
+  kararsız olur; TTT doğrulama MAE'si (gerçek TTT doğrulama sonunda sansürlenerek, teste bakılmadan) ikincil.
+- Arıza öngörüsü: doğrulamada saatlik PR-AUC; uyarı eşiği, yanlış alarm ≤ 1/gün koşulunda olay düzeyi F1'i
+  en büyükleyen değer olarak doğrulamada seçilir.
+
+## Tez yazım notları (kullanıcı istekleri)
+- Özelliklerin NASIL ve NEDEN oluştuğu Malzeme ve Yöntem'de açık, sade, örnekli anlatılacak: 15 ham metrik → günlük toplama → dönüşümler (gecikme, kayan ortalama/std, eğim) tek metrik örneği (memory_used_gb → 12 özellik) üzerinden tablo ile; log özellikleri Drain şablonu örneğiyle; grup bazında sayı tablosu (eleme öncesi/sonrası).
+- Özellik seçimi adım adım ve ayrıntılı anlatılacak: korelasyon elemesi, filtre (Pearson, MI), gömülü (Lasso, ağaç önemi), k ∈ {25, 50, 100, tümü}, yalnız eğitim verisinde seçim (sızıntı kuralı), akış şeması ile.
 
 ## Açık sorunlar / riskler
 1. **Test döneminde eşik aşımı yok (çözüm kararlaştırıldı):** Eski 90/88/85 eşiklerinde bellek ve disk hiç aşılmıyordu. Yeni olay-temelli 85/80/75 eşiklerinde de test döneminde (genişletmeler sonrası; test maks: vCPU %86,3 saatlik, bellek %77,9, disk %68,7) aşım neredeyse yok. Çözüm: S1 kayan başlangıçlı geriye dönük testle tüm zaman çizgisinde değerlendirilir + sabit test ayrıca raporlanır. Eşik seçimi ve aşım sayıları Malzeme ve Yöntem'de yazılır.
@@ -70,6 +128,13 @@ _(Aşama 0 sonrasında, Aşama 1'den önce doldurulacak)_
 | 2026-11-29 | **TTT günlük MAKSİMUM kullanım üzerinden tanımlanır** (saatlik → günlük maks.) | Kapasite tükenmesi gün içi tepede yaşanır (CAP olaylarında vCPU %86–98,5 saatlik tepe); vCPU günlük ortalamada eşiğe hiç ulaşmıyor → ortalama S1'i vCPU için test edilemez kılar ve riski olduğundan düşük gösterir; p95 ek bir seçim parametresi getirir, maks. operasyonel olarak en yorumlanabilir olanı. Günlük ortalama yalnız duyarlılık analizi olarak raporlanabilir. |
 | 2026-11-29 | **Zaman damgaları Türkiye yerel saati (UTC+3, sabit ofset) kabul edilir** | Dosyalarda ofset yok; Avrupa yaz saati geçişlerinde tekrar/boşluk yok (Türkiye 2016'dan beri sabit UTC+3); API yükü 11:00'de tepe, 04:00'te dip — iş saatleri örüntüsü. Metrik, log ve olaylar aynı saat ekseninde olduğundan göreli analizler etkilenmez; yalnız "saat" takvim özelliğinin yorumu bu varsayıma bağlıdır → Sınırlılıklar. |
 | 2026-11-29 | **Sipariş kayıtlarındaki "RAM allocation" Placement ayırma oranı olarak yorumlanır; modelde kullanılmaz** | Metrik belleğinden sistematik ~7 pp yüksek (3 kayıtta da); OpenStack'te ayrılmış (allocated) RAM, örneklerin istediği bellek + host rezervidir ve gerçek kullanımdan yüksektir. Eşikler yalnız metriklerden türetildiği için sonuçları etkilemez; tezde varsayım olarak belirtilir. |
+| 2026-11-29 | Hipotezler ve karar ölçütleri deneylerden önce sabitlendi (bkz. "Hipotezler") | Yönergeler §2: sonuca göre ölçüt ayarlanmasını önlemek |
+| 2026-11-29 | Kullanım/TTT model seçiminde birincil metrik: doğrulamada h ∈ {1,7,14,30} ortalama MASE | Doğrulamada az eşik aşımı → TTT MAE kararsız; hedefler doğrulama içinde kalır, teste bakılmaz |
+| 2026-11-29 | S3 kabul edilebilir yanlış alarm: ≤ 1 epizot/gün; ana ufuk 24 s | Önceden sabit operasyonel ölçüt; 6/72 s ikincil |
+| 2026-11-29 | Geniş aday özellik havuzu (≈600: metrik ≈290 + kapasite ≈9 + takvim ≈6 + log ≈300; gerçek sayı Aşama 1'de) | Kullanıcı öneriye bıraktı; özellik seçiminin etkisini (Top-25/50/100/tümü) göstermek için geniş havuz gerekli; |r|>0,95 eleme ve seçim zorunlu (n≈250 satır < p) |
+| 2026-11-29 | Kullanım modellerinde hedef: h gün sonraki kullanılan miktar − bugünkü miktar (birim vCPU/GB/TB); tahmin bugünkü değere eklenerek miktara döner | Bellek/disk kullanımı doğrulama/testte eğitim aralığının üstünde; ağaç modelleri düzey tahmininde aralık dışına çıkamaz |
+| 2026-11-29 | Çok ufuk (1–90 gün): Ridge/Lasso her ufka ayrı; ağaç modelleri ufku özellik olarak alan tek model | 90 ayrı ağaç modeli × k × yöntem × kaynak hesaplama olarak ağır; ara ufuk enterpolasyonu kesişim gününü kaydırır |
+| 2026-11-29 | Model seçimi akışı: Aşama 2'de dolaylı modeller (Ridge, Lasso, LightGBM, XGBoost, CatBoost) × k × seçim yöntemi doğrulama MASE ile → tek model; Aşama 3'te bu modelle TTT + taban çizgileriyle karşılaştırma. RSF/Cox doğrudan TTT yaklaşımı olarak aynı havuz/seçimle ayrıca kurulur, doğrulamada C-index ile ayarlanır, S1'de tamamlayıcı karşılaştırma olarak raporlanır | Doğrudan modeller kullanım tahmini üretmez, MASE ile kıyaslanamaz; doğrulamada az aşım olduğundan TTT MAE ile seçim kararsız |
 | 2026-11-29 | Kapasite değişimleri metriklerden basamak olarak saptanır; 14 gün içinde geri dönen düşüşler "geçici" (host arızası) | Tüm geçici düşüşler compute_host_failure olaylarıyla eşleşti; kalıcı olanlar CHG-002/009/011 ve iki disk genişlemesi |
 
 ## Tamamlanan işler
