@@ -6,11 +6,13 @@
 .DEFAULT_GOAL := help
 PY := .venv/bin/python
 
-.PHONY: help setup test all tez audit logparse features
+.PHONY: help setup test all tez audit logparse features asama2 durum
 
 help:
 	@echo "make setup  -> .venv kur, requirements-lock.txt'den bağımlılıkları yükle"
 	@echo "make test   -> birim testleri"
+	@echo "make asama2 -> Aşama 2: özellik seçimi + model × k (uzun; arka planda)"
+	@echo "make durum  -> arka plan koşularının durumu"
 	@echo "make audit  -> Aşama 0: veri denetimi (results/denetim_raporu.md)"
 	@echo "make features -> Aşama 1: Drain log ayrıştırma + özellik havuzları (results/asama1_raporu.md)"
 	@echo "make all    -> tüm hat (aşamalar eklendikçe genişler)"
@@ -25,7 +27,7 @@ setup:
 test:
 	$(PY) -m pytest -q
 
-all: audit features
+all: audit features asama2
 
 audit:
 	$(PY) -m cloudmon.audit
@@ -40,3 +42,11 @@ features: logparse
 
 tez:
 	$(MAKE) -C kou-fbe-latex-tez all
+
+asama2:
+	$(PY) -m cloudmon.asama2 secim
+	$(PY) -m cloudmon.asama2 deney
+	$(PY) -m cloudmon.asama2 taban
+
+durum:
+	$(PY) -m cloudmon.durum

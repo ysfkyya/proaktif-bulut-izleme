@@ -4,9 +4,15 @@
 > Yetkili görev tanımı: `yönergeler.md`. Resmî konu: `Tez Konusu Bildirimi Formu.docx`.
 
 ## Şu anki durum
-- **Aşama:** Aşama 1 (ortak hazırlık: Drain log ayrıştırma + özellik üretimi) TAMAMLANDI — rapor `results/asama1_raporu.md`.
-- **Sıradaki adım:** Aşama 2 (Bileşen 1) — özellik seçimi + model × k karşılaştırması (yönergeler §6–7).
-- **Onay bekleyen:** Aşama 1 raporunun onayı; commit + `git push origin main` (push'u kullanıcı yapar).
+- **Aşama:** Aşama 2 (Bileşen 1: özellik seçimi + model × k) ÇALIŞIYOR (arka planda).
+- **Sıradaki adım:** Koşu bitince sonuçların toplanması (tablo, grafik, en iyi model/k), tezin Özellik Seçimi taslağı, ardından B kısmı (RSF/Cox).
+- **Onay bekleyen:** — (koşu bitince Aşama 2 raporu sunulacak). Push edilmemiş commit'ler var (`! git push origin main`).
+
+## Arka plan koşuları (kullanıcı "devam edelim" deyince ÖNCE buraya bak)
+- Durum komutu: `make durum` (= `.venv/bin/python -m cloudmon.durum`) — biten/toplam, kalan süre, hata sayısı.
+- Aşama 2 deneyleri: `nohup setsid .venv/bin/python -m cloudmon.asama2 deney --isler 8` (2026-11-29 11:3x başlatıldı); çıktı `logs/asama2_deney.out`, kayıt `logs/asama2.log`, biten iş işaretleri `logs/asama2/*.done`, sonuçlar `results/asama2/runs/*.json`. Yarıda kalırsa aynı komut kaldığı yerden devam eder.
+- Taban çizgileri: `.venv/bin/python -m cloudmon.taban` → `results/asama2/taban.json` (ETS/SARIMA her başlangıçta yeniden kestirildiği için ~10–20 dk).
+- Seçim önbelleği tamam: `results/asama2/secim/*.json` (24 dosya).
 
 ## Tez kimliği
 - Başlık (formda onaylı): "Bulut Platformlarında Log ve Metrik Korelasyonuna Dayalı Yapay Zekâ Destekli Proaktif Sağlık ve Kapasite Yönetimi"
@@ -29,7 +35,7 @@ Kullanıcının tez tasarımı üç bileşenden oluşur; "Aşama" numaraları y�
 | 0 | Veri denetimi | tanımlayıcı tablolar, genel bakış şekilleri, denetim raporu | tamam |
 | H0/H1 | Hipotezlerin deneyden ÖNCE yazılması (S1–S4) | bu dosyada "Hipotezler" | tamam (onaylandı) |
 | 1 | Log ayrıştırma (Drain+regex) ve özellik üretimi | saatlik özellik matrisi, eşleşmeme oranı | tamam (onay bekliyor) |
-| 2 | Özellik seçimi + model × k karşılaştırması | CSV/JSON, tablo, grafik | — |
+| 2 | Özellik seçimi + model × k karşılaştırması | CSV/JSON, tablo, grafik | çalışıyor (arka plan) |
 | 3 | ANA: Eşiğe kalan süre (TTT) [S1, S2] | TTT sonuçları, ablasyon, SHAP | — |
 | 3b | (isteğe bağlı) 24 saatlik kısa vadeli tahmin | — | karar bekliyor |
 | 4 | Log anomalisi ve arıza öngörüsü [S3] | olay düzeyi P/R/F1, öncül süre | — |
@@ -151,6 +157,15 @@ soru için aşağıdadır; sonuç ne çıkarsa çıksın "evet / hayır / kısme
 | 2026-11-29 | `holidays` paketi eklendi (Türkiye resmî tatilleri); python-dateutil 3.0.0 → 2.9.0.post0 düştü (holidays bağımlılığı), lock güncellendi, testler geçti | Bayram dönemlerinde yük değişimi takvim özelliğiyle yakalanabilsin |
 | 2026-11-29 | Tez sayıları için `src/cloudmon/tex.py` → `kou-fbe-latex-tez/uretilen/` (makrolar + tablo gövdeleri); `make features` sonunda üretilir | Yönergeler §11: tezde elle sayı yok |
 | 2026-11-29 | Tez taslak bölümleri `bolumler/yeni/` altında; eski malzemeveyontem.tex'e dokunulmadı | Eski metin önceki projeye ait (24/72 saat); yeni bölüm sıfırdan kurulurken taslaklar birleştirilecek |
+| 2026-11-29 | k ∈ {25, 50, 100, tümü} — "tümü" KALIR | Kullanıcı önce çıkarmak istedi; yönergeler §6/§13 zorunlu tuttuğu ve "daha çok özellik daha iyi değil" kanıtı için gerektiğinden kullanıcı "tümü kalsın" seçti |
+| 2026-11-29 | Hedef: oran = (U[d+h] − U[d]) / h (günlük ort. değişim hızı), U = günlük maks. kullanılan miktar; tahmin Û(d+h) = U[d] + h·oran̂ | Oran ufuklar arasında durağan → ağaç modelleri tek modelle tüm ufukları öğrenebilir; doğrusal modellerde ufuk başına ayrı model olduğundan eşdeğer |
+| 2026-11-29 | MASE ölçeği: eğitim döneminde aynı ufukta "değişmez" naif tahminin MAE'si (kaynak × ufuk) | Ufuklar arası karşılaştırılabilir; < 1 = eğitimdeki naif hata düzeyinden iyi. Not: doğrulamada naifin kendisi 1,2–1,5 (doğrulama eğitimden zor) |
+| 2026-11-29 | Eğitim içi CV: 3 blok (20.07–02.09, 03.09–17.10, 18.10–01.12.2025), arındırma: eğitim hedef günü blok başından önce; HPO bu CV'de, doğrulama yalnız kombinasyonlar arası seçimde | 480 × 20 ayarı doğrudan 90 günlük doğrulamada yarıştırmak doğrulamaya aşırı uyum riski |
+| 2026-11-29 | HPO: model başına önceden sabit 20 rastgele aday (ParameterSampler, seed 42), tüm k/yöntem/havuz için AYNI adaylar | Yönergeler §6: eşit arama bütçesi |
+| 2026-11-29 | Ön eleme ilgililiği: H_RANK = {7, 30, 90} ufuklarında |Spearman| ortalaması; sıralama da bu üç ufkun sıra ortalaması | Tek ufka yanlılığı önlemek |
+| 2026-11-29 | Ağaç modelleri: (başlangıç, ufuk) yığılmış satırlar, her başlangıçta 15 ufuk sabit tohumla örneklenir; "ufuk" yapısal girdi (k'ya sayılmaz) | 90 ufkun tamamı 90× satır ve süre; örnekleme tüm ufukları kapsar, kesişim günü kaymasın diye ara ufuk enterpolasyonu yok |
+| 2026-11-29 | Taban çizgileri: naif, mevsimsel naif (7), doğrusal trend ve Theil–Sen (W ∈ {30,60,90} iç CV ile), ETS (sönümlü trend + 7 günlük mevsim), SARIMA(1,1,1)(1,0,1)7 + sürüklenme; biçimler sabit | Özelliksiz klasik karşılaştırma; biçimler önceden sabit, teste bakılmadan |
+| 2026-11-29 | Uzun koşular nohup ile oturumdan bağımsız; durum `make durum` | Kullanıcı talebi |
 | 2026-11-29 | Kapasite değişimleri metriklerden basamak olarak saptanır; 14 gün içinde geri dönen düşüşler "geçici" (host arızası) | Tüm geçici düşüşler compute_host_failure olaylarıyla eşleşti; kalıcı olanlar CHG-002/009/011 ve iki disk genişlemesi |
 
 ## Tamamlanan işler
@@ -161,6 +176,8 @@ soru için aşağıdadır; sonuç ne çıkarsa çıksın "evet / hayır / kısme
 - 2026-11-29 (Aşama 0): `src/cloudmon/audit.py` + `tests/test_audit.py` (3 test geçti) + `make audit`. Çıktılar: `results/denetim_raporu.md`, `results/denetim_ozet.json`, 14 tablo `results/tables/denetim_*.csv`, 6 şekil `results/figures/denetim_*.png`. config.py'ye PERIODS ve AUDIT_* parametreleri eklendi.
 
 - 2026-11-29 (Aşama 1): `src/cloudmon/logparse.py` (Drain), `src/cloudmon/features.py` (günlük + saatlik havuz), `src/cloudmon/rapor_asama1.py`, `tests/test_features.py` (sızıntı testi dahil; toplam 9 test geçti), `make features`. Çıktılar: `results/asama1_raporu.md`, `results/log_ayristirma_ozet.json`, `results/ozellik_ozet.json`, `results/tables/{log_sablonlar,ozellik_sozlugu_*,ozellik_gruplari_*}.csv`, `results/figures/asama1_yeni_sablon.png`; matrisler `data/processed/` (git dışı).
+
+- 2026-11-29 (Aşama 2, devam ediyor): `src/cloudmon/{secim,asama2,taban,durum}.py`; seçim önbelleği tamam (ön eleme sonrası havuz: yalnız metrik ≈ 164–170, metrik+log ≈ 406–422; korelasyon elemesi ≈ 130–300 özellik). Deneme koşusu (bellek, metrik+log, pearson, k=25): Ridge 0,98, Lasso 1,04, LightGBM 1,22, CatBoost 1,25, XGBoost 1,35 MASE; naif tahmin doğrulamada bellek ≈ 1,39.
 
 ## Veriden doğrulanmış olgular (safir-data/)
 - Dönem: 2025-01-01 00:00 → 2026-06-30 23:00, saatlik 13.104 satır, metrik ve log tablolarında eksik değer yok, zaman ekseni kesintisiz.

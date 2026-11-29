@@ -91,3 +91,26 @@ HOURLY_SLOPE = [24]
 HOURLY_ROBUST_WIN = 168     # 1 hafta
 # Kayan pencerelerde en az gözlem oranı (ısınma dönemini kısaltmak için)
 ROLL_MIN_FRAC = 0.5
+
+# --- Aşama 2: özellik + model seçimi (Bileşen 1) ---------------------------
+# Hedef: oran = (U[d+h] - U[d]) / h ; U = günlük en yüksek kullanılan miktar.
+# (Oran hedefi ufuklar arasında durağandır; ağaç modelleri için gerekli, doğrusal
+#  modellerde ufuk başına ayrı model kurulduğundan eşdeğerdir.)
+WARMUP_END = "2025-02-14"         # tüm günlük özelliklerin dolu olduğu ilk gün
+MAX_HORIZON = 90
+H_SELECT = [1, 7, 14, 30]         # birincil doğrulama metriği: bu ufukların ort. MASE'i
+H_RANK = [7, 30, 90]              # özellik sıralaması bu ufuklardaki sıraların ortalaması
+CORR_PRUNE = 0.95                 # |r| > 0,95 olan çiftlerden biri elenir (eğitimde)
+NAN_MAX_FRAC = 0.2                # eğitim katmanında %20'den fazla eksik olan özellik elenir
+K_VALUES = [25, 50, 100, "tumu"]
+SELECTION_METHODS = ["pearson", "mi", "lasso", "lgbm"]
+MODELS = ["ridge", "lasso", "lgbm", "xgb", "catboost"]
+POOLS = {"metrik": ["metrik", "kapasite", "takvim"],
+         "metrik_log": ["metrik", "kapasite", "takvim", "log"]}
+N_HPO = 20                        # her kombinasyon için aynı arama bütçesi
+TREE_H_PER_ORIGIN = 15            # ağaç modelleri: her başlangıç için örneklenen ufuk sayısı
+# Eğitim içi zaman serisi CV: doğrulama blokları (başlangıç günleri); eğitim kısmı
+# hedef günü bloğun başından önce biten satırlardır (arındırma).
+INNER_FOLDS = [("2025-07-20", "2025-09-02"), ("2025-09-03", "2025-10-17"),
+               ("2025-10-18", "2025-12-01")]
+STAGE2_DIR = RESULTS / "asama2"
