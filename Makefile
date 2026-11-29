@@ -41,12 +41,16 @@ features: logparse
 	$(PY) -m cloudmon.tex
 
 tez:
-	$(MAKE) -C kou-fbe-latex-tez all
+	$(PY) -m cloudmon.tex
+	$(PY) -m cloudmon.rapor_asama2
+	cd kou-fbe-latex-tez && latexmk -pdf -interaction=nonstopmode -halt-on-error tez.tex
+	$(PY) scripts/ek_denetimi.py kou-fbe-latex-tez/tez.pdf
 
 asama2:
 	$(PY) -m cloudmon.asama2 secim
 	$(PY) -m cloudmon.asama2 deney
 	$(PY) -m cloudmon.asama2 taban
+	$(PY) -m cloudmon.rapor_asama2
 
 durum:
 	$(PY) -m cloudmon.durum

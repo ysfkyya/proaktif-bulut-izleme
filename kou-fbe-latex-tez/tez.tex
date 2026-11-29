@@ -55,12 +55,26 @@
 % "Şekil" ve "Bölüm" isimlerini zorunlu kıldığı için açıkça tanımlanır.
 % Şekil arama yolu — cloudmon çıktıları make figures ile buraya kopyalanır
 \graphicspath{{resimler/}}
+\usepackage{multirow}
+% İçindekiler başlıkları \MakeUppercase ile yazılır; bağlantı başlığa sarılırsa bağlantı kodu da büyük harfe çevrilip bozulur → bağlantı yalnız sayfa numarasında
+\hypersetup{linktoc=page}
+% Tablo gövdeleri tabular içinde \hline ile çakışmasın diye ilkel \input kullanılır
+\makeatletter\newcommand{\tabloinput}[1]{\@@input #1 }\makeatother
+% Otomatik üretilen sayılar (python -m cloudmon.tex / cloudmon.rapor_asama2)
+\input{uretilen/asama0.tex}
+\input{uretilen/asama1.tex}
+\input{uretilen/asama2.tex}
 
-\renewcommand{\figureautorefname}{Şekil}
-\renewcommand{\tableautorefname}{Tablo}
-\renewcommand{\chapterautorefname}{Bölüm}
-\renewcommand{\sectionautorefname}{Bölüm}
-\renewcommand{\subsectionautorefname}{Bölüm}
+% babel dil değişiminde hyperref adları sıfırlandığı için Türkçe adlar \extrasturkish'e eklenir
+\newcommand{\turkceatifadlari}{%
+  \renewcommand{\figureautorefname}{Şekil}%
+  \renewcommand{\tableautorefname}{Tablo}%
+  \renewcommand{\chapterautorefname}{Bölüm}%
+  \renewcommand{\sectionautorefname}{Bölüm}%
+  \renewcommand{\subsectionautorefname}{Bölüm}%
+  \renewcommand{\equationautorefname}{Denklem}}
+\addto\extrasturkish{\turkceatifadlari}
+\turkceatifadlari
 
 \begin{document}
 
@@ -91,15 +105,15 @@
 
 \chapter*{Simgeler ve Kısaltmalar Dizini}
 \tocless\section{Simgeler}
-\input{bolumler/simgeler.tex}
+\input{bolumler/yeni/simgeler.tex}
 \tocless\section{Kısaltmalar}
 \addtocounter{section}{1}
-\input{bolumler/kisaltmalar.tex}
+\input{bolumler/yeni/kisaltmalar.tex}
 
-\input{bolumler/ozet.tex}
+\input{bolumler/yeni/ozet.tex}
 \ozetolustur
 
-\input{bolumler/abstract.tex}
+\input{bolumler/yeni/abstract.tex}
 \createabstract
 \selectlanguage{turkish}
 
@@ -110,11 +124,12 @@
 \pagenumbering{arabic}
 
 % Bolumlerin eklenmesi
-\input{bolumler/giris.tex}
-\input{bolumler/genelbilgiler.tex}
-\input{bolumler/malzemeveyontem.tex}
-\input{bolumler/bulgular.tex}
-\input{bolumler/sonuclar.tex}
+% Yeni tez bölümleri (eski proje metinleri bolumler/*.tex içinde, kullanılmıyor)
+\input{bolumler/yeni/giris.tex}
+\input{bolumler/yeni/genelbilgiler.tex}
+\input{bolumler/yeni/malzemeveyontem.tex}
+\input{bolumler/yeni/bulgular.tex}
+\input{bolumler/yeni/sonuclar.tex}
 
 % Satır aralığının tekrar 1 satır olduğu Ekler,
 % Kaynaklar, Kişisel yayın ve eser ile özgeçmiş bölümünün
@@ -126,8 +141,9 @@
 
 % Ekler bölümü var ise hem "\eklerolustur" komutunu hemde
 % gerekli .tex dosyalarını input olarak giriniz.
-\eklerolustur
-\input{bolumler/ekA.tex}
+% Ekler (özellik sözlüğü) sonra eklenecek
+% \eklerolustur
+% \input{bolumler/ekA.tex}
 
 % Kişisel yayın ve eser bölümü
 \begin{refsection}

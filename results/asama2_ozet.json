@@ -1,0 +1,53 @@
+{
+ "deney": 480,
+ "nihai_aile_onerisi": "lasso",
+ "kaynak_basina_en_iyi": {
+  "vcpu": {
+   "model": "lasso",
+   "havuz": "metrik",
+   "yontem": "mi",
+   "k": "50",
+   "dogrulama_skor": 0.9248998056420079
+  },
+  "memory": {
+   "model": "lasso",
+   "havuz": "metrik",
+   "yontem": "lasso",
+   "k": "25",
+   "dogrulama_skor": 0.7999393483994252
+  },
+  "disk": {
+   "model": "ridge",
+   "havuz": "metrik",
+   "yontem": "pearson",
+   "k": "25",
+   "dogrulama_skor": 0.5619102973420107
+  }
+ },
+ "en_iyi_taban": {
+  "vcpu": {
+   "yontem": "ets",
+   "dogrulama_skor": 0.6751879666025993
+  },
+  "memory": {
+   "yontem": "ets",
+   "dogrulama_skor": 0.654707470213312
+  },
+  "disk": {
+   "yontem": "ets",
+   "dogrulama_skor": 0.5343250586718457
+  }
+ },
+ "aile_ortalama": {
+  "lasso": 0.7677587098521904,
+  "ridge": 0.790738993746228,
+  "catboost": 0.9027903541104596,
+  "xgb": 1.0496581257859263,
+  "lgbm": 1.0665095309745596
+ },
+ "cv_dogrulama_spearman": {
+  "disk": -0.17959091319937756,
+  "memory": 0.6159872553150284,
+  "vcpu": 0.6681452487187967
+ }
+}

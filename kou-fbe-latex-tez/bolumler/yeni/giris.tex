@@ -1,0 +1,79 @@
+% =====================================================================
+% GİRİŞ (TASLAK, 2026-11-29)
+% Literatür özeti ve katkıların kaynaklarla desteklenmesi Genel Bilgiler
+% yazıldıktan sonra tamamlanacaktır.
+% =====================================================================
+
+\chapter{GİRİŞ}
+\label{ch:giris}
+
+Bulut platformlarında hizmet kesintilerinin önemli bir bölümü, işlemci, bellek ya da depolama kapasitesinin tükenmesinden ve bu tükenmeye eşlik eden yazılım bileşeni hatalarından kaynaklanmaktadır.
+Geleneksel izleme sistemleri, bir kaynağın kullanım yüzdesi belirli bir eşiği aştığında alarm üretir.
+Bu yaklaşım sorunu ancak ortaya çıktığı anda bildirir; oysa yeni sunucu satın almak, kurmak ve devreye almak haftalar süren bir süreçtir.
+Kapasite planlamasının işe yaraması için tükenmenin ne zaman gerçekleşeceğinin, gerçekleşmeden haftalar önce ve güvenilir bir aralıkla bilinmesi gerekmektedir.
+
+Benzer bir durum arızalar için de geçerlidir.
+Bir bulut platformunun bileşenleri (kimlik doğrulama, hesaplama, ağ, depolama servisleri) her saat on binlerce log iletisi üretir.
+Arızalar çoğu zaman birdenbire ortaya çıkmaz; öncesinde belirli uyarı ve hata iletilerinin artması gibi izler bırakır.
+Bu izlerin sistematik olarak yakalanması, operatöre arıza gerçekleşmeden önce müdahale fırsatı verebilir.
+Ancak log hacmi ve çeşitliliği, bu izlerin elle takip edilmesini olanaksız kılmaktadır.
+
+Bu tez, Safir Bulut adlı OpenStack tabanlı özel bulut platformundan alınan 18 aylık gerçek işletim verisi üzerinde, yukarıdaki iki problemi birlikte ele almaktadır.
+Metrikler platformun Thanos tabanlı metrik deposundan, loglar OpenSearch tabanlı log deposundan, olay kayıtları ise platformun işletim kayıtlarından alınmıştır.
+
+\section{Tezin Amacı}
+\label{sec:amac}
+
+Tezin amacı, bulut altyapısında kaynak kullanımının eşiğe ne zaman ulaşacağını tahmin eden, loglardan arıza öncesi erken uyarı üreten ve bu çıktıları operatör için önceliklendirilmiş önerilere dönüştüren bir sistem geliştirmek ve her bileşeni basit yöntemlerle karşılaştırarak nesnel biçimde değerlendirmektir.
+Sistem üç bileşenden oluşmaktadır:
+\begin{enumerate}
+    \item \textbf{Kapasite tahmini:} vCPU, bellek ve disk kullanımının belirlenen eşiğe kaç gün sonra ulaşacağının, bir güven aralığıyla birlikte tahmin edilmesi.
+    \item \textbf{Arıza öngörüsü:} Ham log iletilerinden, arızaları gerçekleşmeden önce ve kabul edilebilir yanlış alarm oranıyla haber veren bir erken uyarı mekanizması kurulması.
+    \item \textbf{Öneri katmanı:} İlk iki bileşenin çıktılarını girdi alan bir büyük dil modelinin, olgulara dayalı ve önceliklendirilmiş operasyonel öneriler üretmesi.
+\end{enumerate}
+
+\section{Araştırma Soruları ve Hipotezler}
+\label{sec:hipotezler}
+
+Tez dört araştırma sorusuna yanıt aramaktadır.
+Akademik dürüstlüğün ve sonuçların sonradan yoruma göre eğilip bükülmemesinin güvencesi olarak, her soru için sıfır (H0) ve alternatif (H1) hipotezler, karşılaştırma yöntemleri ve ``evet / hayır / kısmen'' yanıt kuralları, hiçbir model çalıştırılmadan önce yazılmış ve sabitlenmiştir.
+Bütün testlerde anlamlılık düzeyi $\alpha = 0{,}05$'tir; üç kaynak için yapılan testlerde Holm düzeltmesi uygulanır.
+Ardışık tahmin başlangıçlarının hataları birbirinden bağımsız olmadığından fark testleri 30 günlük bloklarla blok bootstrap yöntemiyle, ufuk bazlı karşılaştırmalar ise Diebold--Mariano testiyle yapılır.
+
+\textbf{S1 (ana soru).} Kaynak kullanımının (vCPU, bellek, disk) belirlenen eşiğe kaç gün sonra ulaşacağı, basit trend yöntemlerinden daha doğru ve güvenilir bir aralıkla tahmin edilebilir mi?
+\begin{itemize}
+    \item H0: Seçilen modelin eşiğe kalan süre tahmininin ortalama mutlak hatası (gün), en iyi basit trend yönteminin (doğrusal ya da Theil--Sen) hatasından küçük değildir.
+    \item H1: Seçilen modelin hatası basit trend yönteminin hatasından küçüktür.
+    \item Güvenilirlik ölçütü: yüzde 80'lik tahmin aralığının gerçekte kapsadığı oran ile 0,80 arasındaki fark trend yönteminden küçük olmalı ve tükenmeyi gerçekte olduğundan geç bildiren tahminlerin oranı trend yönteminden yüksek olmamalıdır.
+    \item Yanıt kuralı: doğruluk ve güvenilirlik ölçütü en az iki kaynakta sağlanır ve üçüncüsünde kötüleşme olmazsa ``evet'', yalnız biri ya da yalnız bazı kaynaklarda sağlanırsa ``kısmen'', hiçbirinde sağlanmazsa ``hayır''.
+\end{itemize}
+
+\textbf{S2.} Log özellikleri, metrik tabanlı kapasite tahminine anlamlı katkı sağlar mı?
+\begin{itemize}
+    \item H0: Metrik ve log özelliklerinin birlikte kullanıldığı koşulun hatası, yalnız metrik özelliklerinin kullanıldığı koşulun hatasından küçük değildir.
+    \item H1: Metrik ve log özelliklerinin birlikte kullanıldığı koşulun hatası daha küçüktür.
+    \item İki koşulda aynı model ailesi, aynı özellik seçimi protokolü ve aynı hiperparametre arama bütçesi kullanılır; yalnız aday özellik havuzu değişir (ablasyon).
+\end{itemize}
+
+\textbf{S3.} Ham loglardan, arızaları önceden ve kabul edilebilir yanlış alarm oranıyla haber veren bir erken uyarı mekanizması kurulabilir mi?
+\begin{itemize}
+    \item Kabul edilebilir yanlış alarm, önceden günde en çok bir yanlış alarm epizodu olarak belirlenmiştir; ana uyarı ufku 24 saattir.
+    \item H1: Bu yanlış alarm koşulunda olayların en az yarısı önceden yakalanır, medyan öncül süre en az bir saattir ve olay düzeyi PR-AUC değeri robust z-skor taban çizgisinden yüksektir.
+\end{itemize}
+
+\textbf{S4.} S1--S3 çıktılarını girdi alan bir büyük dil modeli, olgulara dayalı (uydurma içermeyen), önceliklendirilmiş ve uygulanabilir öneriler üretebilir mi; kural tabanlı bir motordan daha yararlı mıdır?
+\begin{itemize}
+    \item H1a: Önerilerdeki sayı, bileşen ve tarihlerin en çok yüzde 5'i girdi verisinde bulunmayan (uydurma) bilgidir.
+    \item H1b: Aynı girdiyle beş tekrarda öneri başlıklarının ortalama benzerliği en az 0,8'dir.
+    \item H1c: Model, kural motorunun önerilerinin en az yüzde 80'ini kapsar ve senaryo başına en az bir olgu tutarlı ek öneri üretir.
+\end{itemize}
+
+\section{Tezin Düzeni}
+\label{sec:duzen}
+
+İkinci bölümde kapasite tahmini, log analizi ve açıklanabilir yapay zekâ alanlarındaki temel kavramlar ve ilgili çalışmalar özetlenmektedir.
+Üçüncü bölümde veri kaynağı, veri denetimi, özellik üretimi, özellik ve model seçimi protokolü anlatılmaktadır.
+Dördüncü bölümde bulgular sunulmakta ve tartışılmaktadır.
+Beşinci bölümde araştırma sorularının yanıtları, sınırlılıklar ve gelecek çalışmalar yer almaktadır.
+
+\textit{Taslak notu: Bu sürümde yalnızca tamamlanan aşamalara (veri denetimi, özellik üretimi, özellik ve model seçimi) ait bölümler yazılmıştır. Eşiğe kalan süre tahmini (S1, S2), arıza öngörüsü (S3) ve öneri katmanı (S4) ilgili aşamalar tamamlandıkça eklenecektir.}

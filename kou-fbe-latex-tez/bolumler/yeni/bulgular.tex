@@ -1,0 +1,242 @@
+% =====================================================================
+% BULGULAR (TASLAK, 2026-11-29)
+% Sayılar uretilen/asama2.tex makrolarından ve tablo_asama2_*.tex
+% dosyalarından gelir (python -m cloudmon.rapor_asama2).
+% Bütün sonuçlar DOĞRULAMA dönemindendir; test dönemine bakılmamıştır.
+% =====================================================================
+
+\chapter{BULGULAR VE TARTIŞMA}
+\label{ch:bulgular}
+
+Bu bölümde şimdiye kadar tamamlanan aşamanın, yani kapasite tahmini için özellik ve model seçiminin bulguları sunulmaktadır.
+Bütün sayılar doğrulama dönemine (Ocak--Mart 2026) aittir; test dönemine bakılmamıştır.
+Doğrulama döneminde vCPU ve bellek kapasitesi 28.01.2026'da genişletilmiş, 18--20.02.2026'da kısmen sökülmüş, disk kapasitesi ise 12.03.2026'da genişletilmiştir (\autoref{tab:kapasite-degisim}).
+Bu değişiklikler doğrulama dönemini eğitim döneminden daha zor bir dönem yapmaktadır.
+Aynı naif tahminin MASE değeri doğrulamada vCPU için \NaifMaseVcpu{}, bellek için \NaifMaseBellek{}, disk için \NaifMaseDisk{} olmuştur; yani naif tahmin doğrulamada eğitim dönemindekinden daha büyük hata yapmaktadır.
+
+\section{Özellik Ön Elemesinin Sonuçları}
+\label{sec:b-oneleme}
+
+Bütün eğitim verisi üzerinde yapılan ön elemenin sonuçları \autoref{tab:oneleme}'de verilmektedir.
+Yalnız metrik havuzunda hiçbir özellik sabit değildir ve özelliklerin yaklaşık yarısı korelasyon elemesiyle ayıklanmıştır.
+Metrik ve log havuzunda eğitimde hiç değişmeyen log özellikleri elenmiştir.
+Korelasyon elemesi bu havuzda da çok sayıda özelliği ayıklamıştır.
+Bu sonuç, aday havuzdaki özelliklerin önemli bir bölümünün birbirinin neredeyse aynısı olduğunu doğrulamaktadır.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Özellik ön elemesinin sonuçları (bütün eğitim verisi).}
+    \label{tab:oneleme}
+    \begin{tabular}{llrrrr}
+        \hline
+        Kaynak & Havuz & Başlangıç & Sabit & Korelasyon & Kalan \\
+        \hline
+        \tabloinput{uretilen/tablo_asama2_on_eleme.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Model ve Özellik Sayısı Karşılaştırması}
+\label{sec:b-model-k}
+
+\autoref{tab:model-k}, her kaynak, model ve özellik sayısı için doğrulama dönemindeki birincil ölçütü vermektedir.
+Her hücrede, seçim yöntemi ve özellik havuzu üzerinden elde edilen en iyi değer yer almaktadır.
+Aynı sonuçlar \autoref{fig:model-k}'te grafik olarak gösterilmektedir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Model ve özellik sayısına göre doğrulama MASE değeri ($h = 1, 7, 14, 30$ ortalaması; seçim yöntemi ve havuz üzerinden en iyi). Her kaynağın en iyi değeri kalın yazılmıştır.}
+    \label{tab:model-k}
+    \begin{tabular}{llrrrr}
+        \hline
+        Kaynak & Model & $k=25$ & $k=50$ & $k=100$ & Tümü \\
+        \hline
+        \tabloinput{uretilen/tablo_asama2_model_k.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{asama2_model_k.png}
+    \caption{Model ve özellik sayısına göre doğrulama MASE değeri. Kesikli siyah çizgi ETS, noktalı gri çizgi naif taban çizgisidir.}
+    \label{fig:model-k}
+\end{figure}
+
+Üç kaynakta da doğrusal modeller ağaç tabanlı modellerden daha iyi sonuç vermiştir.
+En iyi doğrusal model ile en iyi ağaç modelinin MASE değerleri vCPU için \DogrusalEnIyiVcpu{} ve \AgacEnIyiVcpu{}, bellek için \DogrusalEnIyiBellek{} ve \AgacEnIyiBellek{}, disk için \DogrusalEnIyiDisk{} ve \AgacEnIyiDisk{}'tır.
+Bu sonucun olası nedeni, kullanımın eğitimden doğrulamaya geçerken eğitimde görülmemiş düzeylere çıkmasıdır.
+Değişim hızı hedefi bu sorunu büyük ölçüde gidermiş olsa da, ağaç modelleri girdi özelliklerinde de (örneğin kullanılan miktarın kendisi) eğitim aralığının dışına çıkıldığında aralığın kenarındaki değerleri kullanmaya devam etmektedir.
+Doğrusal modeller ise bu durumda ilişkiyi aralığın dışına uzatabilmektedir.
+Ayrıca eğitim verisinin bir yıldan kısa (ısınma dönemi sonrasında yaklaşık on bir ay) olması, esnek ağaç modellerinin aşırı öğrenme riskini artırmaktadır.
+
+Her kaynak için en iyi kombinasyon \autoref{tab:en-iyi}'te verilmektedir:
+\begin{itemize}
+    \item vCPU için \EnIyiModelVcpu{}, \EnIyiHavuzVcpu{} havuzu, \EnIyiSecimVcpu{} sıralaması ve $k = \EnIyiKVcpu{}$ (MASE \EnIyiMaseVcpu{});
+    \item bellek için \EnIyiModelBellek{}, \EnIyiHavuzBellek{} havuzu, \EnIyiSecimBellek{} sıralaması ve $k = \EnIyiKBellek{}$ (MASE \EnIyiMaseBellek{});
+    \item disk için \EnIyiModelDisk{}, \EnIyiHavuzDisk{} havuzu, \EnIyiSecimDisk{} sıralaması ve $k = \EnIyiKDisk{}$ (MASE \EnIyiMaseDisk{}).
+\end{itemize}
+Üç kaynağın en iyi MASE değerlerinin ortalaması en küçük olan model ailesi \NihaiAile{}'dur.
+Bu aile için özellik sayısının ve havuzun etkisi \autoref{tab:aile-k}'te verilmektedir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Kaynak başına en iyi kombinasyonun doğrulama MASE değerleri.}
+    \label{tab:en-iyi}
+    \small
+    \begin{tabular}{llllrrrrrr}
+        \hline
+        Kaynak & Model & Havuz & Seçim & $k$ & Ort. & $h{=}1$ & $h{=}7$ & $h{=}14$ & $h{=}30$ \\
+        \hline
+        \tabloinput{uretilen/tablo_asama2_en_iyi.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{\NihaiAile{} modelinin özellik sayısı ve havuza göre doğrulama MASE değeri (seçim yöntemi üzerinden en iyi).}
+    \label{tab:aile-k}
+    \begin{tabular}{llrrrr}
+        \hline
+        Kaynak & Havuz & $k=25$ & $k=50$ & $k=100$ & Tümü \\
+        \hline
+        \tabloinput{uretilen/tablo_asama2_aile_k.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Özellik Sayısı, Seçim Yöntemi ve Seçimin Kararlılığı}
+\label{sec:b-k}
+
+Daha fazla özelliğin her zaman daha iyi sonuç verdiği söylenemez.
+Kaynak, havuz, model ve seçim yönteminin oluşturduğu 120 grubun her birinde en iyi sonucu veren özellik sayısı sayılmıştır.
+En iyi sonuç \EnIyiKAdetYirmibes{} grupta $k=25$, \EnIyiKAdetElli{} grupta $k=50$, \EnIyiKAdetYuz{} grupta $k=100$ ve \EnIyiKAdetTumu{} grupta bütün özelliklerle alınmıştır.
+Bu dağılım modele göre değişmektedir.
+Ağaç modelleri çoğunlukla 100 ya da bütün özelliklerle en iyi sonuca ulaşmaktadır, çünkü ağaçlar bölünme noktalarını seçerken kendi içlerinde de özellik seçimi yaparlar.
+Ridge modeli ise çoğu grupta 25 özellikle en iyi sonucu vermektedir; ceza terimi katsayıları küçültse de sıfırlamadığından gereksiz özellikler bu modelin hatasını artırmaktadır.
+Lasso modelinde 100 özellik ile bütün özellik koşullarının sonuçları çoğu zaman aynıdır.
+Bunun nedeni, Lasso cezasının gereksiz özelliklerin katsayılarını zaten sıfıra indirmesidir.
+Buna karşın kaynak başına en iyi doğrusal sonuçlar 25 ya da 50 özellikle alınmıştır (\autoref{tab:model-k}).
+
+Seçim yöntemlerinin ve özellik sayılarının bütün modeller üzerinden medyan sonuçları \autoref{tab:egilim}'te verilmektedir.
+Medyan düzeyinde ağaç önemine dayalı sıralama en iyi sonucu vermektedir.
+Ancak kaynak başına en iyi kombinasyonlarda üç farklı yöntem öne çıkmıştır.
+Yani tek bir seçim yöntemi her durumda üstün değildir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Özellik sayısı ve seçim yöntemine göre medyan doğrulama MASE değeri (bütün modeller).}
+    \label{tab:egilim}
+    \small
+    \begin{tabular}{lrrrrrrrr}
+        \hline
+         & \multicolumn{4}{c}{Özellik sayısı} & \multicolumn{4}{c}{Seçim yöntemi} \\
+        Kaynak & 25 & 50 & 100 & Tümü & Pearson & Karş. bilgi & Lasso & Ağaç \\
+        \hline
+        \tabloinput{uretilen/tablo_asama2_egilim.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+Seçimin kararlılığı, aynı yöntemin üç eğitim katmanında ve bütün eğitim verisinde seçtiği özellik kümelerinin ortalama Jaccard benzerliğiyle ölçülmüştür.
+Bu benzerlik $k=25$ için ortalama \KararlilikYirmibes{}, bütün özellikler için \KararlilikTumu{}'tir.
+Az sayıda özellik seçildiğinde hangi özelliklerin seçildiği eğitim döneminin hangi kısmının kullanıldığına göre belirgin biçimde değişmektedir.
+Bunun bir nedeni, havuzda birbirinin yerine geçebilen pek çok benzer özellik bulunmasıdır.
+Bu nedenle tek tek özelliklerin seçilmiş olmasına anlam yüklenirken dikkatli olunmalıdır; özelliklerin katkısı Aşama 3'te SHAP analiziyle ayrıca incelenecektir.
+
+\section{Log Özelliklerinin Seçimdeki Yeri}
+\label{sec:b-log}
+
+Metrik ve log havuzunda seçilen özelliklerin içindeki log özelliklerinin payı $k=25$ için ortalama yüzde \LogPayiYirmibes{}, bütün özellikler için yüzde \LogPayiTumu{}'dir.
+Yani seçim yöntemleri log özelliklerini sık sık metriklerin önüne koymaktadır.
+Buna karşın üç kaynağın üçünde de en iyi doğrulama sonucu yalnız metrik havuzuyla alınmıştır.
+Her havuzun en iyi MASE değeri vCPU için \MetrikHavuzEnIyiVcpu{} ve \LogHavuzEnIyiVcpu{}, bellek için \MetrikHavuzEnIyiBellek{} ve \LogHavuzEnIyiBellek{}, disk için \MetrikHavuzEnIyiDisk{} ve \LogHavuzEnIyiDisk{}'tür (sırasıyla yalnız metrik ve metrik ile log).
+Bu ön bulgu, log özelliklerinin eğitim döneminde hedefle ilişkili görünmesine rağmen doğrulama döneminde tahmin başarısına katkı sağlamadığını düşündürmektedir.
+S2 sorusunun yanıtı, deneylerden önce belirlendiği gibi Aşama 3'te eşiğe kalan süre üzerinden ve istatistiksel testlerle verilecektir.
+
+\section{Taban Çizgileriyle Karşılaştırma}
+\label{sec:b-taban}
+
+Taban çizgilerinin doğrulama sonuçları \autoref{tab:taban}'da, en iyi modelin ve seçilmiş taban çizgilerinin ufuklara göre hataları \autoref{fig:ufuk}'te verilmektedir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Taban çizgilerinin doğrulama MASE değerleri ($W$: seçilen pencere, gün).}
+    \label{tab:taban}
+    \begin{tabular}{llrrrrrr}
+        \hline
+        Kaynak & Yöntem & $W$ & Ort. & $h{=}1$ & $h{=}7$ & $h{=}14$ & $h{=}30$ \\
+        \hline
+        \tabloinput{uretilen/tablo_asama2_taban.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{asama2_ufuk.png}
+    \caption{En iyi modelin ve taban çizgilerinin ufuklara göre doğrulama MASE değerleri.}
+    \label{fig:ufuk}
+\end{figure}
+
+Seçilen modeller, S1 hipotezindeki ana karşılaştırma ölçütü olan basit trend yöntemlerinden belirgin biçimde daha iyidir.
+En iyi trend yönteminin MASE değeri vCPU için \EnIyiTrendMaseVcpu{} (\EnIyiTrendVcpu{}), bellek için \EnIyiTrendMaseBellek{} (\EnIyiTrendBellek{}), disk için \EnIyiTrendMaseDisk{} (\EnIyiTrendDisk{}) olmuştur.
+Trend yöntemleri kapasite genişletmelerinin ardından değişen büyüme hızına ve haftalık dalgalanmaya uyum sağlayamamaktadır.
+
+Buna karşın beklenmedik bir bulgu elde edilmiştir.
+Üç kaynakta da en iyi taban çizgisi olan ETS, özellik kullanan bütün modellerden daha küçük hata yapmıştır.
+ETS'nin MASE değeri vCPU için \EtsMaseVcpu{}, bellek için \EtsMaseBellek{}, disk için \EtsMaseDisk{}'tür.
+vCPU'da mevsimsel naif yöntem bile (\MevsimselMaseVcpu{}) en iyi modelden daha iyi sonuç vermiştir.
+Bu sonuç olduğu gibi raporlanmaktadır.
+Olası nedenleri aşağıda incelenmektedir.
+
+\subsection{Bulgunun İncelenmesi}
+\label{sec:b-inceleme}
+
+Beklenmedik bir sonuçta önce bir hata aranmıştır.
+Taban çizgileri ve modeller aynı başlangıç günlerinde, aynı ufuklarda ve aynı MASE ölçeğiyle değerlendirilmektedir.
+Hesaplamada bir tutarsızlık bulunmamıştır.
+İnceleme iki yapısal farka işaret etmektedir.
+
+\textbf{Hedef günün takvim bilgisi.}
+Günlük en yüksek kullanım belirgin bir haftalık döngü izlemektedir: hafta içi tepeler hafta sonundan yüksektir.
+ETS bu döngüyü mevsimsellik bileşeniyle açıkça modellemektedir.
+Mevsimsel naif yöntem de hedef güne denk gelen haftanın gününü kullanmaktadır.
+Özellik kullanan modellere ise yalnızca tahminin yapıldığı günün ($d$) takvim bilgisi verilmiştir.
+Tahmin edilen günün ($d+h$) haftanın hangi günü olduğu, hafta sonu ya da tatil olup olmadığı modele verilmemiştir.
+Bu eksiklik ufuklara göre hatalarda açıkça görülmektedir (\autoref{fig:ufuk}).
+Bir günlük ufukta hedef gün her zaman başlangıç gününden farklı bir haftanın günüdür.
+Bu ufukta en iyi modelin MASE değeri vCPU için \EnIyiHbirVcpu{}, bellek için \EnIyiHbirBellek{} iken mevsimsel naif yöntemin değerleri \MevsimselHbirVcpu{} ve \MevsimselHbirBellek{}, ETS'nin değerleri ise \EtsHbirVcpu{} ve \EtsHbirBellek{}'dir.
+Hedef günün başlangıç günüyle aynı haftanın gününe denk geldiği 7 ve 14 günlük ufuklarda ise modeller ETS'ye yaklaşmakta, bellek ve diskte bazı ufuklarda ETS'yi geçmektedir.
+Gelecekteki bir günün takvim bilgisi tahmin anında kesin olarak bilinir.
+Bu bilginin modele verilmesi geleceğe ait bir bilginin sızması anlamına gelmez \parencite{hyndman2021}.
+Haftalık döngüyü belirgin olmayan disk kullanımında modelin ETS'ye çok yakın olması da bu açıklamayla tutarlıdır.
+
+\textbf{Yeniden kestirim sıklığı.}
+ETS ve SARIMA, doğrulama döneminin her başlangıç gününde o güne kadarki bütün veriyle, yani doğrulama döneminin geçmiş günlerini de kullanarak yeniden kestirilmektedir.
+Özellik kullanan modeller ise yalnızca eğitim döneminin sonuna kadarki veriyle bir kez eğitilmiş ve doğrulama boyunca güncellenmemiştir.
+Modeller kendi özellikleri aracılığıyla son düzeyleri görmekle birlikte, doğrulama dönemindeki kapasite genişletmesinin ardından değişen büyüme hızına parametre düzeyinde uyum sağlayamamaktadır.
+Bu fark Aşama 3'teki kayan başlangıçlı geriye dönük testte ortadan kalkacaktır, çünkü orada modeller her başlangıçta o güne kadarki bütün veriyle yeniden eğitilecektir.
+
+\section{Eğitim İçi Çapraz Doğrulamanın Doğrulamayla Uyumu}
+\label{sec:b-cv}
+
+Hiperparametreler eğitim içi çapraz doğrulamayla seçildiğinden, çapraz doğrulama hatasının doğrulama hatasını ne ölçüde öngördüğü incelenmiştir.
+Kombinasyonların iki hatasının Spearman sıra korelasyonu vCPU için \CvKorelasyonVcpu{}, bellek için \CvKorelasyonBellek{}, disk için \CvKorelasyonDisk{}'dir.
+vCPU ve bellekte çapraz doğrulama, doğrulama dönemindeki başarı sıralamasını makul ölçüde öngörmektedir.
+Diskte ise öngörmemektedir.
+Bunun olası nedeni, disk kullanımının eğitim döneminin büyük bölümünde neredeyse düz bir çizgiyle artması, doğrulama döneminde ise genişletme sonrasında farklı bir hızla büyümesidir.
+
+\section{Ara Değerlendirme}
+\label{sec:b-ara}
+
+Özellik ve model seçimi aşamasının bulguları şöyle özetlenebilir:
+\begin{enumerate}
+    \item Küçük eğitim verisi ve eğitimde görülmemiş kullanım düzeyleri koşullarında doğrusal modeller ağaç tabanlı modellerden daha iyidir. Model ailesi olarak \NihaiAile{} öne çıkmaktadır.
+    \item Daha fazla özellik daha iyi sonuç anlamına gelmemektedir; en iyi doğrusal modeller 25--50 özellikle elde edilmiştir.
+    \item Seçilen modeller basit trend yöntemlerinden belirgin biçimde daha iyidir. Ancak doğrulama döneminde hedef günün haftalık döngüsünü ve yeni veriye uyumu kullanan ETS'nin gerisinde kalmaktadır.
+    \item Log özellikleri sıkça seçilmesine rağmen en iyi sonuçlar yalnız metrik havuzuyla alınmıştır.
+\end{enumerate}
+
+\textit{Taslak notu: 3. maddedeki bulgu üzerine, hedef günün takvim özelliklerinin modellere eklenip özellik ve model seçiminin aynı protokolle yeniden yapılması önerilmiştir; karar ve sonucu bu bölüme eklenecektir.}

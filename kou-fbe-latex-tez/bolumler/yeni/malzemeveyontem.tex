@@ -1,0 +1,299 @@
+% =====================================================================
+% MALZEME VE YÖNTEM (TASLAK, 2026-11-29)
+% Sayılar uretilen/asama0.tex, asama1.tex, asama2.tex makrolarından gelir.
+% =====================================================================
+
+\chapter{MALZEME VE YÖNTEM}
+\label{ch:yontem}
+
+Bu bölümde önce kullanılan veri, veri denetimi ve dönemlere ayırma anlatılmakta, ardından ham verilerden özelliklerin nasıl üretildiği, kapasite tahmininde tahmin hedefinin ve başarı ölçütünün nasıl tanımlandığı, özellik ve model seçiminin hangi protokolle yapıldığı açıklanmaktadır.
+Bu çalışmanın bütün adımları Python ile kodlanmıştır; tezdeki her sayı, tablo ve şekil kod tarafından sonuç dosyalarından otomatik olarak üretilmektedir.
+
+\section{Veri Kaynağı ve Kapsamı}
+\label{sec:veri}
+
+Veri, Safir Bulut adlı OpenStack tabanlı özel bulut platformundan alınmıştır.
+Kapsanan dönem 1 Ocak 2025 00:00 ile 30 Haziran 2026 23:00 arasındaki 18 aydır.
+Veri üç tablodan oluşmaktadır:
+\begin{itemize}
+    \item \textbf{Metrikler:} Platformun Thanos tabanlı metrik deposundan alınan saatlik ölçümlerdir (\MetrikSatir{} saat).
+    Her saat için vCPU, bellek ve disk kaynaklarının kullanılan miktarı, kurulu kapasitesi ve kullanım yüzdesi; API istek sayısı, API gecikmesi, hata oranı, gelen ve giden ağ trafiği ile çalışan sanal makine sayısı bulunmaktadır.
+    \item \textbf{Ham loglar:} Platformun OpenSearch tabanlı log deposundan alınan, zaman damgalı OpenStack servis loglarıdır (\LogSatir{} satır).
+    Loglar yalnızca WARNING (\LogWarning{}), ERROR (\LogError{}) ve CRITICAL (\LogCritical{}) seviyesindeki iletileri içermektedir.
+    \item \textbf{Olay kayıtları:} Platformun işletim kayıtlarındaki \OlaySayisi{} olaydır: \OlayIncident{} arıza (incident), \OlayDegradation{} bozulma (degradation), \OlayMaintenance{} bakım ve \OlayChange{} değişiklik kaydı.
+    Değişiklik kayıtları kapasite siparişlerini, genişletmeleri ve sökümleri içermektedir.
+\end{itemize}
+
+\section{Veri Denetimi}
+\label{sec:denetim}
+
+Model kurulmadan önce verinin tutarlılığı sistematik olarak denetlenmiştir.
+Metrik tablosunda eksik saat sayısı \EksikSaat{}, tekrar eden zaman damgası sayısı \TekrarZaman{}'dır ve hiçbir sütunda eksik değer bulunmamaktadır.
+Kullanım yüzdeleri, kullanılan miktarın kurulu kapasiteye oranıyla en çok 0,01 yüzde puan farkla örtüşmektedir.
+Dosyalarda saat dilimi bilgisi bulunmamaktadır.
+Avrupa'da yaz saatine geçiş ve dönüş günlerinde satır sayısı 24'tür; zaman ekseninde yaz saati kaynaklı boşluk ya da tekrar yoktur.
+API yükünün saat \ApiTepeSaat{}:00'de en yüksek, \ApiDipSaat{}:00'te en düşük düzeyde olması iş saatleri örüntüsüne uymaktadır.
+Bu nedenle zaman damgaları sabit ofsetli Türkiye saati (UTC+3) olarak kabul edilmiştir.
+
+Metriklerin ölçeği geniş bir aralıkta değişmektedir.
+Saatlik API istek sayısının en büyük değeri en küçük değerinin \ApiIstekKat{} katı, API gecikmesinin en büyük değeri en küçüğünün \GecikmeKat{} katı, hata oranının en büyük değeri ise en küçüğünün \HataOraniKat{} katıdır.
+Bu ölçek farkları, olağan dışılığın sabit mutlak eşiklerle değil, her serinin kendi geçmişine göre tanımlanması gerektiğini göstermektedir.
+
+Log tablosunda olay kimliği alanı \EventIdSatir{} satırda (yüzde \EventIdYuzde{}) doludur ve bu satırları \EventIdOlay{} olaya doğrudan bağlamaktadır.
+Bu alan, bir log satırının hangi olaya ait olduğunu söyleyen etiketin kendisidir.
+Özellik olarak kullanılması tahmin edilmek istenen bilginin modele sızması anlamına geleceğinden alan bütünüyle atılmıştır.
+
+Kaynakların kullanımı ve kurulu kapasitesi \autoref{fig:kapasite-seyir}'de gösterilmektedir.
+Kurulu kapasite dönem boyunca birkaç kez değişmiştir.
+Bu değişiklikler metriklerdeki basamaklardan saptanmış ve olay kayıtlarıyla eşleştirilmiştir (\autoref{tab:kapasite-degisim}).
+Kapasitenin kısa süre düşüp birkaç gün içinde eski düzeyine döndüğü durumlar da vardır.
+Bunların tamamı hesaplama sunucusu arızası kayıtlarıyla eşleştiği için geçici düşüş olarak ayrılmış ve tabloya alınmamıştır.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{denetim_mutlak_kapasite.png}
+    \caption{Kaynakların günlük ortalama kullanılan miktarı, kurulu kapasitesi ve kapasitenin eşik katı. Gri alanlar doğrulama ve test dönemlerini göstermektedir.}
+    \label{fig:kapasite-seyir}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Kurulu kapasitedeki kalıcı değişiklikler.}
+    \label{tab:kapasite-degisim}
+    \begin{tabular}{llrrll}
+        \hline
+        Kaynak & Tarih & Önceki & Sonraki & Dönem & Olay kaydı \\
+        \hline
+        \tabloinput{uretilen/tablo_kapasite_degisimleri.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+Olay kayıtlarındaki \ArizaBozulma{} arıza ve bozulma, arıza öngörüsünün hedef olaylarıdır.
+Bunlardan yalnızca \OnculVar{} tanesinde arızanın ilk belirtisinin zamanı (öncül başlangıç) kayıtlıdır; \BakimCakisan{} arıza bir bakım penceresiyle çakışmaktadır.
+Olayların zaman içindeki dağılımı \autoref{fig:olaylar}'de, dönemlere göre sayıları \autoref{tab:olay-donem}'de verilmektedir.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{denetim_olay_zaman_cizelgesi.png}
+    \caption{Olay kayıtlarının türlerine göre zaman çizelgesi.}
+    \label{fig:olaylar}
+\end{figure}
+
+\section{Dönemler ve Eşikler}
+\label{sec:donem-esik}
+
+Veri, zaman sırası korunarak üç döneme ayrılmıştır.
+Eğitim dönemi 2025 yılının tamamını (Ocak--Aralık 2025), doğrulama dönemi Ocak--Mart 2026'yı, test dönemi Nisan--Haziran 2026'yı kapsamaktadır.
+Modeller eğitim döneminde eğitilir.
+Model, özellik sayısı, özellik seçim yöntemi ve hiperparametreler doğrulama döneminde seçilir.
+Test dönemi yalnızca seçim dondurulduktan sonra, bir kez raporlanır.
+Bu tezde şimdiye kadar test dönemine hiç bakılmamıştır.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Arıza, bozulma, bakım ve değişiklik kayıtlarının dönemlere göre sayısı.}
+    \label{tab:olay-donem}
+    \begin{tabular}{lrrr}
+        \hline
+        Olay türü & Eğitim & Doğrulama & Test \\
+        \hline
+        \tabloinput{uretilen/tablo_olay_donem.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+Kapasite tükenmesi eşikleri vCPU için yüzde \EsikVcpu{}, bellek için yüzde \EsikBellek{}, disk için yüzde \EsikDisk{} olarak belirlenmiştir.
+Eşikler yalnızca eğitim dönemindeki olay kayıtlarından türetilmiştir.
+Eğitim döneminde sanal makine oluşturma hataları bellek kullanımı yüzde 80,5--85,5, vCPU kullanımı yüzde 88--91 aralığındayken başlamıştır.
+Depolama genişletme siparişleri ise disk kullanımı yüzde 75'e ulaştığında verilmiştir.
+Eşikler, operatörün harekete geçtiği ya da kullanıcıların hata almaya başladığı bu düzeylere göre seçilmiştir.
+
+Kapasite tükenmesi gün içindeki tepe anlarında yaşandığı için eşik aşımı günlük en yüksek kullanım üzerinden tanımlanmıştır.
+Veri denetimi bu seçimi desteklemektedir: vCPU kullanımı günlük ortalamada eşiğe hiç ulaşmamakta, eşiği yalnızca gün içi tepelerde aşmaktadır.
+Eşik aşımlarının dönemlere dağılımı \autoref{tab:esik-asim}'te verilmektedir.
+Kapasite genişletmelerinin ardından test döneminde bellek ve disk eşiğe hiç ulaşmamış, vCPU ise eşiği yalnızca bir gün aşmıştır.
+Bu nedenle eşiğe kalan sürenin değerlendirilmesi sabit test dönemiyle sınırlı tutulmayacak, tüm zaman çizgisi üzerinde kayan başlangıçlı geriye dönük testle de yapılacaktır.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Eşik aşımlarının dönemlere göre dağılımı (gün sütunları günlük en yüksek ve günlük ortalama kullanıma göre).}
+    \label{tab:esik-asim}
+    \begin{tabular}{llrrrr}
+        \hline
+        Kaynak (eşik) & Dönem & Saat & Gün (en yüksek) & Gün (ortalama) & En yüksek \% \\
+        \hline
+        \tabloinput{uretilen/tablo_esik_asimlari.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+\input{bolumler/yeni/ozellik_uretimi.tex}
+
+\section{Kapasite Tahmininde Hedef ve Başarı Ölçütü}
+\label{sec:hedef}
+
+\subsection{Tahmin Hedefi}
+\label{sec:hedef-tanim}
+
+Kapasite tahmininde tahmin edilen büyüklük kullanım yüzdesi değil, kullanılan miktardır (vCPU sayısı, GB, TB).
+Kurulu kapasite önceden bilinen dışsal bir değişken olarak ele alınır.
+Bu ayrımın nedeni, kapasite genişletildiği anda kullanım yüzdesinin bir anda düşmesidir.
+Yüzde tahmin edilseydi model bu sıçramaları da öğrenmeye çalışacaktı.
+Oysa kullanılan miktar genişletmeden etkilenmeden sürekli bir seyir izler (\autoref{fig:kapasite-seyir}).
+
+$U_d$, $d$ günündeki en yüksek saatlik kullanılan miktar olsun.
+Modelin doğrudan öğrendiği hedef, $h$ gün sonrasına kadarki günlük ortalama değişim hızıdır:
+\begin{equation}
+    y_{d,h} = \frac{U_{d+h} - U_d}{h}, \qquad h = 1, 2, \ldots, 90
+    \label{eq:hedef}
+\end{equation}
+Kullanılan miktarın tahmini, bugünkü değere tahmin edilen hız ile ufkun çarpımı eklenerek elde edilir: $\hat{U}_{d+h} = U_d + h\,\hat{y}_{d,h}$.
+Düzey yerine değişim hızının tahmin edilmesinin iki gerekçesi vardır.
+Birincisi, bellek ve disk kullanımı doğrulama ve test dönemlerinde eğitim dönemindeki en yüksek değerin üzerindedir (\autoref{fig:kapasite-seyir}).
+Ağaç tabanlı modeller eğitimde görmedikleri düzeyleri tahmin edemez, değişim hızını ise tahmin edebilir.
+İkincisi, hız farklı ufuklarda benzer bir ölçektedir.
+Bu sayede ağaç tabanlı modeller ufku bir girdi olarak alıp tüm ufukları tek bir modelle öğrenebilir.
+
+\subsection{Başarı Ölçütü}
+\label{sec:mase}
+
+Farklı kaynakların ve ufukların hatalarını karşılaştırılabilir kılmak için ölçeklendirilmiş ortalama mutlak hata (MASE) kullanılmıştır \parencite{hyndman2006}.
+$h$ ufkundaki MASE, modelin mutlak hatalarının ortalamasının, eğitim döneminde aynı ufukta ``hiçbir şey değişmeyecek'' diyen naif tahminin ($\hat{U}_{d+h} = U_d$) ortalama mutlak hatasına bölünmesiyle hesaplanır:
+\begin{equation}
+    \mathrm{MASE}_h = \frac{\frac{1}{|D|}\sum_{d \in D} \left| \hat{U}_{d+h} - U_{d+h} \right|}
+                          {\frac{1}{|E_h|}\sum_{d \in E_h} \left| U_{d+h} - U_d \right|}
+    \label{eq:mase}
+\end{equation}
+Burada $D$ değerlendirilen başlangıç günlerini, $E_h$ ise eğitim dönemindeki başlangıç günlerini göstermektedir.
+MASE değerinin 1'den küçük olması, modelin eğitim dönemindeki naif tahminden daha küçük hata yaptığı anlamına gelir.
+
+Kapasite modellerinin seçiminde kullanılacak birincil doğrulama ölçütü, deneylerden önce belirlenmiştir.
+Bu ölçüt, $h \in \{1, 7, 14, 30\}$ ufuklarındaki MASE değerlerinin ortalamasıdır.
+Doğrulamada her başlangıç günü $d$ için yalnızca hedef günü ($d+h$) de doğrulama dönemi içinde kalan ufuklar değerlendirilir; böylece test dönemine ait hiçbir değer kullanılmaz.
+Eşiğe kalan sürenin doğrudan hatası birincil ölçüt olarak seçilmemiştir.
+Bunun nedeni, doğrulama döneminde az sayıda eşik aşımı bulunması ve bu hatanın az sayıda aşım üzerinden hesaplandığında kararsız olmasıdır.
+
+\section{Özellik Seçimi}
+\label{sec:secim}
+
+Günlük aday havuzda eğitim dönemindeki gün sayısından fazla özellik bulunduğundan, modele girecek özellikler seçilmelidir.
+Özellik seçiminin en önemli kuralı, seçimin yalnızca ilgili eğitim verisiyle yapılmasıdır.
+Özellikler bütün veri üzerinde bir kez seçilip sonra değerlendirilseydi, seçim doğrulama ve test dönemlerinin bilgisini taşımış olurdu ve sonuçlar olduğundan iyi görünürdü \parencite{ambroise2002}.
+Bu nedenle seçim, aşağıda anlatılan her eğitim katmanında yalnızca o katmanın eğitim satırlarıyla yeniden yapılmıştır.
+Özellik seçimi akışı \autoref{fig:secim-akis}'te gösterilmektedir.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        kutu/.style={draw, rectangle, rounded corners=2pt, align=center,
+                     minimum width=3.3cm, minimum height=1.1cm, font=\small},
+        ok/.style={->, >=stealth, thick}]
+        \node[kutu] (h)  at (0, 0)     {Aday havuz\\yalnız metrik: \OnElemeBaslangicMetrik{}\\metrik + log: \OnElemeBaslangicMetrikLog{}};
+        \node[kutu] (e1) at (4.4, 0)   {Eksik ve sabit\\özelliklerin elenmesi};
+        \node[kutu] (e2) at (8.8, 0)   {Korelasyon elemesi\\$|r| > \KorelasyonEsik{}$};
+        \node[kutu] (s)  at (8.8, -2.3) {Önem sıralaması\\Pearson, karşılıklı bilgi,\\Lasso, ağaç önemi};
+        \node[kutu] (k)  at (4.4, -2.3) {İlk $k$ özellik\\$k \in \{25, 50, 100, \mathrm{tümü}\}$};
+        \node[kutu] (m)  at (0, -2.3)  {Model eğitimi ve\\doğrulama};
+        \draw[ok] (h) -- (e1);
+        \draw[ok] (e1) -- (e2);
+        \draw[ok] (e2) -- (s);
+        \draw[ok] (s) -- (k);
+        \draw[ok] (k) -- (m);
+    \end{tikzpicture}
+    \caption{Özellik seçimi akışı. Bütün adımlar yalnızca ilgili eğitim katmanının verisiyle yapılır.}
+    \label{fig:secim-akis}
+\end{figure}
+
+\subsection{Ön Eleme}
+\label{sec:secim-oneleme}
+
+Ön eleme iki adımdan oluşur.
+İlk adımda eğitim satırlarının yüzde \EksikMaksYuzde{}'sinden fazlasında eksik olan ve eğitim boyunca hiç değişmeyen özellikler elenir.
+İkinci adımda birbirine çok benzeyen özellik çiftleri ayıklanır.
+Önce her özelliğin hedefle ilişkisi ölçülür.
+Bu ilişki, 7, 30 ve 90 günlük ufuklardaki hedeflerle Spearman sıra korelasyonunun mutlak değerlerinin ortalamasıdır.
+Özellikler bu ilişkiye göre büyükten küçüğe sıralanır.
+Sırayla ilerlenirken, daha önce tutulmuş bir özellikle Pearson korelasyonunun mutlak değeri \KorelasyonEsik{}'ten büyük olan özellik elenir.
+Böylece birbirinin neredeyse aynısı olan özelliklerden yalnızca hedefle en ilişkili olanı kalır.
+Sıralamada tek bir ufuk yerine üç ufkun kullanılması, seçimin kısa ya da uzun vadeye yanlı olmasını önlemek içindir.
+Ön eleme sonrasında yalnız metrik havuzunda \OnElemeKalanMinMetrik{}--\OnElemeKalanMaksMetrik{}, metrik ve log havuzunda \OnElemeKalanMinMetrikLog{}--\OnElemeKalanMaksMetrikLog{} özellik kalmıştır.
+
+\subsection{Önem Sıralaması}
+\label{sec:secim-siralama}
+
+Ön elemeden geçen özellikler dört farklı yöntemle önem sırasına konmuştur \parencite{guyon2003}:
+\begin{itemize}
+    \item \textbf{Pearson korelasyonu (filtre):} Özellik ile hedef arasındaki doğrusal korelasyonun mutlak değeri.
+    \item \textbf{Karşılıklı bilgi (filtre):} Özellik ile hedef arasındaki doğrusal olmayan ilişkileri de yakalayan karşılıklı bilgi kestirimi \parencite{kraskov2004}.
+    \item \textbf{Lasso katsayısı (gömülü):} Standartlaştırılmış özelliklerle kurulan Lasso regresyonunun katsayılarının mutlak değeri \parencite{tibshirani1996}. Lasso cezası zaman serisi çapraz doğrulamasıyla seçilir.
+    \item \textbf{Ağaç önemi (gömülü):} Gradyan artırmalı bir karar ağacı modelinin (LightGBM) özellik bazında bilgi kazancı \parencite{ke2017}.
+\end{itemize}
+Her yöntem 7, 30 ve 90 günlük ufuklarda ayrı ayrı sıralama yapar.
+Nihai sıra bu üç sıralamanın ortalamasıdır.
+Modele, nihai sıradaki ilk $k$ özellik verilir.
+Özellik sayısı $k$, 25, 50, 100 ve ön eleme sonrası havuzun tamamı (``tümü'') değerleri arasından doğrulama ile seçilen bir hiperparametredir.
+Bir havuz $k$'dan küçük kalsaydı aynı özellik kümesiyle yinelenen deney yapılmayacaktı; bu çalışmada ön eleme sonrası havuzların tamamı 100'den büyük olduğu için böyle bir durum oluşmamıştır.
+
+\section{Modeller ve Model Seçim Protokolü}
+\label{sec:model-secim}
+
+\subsection{Aday Modeller}
+\label{sec:modeller}
+
+Özellik seçimine uygun beş model karşılaştırılmıştır: iki doğrusal model (Ridge ve Lasso regresyonu) ile üç gradyan artırmalı karar ağacı modeli (LightGBM, XGBoost ve CatBoost) \parencite{tibshirani1996,ke2017,chen2016,prokhorenkova2018}.
+Doğrusal modellerde eksik değerler eğitim medyanıyla doldurulmuş ve özellikler standartlaştırılmıştır.
+Her değerlendirme ufku için ayrı bir doğrusal model kurulmuştur.
+Ağaç modellerinde ise her ufuk için ayrı model kurmak hesaplama açısından çok ağır olacaktı.
+Bu nedenle ağaç modellerinde her eğitim satırı bir (başlangıç günü, ufuk) çifti olarak kurulmuş ve ufuk modele yapısal bir girdi olarak verilmiştir.
+Ufuk, $k$ özellik sayısına dahil edilmez.
+Her başlangıç günü için 1--90 gün arasından sabit tohumla 15 ufuk örneklenmiştir; böylece eğitim verisi 90 katına çıkmadan bütün ufuklar kapsanmıştır.
+
+\subsection{Eğitim İçi Çapraz Doğrulama ve Hiperparametre Arama}
+\label{sec:cv}
+
+Hiperparametreler doğrudan doğrulama dönemiyle seçilseydi, doğrulama dönemine aşırı uyum riski doğardı.
+Bu nedenle hiperparametreler eğitim dönemi içindeki üç katmanlı bir zaman serisi çapraz doğrulamasıyla seçilmiştir \parencite{bergmeir2012}.
+Katmanların değerlendirme blokları 20.07--02.09.2025, 03.09--17.10.2025 ve 18.10--01.12.2025'tir.
+Her katmanda model yalnızca hedef günü blok başlangıcından önce kalan satırlarla eğitilir.
+Bu arındırma (purge) sayesinde eğitim hedefleri değerlendirme bloğuyla örtüşmez.
+Özellik ön elemesi ve sıralaması da her katmanda yalnızca o katmanın eğitim satırlarıyla yeniden yapılmıştır.
+
+Bütün kombinasyonlara eşit arama bütçesi verilmiştir.
+Her model için önceden belirlenmiş bir arama uzayından sabit tohumla \NHPO{} rastgele hiperparametre adayı çekilmiştir.
+Aynı adaylar o modelin bütün kaynak, havuz, seçim yöntemi ve $k$ kombinasyonlarında kullanılmıştır.
+Üç katmandaki ortalama MASE değeri en küçük olan aday seçilmiştir.
+Ardından özellikler bütün eğitim verisiyle yeniden seçilmiş ve model bu adayla bütün eğitim verisi üzerinde yeniden eğitilmiştir.
+Son olarak model doğrulama döneminde bir kez değerlendirilmiştir.
+
+Bu protokol 3 kaynak, 2 özellik havuzu (yalnız metrik; metrik ve log), 5 model, 4 seçim yöntemi ve 4 özellik sayısı için uygulanmıştır.
+Toplam deney sayısı \DeneySayisi{}'dir.
+Her deney için gerçek özellik sayısı, seçilen hiperparametreler, katman ve doğrulama hataları, eğitim ve tahmin süreleri ile seçilen özelliklerin listesi sonuç dosyalarına kaydedilmiştir.
+Model, özellik seçim yöntemi, özellik sayısı ve hiperparametreler, doğrulama dönemindeki birincil ölçüte göre birlikte seçilir.
+
+\section{Taban Çizgileri}
+\label{sec:taban}
+
+Özellik kullanan modellerin değerini ölçmek için, yalnızca tahmin edilen serinin kendi geçmişini kullanan altı klasik yöntem aynı doğrulama başlangıçlarında ve aynı ölçütle değerlendirilmiştir \parencite{hyndman2021}:
+\begin{itemize}
+    \item \textbf{Naif:} Gelecekteki her gün için bugünkü değeri tahmin eder.
+    \item \textbf{Mevsimsel naif:} Hedef güne denk gelen haftanın günündeki son gözlemi tahmin eder.
+    \item \textbf{Doğrusal trend:} Son $W$ güne en küçük kareler doğrusu uydurur ve doğruyu ileriye uzatır.
+    \item \textbf{Theil--Sen trendi:} Aynı işlemi aykırı değerlere dayanıklı Theil--Sen eğimiyle yapar \parencite{sen1968}.
+    \item \textbf{ETS:} Sönümlü toplamsal trend ve 7 günlük toplamsal mevsimsellik içeren üstel düzleştirme modelidir.
+    \item \textbf{SARIMA:} Sürüklenme terimli SARIMA$(1,1,1)(1,0,1)_7$ modelidir.
+\end{itemize}
+Trend yöntemlerindeki pencere uzunluğu $W \in \{30, 60, 90\}$ gün, eğitim içi çapraz doğrulamayla seçilmiştir.
+ETS ve SARIMA biçimleri önceden sabitlenmiştir.
+Bu iki yöntem, her başlangıç gününde o güne kadarki bütün veriyle yeniden kestirilmiştir.
+Bu yöntemlerde özellik seçimi uygulanamaz; bu nedenle özellik sayısı karşılaştırmasına girmezler.
+
+Bazı başlangıç günlerinde ETS ya da SARIMA kestirimi sayısal olarak başarısız olabilmektedir.
+Kestirim yakınsamadığında ya da sonlu olmayan bir tahmin ürettiğinde başarısız sayılmıştır.
+Fiziksel olarak olanaksız bir tahmin ürettiğinde de (negatif kullanım ya da o güne kadarki en yüksek kullanımın iki katından büyük bir değer) aynı şekilde başarısız sayılmıştır.
+Başarısız başlangıçlarda naif tahmine düşülmüş ve bu başlangıçların sayısı ayrıca raporlanmıştır.
+Bu kural, doğrulamada bellek için SARIMA'nın iki başlangıç gününde ıraksayarak anlamsız büyüklükte tahminler üretmesi üzerine bütün yöntemlere aynı biçimde uygulanmıştır.
+SARIMA'da başarısız başlangıç sayısı vCPU için \SarimaBasarisizVcpu{}, bellek için \SarimaBasarisizBellek{}, disk için \SarimaBasarisizDisk{}'dır; diğer yöntemlerde başarısız başlangıç yoktur.
+
+S1 hipotezinde ana karşılaştırma, deneylerden önce belirlendiği gibi basit trend yöntemleriyle (doğrusal ya da Theil--Sen) yapılacaktır.
+Diğer taban çizgileri ek karşılaştırma olarak raporlanmaktadır.

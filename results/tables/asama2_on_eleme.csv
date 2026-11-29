@@ -1,0 +1,7 @@
+kaynak,havuz,baslangic,eksik_elenen,sabit_elenen,korelasyon_elenen,kalan,satir
+vcpu,metrik,299,0,0,135,164,320
+vcpu,metrik_log,712,0,9,282,421,320
+memory,metrik,299,0,0,133,166,320
+memory,metrik_log,712,0,9,281,422,320
+disk,metrik,299,0,0,134,165,320
+disk,metrik_log,712,0,9,281,422,320

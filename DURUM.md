@@ -4,9 +4,10 @@
 > Yetkili görev tanımı: `yönergeler.md`. Resmî konu: `Tez Konusu Bildirimi Formu.docx`.
 
 ## Şu anki durum
-- **Aşama:** Aşama 2 (Bileşen 1: özellik seçimi + model × k). 480/480 deney ve 18/18 taban çizgisi TAMAM; arka planda koşu yok.
-- **Sıradaki adım:** SARIMA bitince sonuçların toplanması (tablo, grafik, en iyi model/k), tezin Özellik Seçimi taslağı, ardından B kısmı (RSF/Cox).
-- **Onay bekleyen:** — (koşu bitince Aşama 2 raporu sunulacak). Push edilmemiş commit'ler var (`! git push origin main`).
+- **Aşama:** Aşama 2 (Bileşen 1: özellik seçimi + model × k) — deneyler, taban çizgileri ve sonuç raporu TAMAM; tez taslağı PDF olarak derlendi (`kou-fbe-latex-tez/tez.pdf`, 49 sayfa). Arka planda koşu yok.
+- **Önemli bulgu (Aşama 2):** Doğrulamada ETS (özelliksiz) üç kaynakta da tüm özellikli modellerden iyi (vCPU 0,675 / bellek 0,655 / disk 0,534 vs en iyi model 0,925 / 0,800 / 0,562). Basit trend yöntemleri (S1'in ana karşılaştırması) ise belirgin biçimde geride. Teşhis: modellere HEDEF GÜNÜN (d+h) takvimi verilmiyor (yalnız d'nin takvimi; haftanın günü 0–6 sayısal) → h=1 ve h=30'da açık fark, h=7/14'te modeller ETS'ye yakın/üstün. İkinci etken: ETS her başlangıçta yeniden kestiriliyor, modeller doğrulamada güncellenmiyor (Aşama 3 kayan testte ortadan kalkar).
+- **Onay bekleyen karar:** Hedef günün takvim özelliklerini (haftanın günü one-hot, hafta sonu, resmî tatil; "ufuk" gibi yapısal girdi, k'ya sayılmaz) ekleyip Aşama 2'yi aynı protokolle yeniden koşmak (öneri: EVET; ~4–5 saat arka planda). Ayrıca tek model ailesi önerisi: Lasso (kaynak başına en iyi MASE ortalaması en küçük).
+- **Sıradaki adım:** Kullanıcı tezi okuyup sorularını sorar → karar → (gerekirse) Aşama 2 yeniden koşu → Aşama 3 (TTT, S1/S2, SHAP; RSF/Cox).
 
 ## Arka plan koşuları (kullanıcı "devam edelim" deyince ÖNCE buraya bak)
 - Durum komutu: `make durum` (= `.venv/bin/python -m cloudmon.durum`) — biten/toplam, kalan süre, hata sayısı.
@@ -105,7 +106,7 @@ soru için aşağıdadır; sonuç ne çıkarsa çıksın "evet / hayır / kısme
 ## Açık sorunlar / riskler
 1. **Test döneminde eşik aşımı yok (çözüm kararlaştırıldı):** Eski 90/88/85 eşiklerinde bellek ve disk hiç aşılmıyordu. Yeni olay-temelli 85/80/75 eşiklerinde de test döneminde (genişletmeler sonrası; test maks: vCPU %86,3 saatlik, bellek %77,9, disk %68,7) aşım neredeyse yok. Çözüm: S1 kayan başlangıçlı geriye dönük testle tüm zaman çizgisinde değerlendirilir + sabit test ayrıca raporlanır. Eşik seçimi ve aşım sayıları Malzeme ve Yöntem'de yazılır.
 2. Kapasite değişikliklerinin tamamı eğitim (11.06.2025, 25.09.2025) ve doğrulama (28.01.2026, 18–20.02.2026, 12.03.2026) dönemlerinde; test döneminde değişiklik yok → doğrulama–test farkı beklenmeli.
-3. LaTeX ve pdftotext yok (tez yazımı aşamasında kullanıcıya sorulacak).
+3. ~~LaTeX yok~~ → 2026-11-29 kuruldu (texlive + biber + latexmk + poppler-utils); `make tez` derler ve ek denetimi yapar.
 4. LLM aşaması için Claude API anahtarı gerekli.
 5. **Sızıntı riski (Aşama 0):** raw_logs `event_id` sütunu 140.665 satırda (%18,3) dolu ve 80 olaya bağlı → olay etiketinin kendisi; özellik üretiminde KULLANILMAYACAK. Hazır `category` sütunu yalnız Drain çıktısıyla karşılaştırma için.
 6. ~~TTT günlük toplama türü~~ → karar verildi: günlük MAKSİMUM (karar günlüğüne bkz.).
@@ -167,6 +168,10 @@ soru için aşağıdadır; sonuç ne çıkarsa çıksın "evet / hayır / kısme
 | 2026-11-29 | Taban çizgileri: naif, mevsimsel naif (7), doğrusal trend ve Theil–Sen (W ∈ {30,60,90} iç CV ile), ETS (sönümlü trend + 7 günlük mevsim), SARIMA(1,1,1)(1,0,1)7 + sürüklenme; biçimler sabit | Özelliksiz klasik karşılaştırma; biçimler önceden sabit, teste bakılmadan |
 | 2026-11-29 | Uzun koşular nohup ile oturumdan bağımsız; durum `make durum` | Kullanıcı talebi |
 | 2026-11-29 | Kapasite değişimleri metriklerden basamak olarak saptanır; 14 gün içinde geri dönen düşüşler "geçici" (host arızası) | Tüm geçici düşüşler compute_host_failure olaylarıyla eşleşti; kalıcı olanlar CHG-002/009/011 ve iki disk genişlemesi |
+| 2026-11-29 | Tez artık yalnız `bolumler/yeni/` bölümlerini derler (Giriş, Genel Bilgiler [yer tutucu], Malzeme ve Yöntem, Bulgular ve Tartışma, Sonuçlar [yer tutucu]); eski proje bölümleri `bolumler/*.tex` içinde duruyor ama kullanılmıyor; şablon kılavuzu `sablon_kilavuzu.pdf` olarak saklandı | Eski metinler önceki projeye ait (24/72 saat, R² vb.) ve okuyucuyu yanıltır; kullanıcı yapılanları tezden okumak istedi |
+| 2026-11-29 | LaTeX düzeltmeleri: `\hypersetup{linktoc=page}` (şablon içindekiler başlığını \MakeUppercase ile yazınca bağlantı kodu bozuluyordu; özgün tez.tex de bu makinede derlenmiyordu), Türkçe atıf adları `\extrasturkish`'e eklendi ("Figure" → "Şekil"), tablolarda `\tabloinput` (ilkel \input; \hline çakışması) | Derleme hataları; şablonun kendisinden kaynaklı |
+| 2026-11-29 | `scripts/ek_denetimi.py`: PDF'te atıf numarası + bulunma eki uyumu denetimi (`make tez` sonunda) | Numaralar bölüm eklendikçe kayıyor; "Tablo 3.3'da" gibi hatalar elle yakalanamaz |
+| 2026-11-29 | Aşama 2 sonuçları `cloudmon.rapor_asama2` ile: `results/asama2_raporu.md`, `results/tables/asama2_*.csv`, 2 şekil, `uretilen/asama2.tex` + 6 tablo; Aşama 0 makroları `cloudmon.tex.asama0` | Yönergeler §11: tezde elle sayı yok |
 | 2026-11-29 | Taban çizgilerinde kestirimi başarısız olan başlangıçlarda (yakınsamama, LU hatası, sonlu olmayan ya da fiziksel olarak olanaksız tahmin: Û < 0 veya Û > 2 × o güne kadarki en yüksek U) naif tahmine düşülür; sayı `basarisiz_kestirim` olarak raporlanır | İlk koşu tek bir LU hatasıyla çöktü; ikinci koşuda bellek SARIMA 23.03 ve 29.03.2026 başlangıçlarında ıraksayıp −1e14/−1e17 üretti (MASE 3,4e12). Kural tüm yöntemlere aynı, önceden sabit ve şeffaf; etkilenen yalnız sarima__memory (2 başlangıç) ve sarima__vcpu (1+1) yeniden koşturuldu, diğer 16 iş taramada değişmedi. Başarısız sayısı tezde verilecek |
 
 ## Tamamlanan işler
@@ -179,6 +184,8 @@ soru için aşağıdadır; sonuç ne çıkarsa çıksın "evet / hayır / kısme
 - 2026-11-29 (Aşama 1): `src/cloudmon/logparse.py` (Drain), `src/cloudmon/features.py` (günlük + saatlik havuz), `src/cloudmon/rapor_asama1.py`, `tests/test_features.py` (sızıntı testi dahil; toplam 9 test geçti), `make features`. Çıktılar: `results/asama1_raporu.md`, `results/log_ayristirma_ozet.json`, `results/ozellik_ozet.json`, `results/tables/{log_sablonlar,ozellik_sozlugu_*,ozellik_gruplari_*}.csv`, `results/figures/asama1_yeni_sablon.png`; matrisler `data/processed/` (git dışı).
 
 - 2026-11-29 (Aşama 2, devam ediyor): `src/cloudmon/{secim,asama2,taban,durum}.py`; seçim önbelleği tamam (ön eleme sonrası havuz: yalnız metrik ≈ 164–170, metrik+log ≈ 406–422; korelasyon elemesi ≈ 130–300 özellik). Deneme koşusu (bellek, metrik+log, pearson, k=25): Ridge 0,98, Lasso 1,04, LightGBM 1,22, CatBoost 1,25, XGBoost 1,35 MASE; naif tahmin doğrulamada bellek ≈ 1,39.
+
+- 2026-11-29 (Aşama 2 raporu + tez taslağı): `src/cloudmon/rapor_asama2.py`, `tex.py` (asama0), `scripts/ek_denetimi.py`, Makefile (`make tez`); tez bölümleri `kou-fbe-latex-tez/bolumler/yeni/{giris,genelbilgiler,malzemeveyontem,bulgular,sonuclar,ozet,abstract,kisaltmalar,simgeler}.tex`; `tez.tex` yeni bölümlere bağlandı; PDF 49 sayfa, 0 ek hatası.
 
 ## Veriden doğrulanmış olgular (safir-data/)
 - Dönem: 2025-01-01 00:00 → 2026-06-30 23:00, saatlik 13.104 satır, metrik ve log tablolarında eksik değer yok, zaman ekseni kesintisiz.
