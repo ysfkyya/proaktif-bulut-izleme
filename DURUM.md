@@ -4,14 +4,14 @@
 > Yetkili görev tanımı: `yönergeler.md`. Resmî konu: `Tez Konusu Bildirimi Formu.docx`.
 
 ## Şu anki durum
-- **Aşama:** Aşama 2 (Bileşen 1: özellik seçimi + model × k) ÇALIŞIYOR (arka planda).
-- **Sıradaki adım:** Koşu bitince sonuçların toplanması (tablo, grafik, en iyi model/k), tezin Özellik Seçimi taslağı, ardından B kısmı (RSF/Cox).
+- **Aşama:** Aşama 2 (Bileşen 1: özellik seçimi + model × k). 480/480 deney TAMAM; taban çizgilerinden 2 SARIMA işi düzeltme sonrası yeniden koşuyor.
+- **Sıradaki adım:** SARIMA bitince sonuçların toplanması (tablo, grafik, en iyi model/k), tezin Özellik Seçimi taslağı, ardından B kısmı (RSF/Cox).
 - **Onay bekleyen:** — (koşu bitince Aşama 2 raporu sunulacak). Push edilmemiş commit'ler var (`! git push origin main`).
 
 ## Arka plan koşuları (kullanıcı "devam edelim" deyince ÖNCE buraya bak)
 - Durum komutu: `make durum` (= `.venv/bin/python -m cloudmon.durum`) — biten/toplam, kalan süre, hata sayısı.
 - Aşama 2 deneyleri: `nohup setsid .venv/bin/python -m cloudmon.asama2 deney --isler 8` (2026-11-29 11:3x başlatıldı); çıktı `logs/asama2_deney.out`, kayıt `logs/asama2.log`, biten iş işaretleri `logs/asama2/*.done`, sonuçlar `results/asama2/runs/*.json`. Yarıda kalırsa aynı komut kaldığı yerden devam eder.
-- Taban çizgileri: `.venv/bin/python -m cloudmon.taban` → `results/asama2/taban.json` (ETS/SARIMA her başlangıçta yeniden kestirildiği için ~10–20 dk).
+- Taban çizgileri: 16/18 tamam; ıraksama düzeltmesi sonrası sarima__memory ve sarima__vcpu yeniden koşuyor (2026-11-29, `nohup nice -n 10 .venv/bin/python -m cloudmon.taban > logs/taban.log`; eski dosyalar `results/asama2/taban_eski/`) → iş başına `results/asama2/taban/*.json` (18 iş, kaldığı yerden devam), birleşik `results/asama2/taban.json`. ETS/SARIMA her başlangıçta yeniden kestirildiği için ~1,5 saat. İlk koşu 89 dk sonra SARIMA/ETS "LU decomposition error" ile çökmüş, hiçbir sonuç yazılmamıştı.
 - Seçim önbelleği tamam: `results/asama2/secim/*.json` (24 dosya).
 
 ## Tez kimliği
@@ -167,6 +167,7 @@ soru için aşağıdadır; sonuç ne çıkarsa çıksın "evet / hayır / kısme
 | 2026-11-29 | Taban çizgileri: naif, mevsimsel naif (7), doğrusal trend ve Theil–Sen (W ∈ {30,60,90} iç CV ile), ETS (sönümlü trend + 7 günlük mevsim), SARIMA(1,1,1)(1,0,1)7 + sürüklenme; biçimler sabit | Özelliksiz klasik karşılaştırma; biçimler önceden sabit, teste bakılmadan |
 | 2026-11-29 | Uzun koşular nohup ile oturumdan bağımsız; durum `make durum` | Kullanıcı talebi |
 | 2026-11-29 | Kapasite değişimleri metriklerden basamak olarak saptanır; 14 gün içinde geri dönen düşüşler "geçici" (host arızası) | Tüm geçici düşüşler compute_host_failure olaylarıyla eşleşti; kalıcı olanlar CHG-002/009/011 ve iki disk genişlemesi |
+| 2026-11-29 | Taban çizgilerinde kestirimi başarısız olan başlangıçlarda (yakınsamama, LU hatası, sonlu olmayan ya da fiziksel olarak olanaksız tahmin: Û < 0 veya Û > 2 × o güne kadarki en yüksek U) naif tahmine düşülür; sayı `basarisiz_kestirim` olarak raporlanır | İlk koşu tek bir LU hatasıyla çöktü; ikinci koşuda bellek SARIMA 23.03 ve 29.03.2026 başlangıçlarında ıraksayıp −1e14/−1e17 üretti (MASE 3,4e12). Kural tüm yöntemlere aynı, önceden sabit ve şeffaf; etkilenen yalnız sarima__memory (2 başlangıç) ve sarima__vcpu (1+1) yeniden koşturuldu, diğer 16 iş taramada değişmedi. Başarısız sayısı tezde verilecek |
 
 ## Tamamlanan işler
 - 2026-11-29: Mevcut tez klasörü ve ham veri incelendi; eski "sentetik" anlatımı `malzemeveyontem.tex`'ten çıkarıldı (eski metin sıfırdan yazımda yeniden ele alınacak).

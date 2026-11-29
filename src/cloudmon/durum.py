@@ -24,7 +24,8 @@ def asama2() -> None:
         if j.get("durum") == "tamam":
             by_model.setdefault(j["model"], []).append(j["toplam_sn"])
     for m in C.MODELS:
-        n_done = sum(1 for d in done if f"__{m}__" in d.name)
+        # kimlik: kaynak__havuz__model__yöntem__k — seçim yöntemi adları (lasso, lgbm) modelle çakışır
+        n_done = sum(1 for d in done if d.stem.split("__")[2] == m)
         t = by_model.get(m, [])
         print(f"  {m:9s} {n_done:3d}/{total // len(C.MODELS)}"
               + (f"  ort. {sum(t) / len(t):.0f} sn/iş" if t else ""))
@@ -40,8 +41,16 @@ def asama2() -> None:
         print(f"  hata kaydı: {len(errs)}" + ("" if not errs else "\n   " + "\n   ".join(errs[-5:])))
 
 
+def taban() -> None:
+    parts = C.STAGE2_DIR / "taban"
+    n = len(list(parts.glob("*.json"))) if parts.exists() else 0
+    alive = subprocess.run(["pgrep", "-f", "cloudmon.taban"], capture_output=True, text=True).stdout.split()
+    print(f"Taban çizgileri: {n}/18 tamam; süreç {'ÇALIŞIYOR' if alive else 'çalışmıyor'}")
+
+
 def main() -> None:
     asama2()
+    taban()
 
 
 if __name__ == "__main__":

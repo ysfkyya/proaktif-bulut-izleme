@@ -27,6 +27,8 @@ from cloudmon import config as C
 from cloudmon.asama2 import DAY, data, folds, mase_scale, origins
 
 TREND_WINDOWS = [30, 60, 90]
+# Geçerli tahmin aralığı: 0 ≤ Û ≤ PLAUSIBLE_MAX × (o güne kadarki en yüksek U); dışı başarısız kestirim
+PLAUSIBLE_MAX = 2.0
 METHODS = ["naif", "mevsimsel_naif", "dogrusal_trend", "theil_sen", "ets", "sarima"]
 
 
@@ -66,16 +68,26 @@ def evaluate(method: str, r: str, fold: dict, W: int | None = None) -> dict:
     preds: dict[int, dict] = {h: {} for h in C.H_SELECT}
     starts = origins(fold["deg_bas"], fold["deg_son_hedef"], min(C.H_SELECT))
     starts = starts[starts <= fold["deg_son"]]
+    failed = 0
     for d in starts:
         hs = [h for h in C.H_SELECT if d + h * DAY <= fold["deg_son_hedef"]]
-        for h, v in forecast(method, U, d, hs, W).items():
+        try:
+            fc = forecast(method, U, d, hs, W)
+            # fiziksel olarak olanaksız tahmin = ıraksamış kestirim (ör. SARIMA −1e17)
+            ust = PLAUSIBLE_MAX * float(U.loc[:d].max())
+            if not all(np.isfinite(v) and 0 <= v <= ust for v in fc.values()):
+                raise ValueError("sonlu olmayan ya da olanaksız tahmin")
+        except Exception:  # kestirim başarısızsa o başlangıçta naif tahmine düşülür
+            failed += 1
+            fc = forecast("naif", U, d, hs)
+        for h, v in fc.items():
             preds[h][d] = v
     mase = {}
     for h in C.H_SELECT:
         p = pd.Series(preds[h])
         err = (p - U.loc[p.index + h * DAY].to_numpy()).abs()
         mase[h] = float(err.mean() / mase_scale(r, h))
-    return {"mase": mase, "skor": float(np.mean(list(mase.values()))),
+    return {"mase": mase, "skor": float(np.mean(list(mase.values()))), "basarisiz_kestirim": failed,
             "tahminler": {h: {k.strftime("%Y-%m-%d"): round(v, 4) for k, v in preds[h].items()}
                           for h in C.H_SELECT}}
 
@@ -92,16 +104,31 @@ def task(method: str, r: str) -> dict:
     res["pencere"] = W
     v = evaluate(method, r, F[-1], W)
     res.update({"dogrulama_mase": v["mase"], "dogrulama_skor": v["skor"],
+                "basarisiz_kestirim": v["basarisiz_kestirim"],
                 "dogrulama_tahminleri": v["tahminler"]})
     return res
 
 
+PARTS = C.STAGE2_DIR / "taban"
+
+
+def task_cached(method: str, r: str) -> dict:
+    """Her iş ayrı dosyaya yazılır; koşu kesilirse bitenler yeniden hesaplanmaz."""
+    f = PARTS / f"{method}__{r}.json"
+    if f.exists():
+        return json.loads(f.read_text(encoding="utf-8"))
+    res = task(method, r)
+    f.write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
+    return res
+
+
 def main(n_jobs: int = 2) -> None:
-    out = Parallel(n_jobs=n_jobs)(delayed(task)(m, r) for m in METHODS for r in C.RESOURCES)
-    C.STAGE2_DIR.mkdir(parents=True, exist_ok=True)
+    PARTS.mkdir(parents=True, exist_ok=True)
+    out = Parallel(n_jobs=n_jobs)(delayed(task_cached)(m, r) for m in METHODS for r in C.RESOURCES)
     (C.STAGE2_DIR / "taban.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     for o in out:
-        print(f"{o['kaynak']:7s} {o['yontem']:15s} skor={o['dogrulama_skor']:.3f} W={o['pencere']}")
+        print(f"{o['kaynak']:7s} {o['yontem']:15s} skor={o['dogrulama_skor']:.3f} W={o['pencere']} "
+              f"başarısız={o['basarisiz_kestirim']}")
 
 
 if __name__ == "__main__":
