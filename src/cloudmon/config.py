@@ -50,3 +50,16 @@ RESOURCES = {
     "memory": ("memory_used_gb", "memory_total_gb", "memory_usage_percent"),
     "disk": ("disk_used_tb", "disk_total_tb", "disk_usage_percent"),
 }
+
+# Dönem adları (tablolarda kullanılan sıra)
+PERIODS = {
+    "egitim": (TRAIN_START, TRAIN_END),
+    "dogrulama": (VAL_START, VAL_END),
+    "test": (TEST_START, TEST_END),
+}
+
+# --- Aşama 0: veri denetimi parametreleri (yalnız betimsel) ---------------
+# Bunlar model eşiği DEĞİLDİR; yalnız denetim raporundaki sayımlar içindir.
+AUDIT_APPROACH_PP = 5.0     # "eşiğe yaklaşma" bandı: eşik - 5 yüzde puan
+AUDIT_ROBUST_Z = 5.0        # aykırı değer sayımı: |x - medyan| / (1,4826·MAD) > 5
+AUDIT_IQR_K = 3.0           # aykırı değer sayımı: Q1 - 3·IQR / Q3 + 3·IQR dışı

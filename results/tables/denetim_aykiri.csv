@@ -1,0 +1,15 @@
+sutun,robust_z_asan,iqr_disi,robust_z_asan_oran
+vcpu_used,0,0,0.0
+vcpu_usage_percent,0,0,0.0
+memory_used_gb,0,0,0.0
+memory_total_gb,0,0,0.0
+memory_usage_percent,0,0,0.0
+disk_used_tb,0,0,0.0
+disk_total_tb,0,0,0.0
+disk_usage_percent,0,0,0.0
+api_requests_per_hour,47,37,0.0035866910866910865
+api_latency_ms,235,256,0.017933455433455432
+error_rate_percent,330,338,0.025183150183150184
+network_in_mbps,0,0,0.0
+network_out_mbps,9,10,0.0006868131868131869
+vm_count,0,0,0.0

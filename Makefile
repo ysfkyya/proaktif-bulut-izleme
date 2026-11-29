@@ -6,11 +6,12 @@
 .DEFAULT_GOAL := help
 PY := .venv/bin/python
 
-.PHONY: help setup test all tez
+.PHONY: help setup test all tez audit
 
 help:
 	@echo "make setup  -> .venv kur, requirements-lock.txt'den bağımlılıkları yükle"
 	@echo "make test   -> birim testleri"
+	@echo "make audit  -> Aşama 0: veri denetimi (results/denetim_raporu.md)"
 	@echo "make all    -> tüm hat (aşamalar eklendikçe genişler)"
 	@echo "make tez    -> LaTeX tezini derle"
 
@@ -23,8 +24,10 @@ setup:
 test:
 	$(PY) -m pytest -q
 
-all:
-	@echo "Henüz aşama eklenmedi."
+all: audit
+
+audit:
+	$(PY) -m cloudmon.audit
 
 tez:
 	$(MAKE) -C kou-fbe-latex-tez all

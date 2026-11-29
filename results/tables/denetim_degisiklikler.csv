@@ -1,0 +1,13 @@
+event_id,event_type,baslangic,donem,aciklama,olaydaki_yuzde,metrik_7g_maks_bellek,metrik_7g_maks_vcpu,metrik_anlik_disk
+CHG-001,capacity_order,2025-04-04 09:30:00,egitim,Purchase order for 16 gen-b compute nodes (7-day peak RAM allocation 84.6%),84.6,77.3276,93.8161,
+CHG-002,compute_expansion,2025-06-10 10:00:31,egitim,16 gen-b compute nodes (96 threads / 768 GB each) enabled in nova,,,,
+CHG-003,storage_order,2025-07-25 10:00:00,egitim,Ceph expansion ordered: +140 TB usable (cluster at 75.0%),75.0,,,74.9495
+CHG-004,api_scaleout_order,2025-09-18 10:00:00,egitim,Control-plane scale-out planned: +2 API nodes (7-day peak API utilisation 88%),,,,
+CHG-005,snapshot_retention_change,2025-09-22 10:30:00,egitim,Volume snapshot retention reduced from 14 to 10 days (cleanup job),,,,
+CHG-006,api_scaleout,2025-10-14 21:54:41,egitim,"API nodes api-04, api-05 added behind haproxy",,,,
+CHG-007,capacity_order,2025-12-23 09:30:00,egitim,Purchase order for 16 gen-c compute nodes (7-day peak RAM allocation 85.0%),85.0,77.587,76.9289,
+CHG-008,storage_order,2026-01-24 10:00:00,dogrulama,Ceph expansion ordered: +160 TB usable (cluster at 75.1%),75.1,,,75.0611
+CHG-009,compute_expansion,2026-01-27 10:00:05,dogrulama,16 gen-c compute nodes (128 threads / 1024 GB each) enabled in nova,,,,
+CHG-010,db_pool_tuning,2026-02-09 11:20:00,dogrulama,"Problem mgmt after repeated pool-exhaustion incidents: oslo.db max_pool_size 10->30, max_overflow 20->60; galera max_connections 4096->8192",,,,
+CHG-011,compute_decommission,2026-02-18 10:00:00,dogrulama,"Hardware refresh: 8 gen-a nodes drained (live-migration) and removed: cmp-a-001, cmp-a-002, cmp-a-003, cmp-a-004, cmp-a-005, cmp-a-006, cmp-a-007, cmp-a-008",,,,
+CHG-012,capacity_order,2026-06-25 09:30:00,test,Purchase order for 20 gen-c compute nodes (7-day peak RAM allocation 84.8%),84.8,77.3687,82.3011,

@@ -1,0 +1,16 @@
+sutun,tur,birim,aciklama,eksik,negatif,benzersiz
+vcpu_used,float64,vCPU,kullanılan (ayrılmış) sanal işlemci,0,0,12759
+vcpu_total,int64,vCPU,kurulu sanal işlemci kapasitesi,0,0,38
+vcpu_usage_percent,float64,%,vcpu_used / vcpu_total,0,0,12863
+memory_used_gb,float64,GB,kullanılan bellek,0,0,13038
+memory_total_gb,float64,GB,kurulu bellek kapasitesi,0,0,40
+memory_usage_percent,float64,%,memory_used_gb / memory_total_gb,0,0,12753
+disk_used_tb,float64,TB,kullanılan Ceph alanı,0,0,12607
+disk_total_tb,float64,TB,kullanılabilir Ceph kapasitesi,0,0,3
+disk_usage_percent,float64,%,disk_used_tb / disk_total_tb,0,0,12614
+api_requests_per_hour,float64,istek/saat,API istek sayısı,0,0,13004
+api_latency_ms,float64,ms,ortalama API gecikmesi,0,0,3417
+error_rate_percent,float64,%,hatalı API yanıtı oranı,0,0,1177
+network_in_mbps,float64,Mbit/s,gelen ağ trafiği,0,0,12631
+network_out_mbps,float64,Mbit/s,giden ağ trafiği,0,0,12550
+vm_count,int64,adet,çalışan sanal makine sayısı,0,0,1445
