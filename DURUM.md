@@ -91,6 +91,11 @@ soru için aşağıdadır; sonuç ne çıkarsa çıksın "evet / hayır / kısme
 - Özelliklerin NASIL ve NEDEN oluştuğu Malzeme ve Yöntem'de açık, sade, örnekli anlatılacak: 15 ham metrik → günlük toplama → dönüşümler (gecikme, kayan ortalama/std, eğim) tek metrik örneği (memory_used_gb → 12 özellik) üzerinden tablo ile; log özellikleri Drain şablonu örneğiyle; grup bazında sayı tablosu (eleme öncesi/sonrası).
 - Özellik seçimi adım adım ve ayrıntılı anlatılacak: korelasyon elemesi, filtre (Pearson, MI), gömülü (Lasso, ağaç önemi), k ∈ {25, 50, 100, tümü}, yalnız eğitim verisinde seçim (sızıntı kuralı), akış şeması ile.
 
+- Terimler (tezde tutarlı kullanılacak): ham değişken (kaynaktaki sütun / log satırı) → temel seri (gün/saat başına toplanmış seri) → türetilmiş özellik (temel seriye dönüşüm) → aday özellik havuzu (hepsi) → seçilmiş özellikler (Top-k).
+- TASLAK yazıldı: `kou-fbe-latex-tez/bolumler/yeni/ozellik_uretimi.tex` (Malzeme ve Yöntem → Özellik Üretimi; 9 tablo/şekil/denklem referanslı; sayılar `uretilen/asama1.tex` makrolarından). Henüz tez.tex'e bağlanmadı (yeni Malzeme ve Yöntem bölümü kurulunca \input edilecek; önsöze `\input{uretilen/asama1.tex}`). LaTeX kurulu olmadığından derlenmedi.
+- Tez ekine özellik sözlüğü (results/tables/ozellik_sozlugu_*.csv'den otomatik tablo) eklenecek.
+- Özellik seçimi bölümü Aşama 2 sonunda aynı ayrıntıda yazılacak.
+
 ## Açık sorunlar / riskler
 1. **Test döneminde eşik aşımı yok (çözüm kararlaştırıldı):** Eski 90/88/85 eşiklerinde bellek ve disk hiç aşılmıyordu. Yeni olay-temelli 85/80/75 eşiklerinde de test döneminde (genişletmeler sonrası; test maks: vCPU %86,3 saatlik, bellek %77,9, disk %68,7) aşım neredeyse yok. Çözüm: S1 kayan başlangıçlı geriye dönük testle tüm zaman çizgisinde değerlendirilir + sabit test ayrıca raporlanır. Eşik seçimi ve aşım sayıları Malzeme ve Yöntem'de yazılır.
 2. Kapasite değişikliklerinin tamamı eğitim (11.06.2025, 25.09.2025) ve doğrulama (28.01.2026, 18–20.02.2026, 12.03.2026) dönemlerinde; test döneminde değişiklik yok → doğrulama–test farkı beklenmeli.
@@ -144,6 +149,8 @@ soru için aşağıdadır; sonuç ne çıkarsa çıksın "evet / hayır / kısme
 | 2026-11-29 | Kayan pencereler en az %50 dolulukla başlar (ısınma: günlük 44 gün → 14.02.2025; saatlik 84 saat) | 90 günlük eğim tam pencere beklerse eğitimin dörtte biri kaybolurdu |
 | 2026-11-29 | "Son kapasite değişiminden beri geçen süre" özelliği ÇIKARILDI | Veri başından önce bilinmiyor (vCPU/bellek Haziran, disk Eylül 2025'e kadar boş); zaman indeksi gibi davranıp dışa tahmin riskini artırır; kapasitenin kendisi zaten özellik |
 | 2026-11-29 | `holidays` paketi eklendi (Türkiye resmî tatilleri); python-dateutil 3.0.0 → 2.9.0.post0 düştü (holidays bağımlılığı), lock güncellendi, testler geçti | Bayram dönemlerinde yük değişimi takvim özelliğiyle yakalanabilsin |
+| 2026-11-29 | Tez sayıları için `src/cloudmon/tex.py` → `kou-fbe-latex-tez/uretilen/` (makrolar + tablo gövdeleri); `make features` sonunda üretilir | Yönergeler §11: tezde elle sayı yok |
+| 2026-11-29 | Tez taslak bölümleri `bolumler/yeni/` altında; eski malzemeveyontem.tex'e dokunulmadı | Eski metin önceki projeye ait (24/72 saat); yeni bölüm sıfırdan kurulurken taslaklar birleştirilecek |
 | 2026-11-29 | Kapasite değişimleri metriklerden basamak olarak saptanır; 14 gün içinde geri dönen düşüşler "geçici" (host arızası) | Tüm geçici düşüşler compute_host_failure olaylarıyla eşleşti; kalıcı olanlar CHG-002/009/011 ve iki disk genişlemesi |
 
 ## Tamamlanan işler

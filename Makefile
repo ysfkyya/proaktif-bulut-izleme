@@ -36,6 +36,7 @@ logparse:
 features: logparse
 	$(PY) -m cloudmon.features
 	$(PY) -m cloudmon.rapor_asama1
+	$(PY) -m cloudmon.tex
 
 tez:
 	$(MAKE) -C kou-fbe-latex-tez all
