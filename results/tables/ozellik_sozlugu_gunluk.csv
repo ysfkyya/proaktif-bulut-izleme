@@ -1,0 +1,713 @@
+ozellik,grup,temel_seri,donusum,aciklama
+m_vcpu_used_max__deger,metrik,vcpu_used_max,deger,vcpu_used (günlük en yüksek): o anki değer
+m_vcpu_used_max__gecikme1,metrik,vcpu_used_max,gecikme1,vcpu_used (günlük en yüksek): 1 gün önceki değer
+m_vcpu_used_max__gecikme7,metrik,vcpu_used_max,gecikme7,vcpu_used (günlük en yüksek): 7 gün önceki değer
+m_vcpu_used_max__gecikme14,metrik,vcpu_used_max,gecikme14,vcpu_used (günlük en yüksek): 14 gün önceki değer
+m_vcpu_used_max__gecikme28,metrik,vcpu_used_max,gecikme28,vcpu_used (günlük en yüksek): 28 gün önceki değer
+m_vcpu_used_max__ort7,metrik,vcpu_used_max,ort7,vcpu_used (günlük en yüksek): son 7 gün ortalaması
+m_vcpu_used_max__ort30,metrik,vcpu_used_max,ort30,vcpu_used (günlük en yüksek): son 30 gün ortalaması
+m_vcpu_used_max__std7,metrik,vcpu_used_max,std7,vcpu_used (günlük en yüksek): son 7 gün standart sapması
+m_vcpu_used_max__std30,metrik,vcpu_used_max,std30,vcpu_used (günlük en yüksek): son 30 gün standart sapması
+m_vcpu_used_max__egim7,metrik,vcpu_used_max,egim7,vcpu_used (günlük en yüksek): son 7 gün doğrusal eğimi
+m_vcpu_used_max__egim30,metrik,vcpu_used_max,egim30,vcpu_used (günlük en yüksek): son 30 gün doğrusal eğimi
+m_vcpu_used_max__egim90,metrik,vcpu_used_max,egim90,vcpu_used (günlük en yüksek): son 90 gün doğrusal eğimi
+m_vcpu_used_mean__deger,metrik,vcpu_used_mean,deger,vcpu_used (günlük ortalama): o anki değer
+m_vcpu_used_mean__gecikme1,metrik,vcpu_used_mean,gecikme1,vcpu_used (günlük ortalama): 1 gün önceki değer
+m_vcpu_used_mean__gecikme7,metrik,vcpu_used_mean,gecikme7,vcpu_used (günlük ortalama): 7 gün önceki değer
+m_vcpu_used_mean__gecikme14,metrik,vcpu_used_mean,gecikme14,vcpu_used (günlük ortalama): 14 gün önceki değer
+m_vcpu_used_mean__gecikme28,metrik,vcpu_used_mean,gecikme28,vcpu_used (günlük ortalama): 28 gün önceki değer
+m_vcpu_used_mean__ort7,metrik,vcpu_used_mean,ort7,vcpu_used (günlük ortalama): son 7 gün ortalaması
+m_vcpu_used_mean__ort30,metrik,vcpu_used_mean,ort30,vcpu_used (günlük ortalama): son 30 gün ortalaması
+m_vcpu_used_mean__std7,metrik,vcpu_used_mean,std7,vcpu_used (günlük ortalama): son 7 gün standart sapması
+m_vcpu_used_mean__std30,metrik,vcpu_used_mean,std30,vcpu_used (günlük ortalama): son 30 gün standart sapması
+m_vcpu_used_mean__egim7,metrik,vcpu_used_mean,egim7,vcpu_used (günlük ortalama): son 7 gün doğrusal eğimi
+m_vcpu_used_mean__egim30,metrik,vcpu_used_mean,egim30,vcpu_used (günlük ortalama): son 30 gün doğrusal eğimi
+m_vcpu_used_mean__egim90,metrik,vcpu_used_mean,egim90,vcpu_used (günlük ortalama): son 90 gün doğrusal eğimi
+m_memory_used_gb_max__deger,metrik,memory_used_gb_max,deger,memory_used_gb (günlük en yüksek): o anki değer
+m_memory_used_gb_max__gecikme1,metrik,memory_used_gb_max,gecikme1,memory_used_gb (günlük en yüksek): 1 gün önceki değer
+m_memory_used_gb_max__gecikme7,metrik,memory_used_gb_max,gecikme7,memory_used_gb (günlük en yüksek): 7 gün önceki değer
+m_memory_used_gb_max__gecikme14,metrik,memory_used_gb_max,gecikme14,memory_used_gb (günlük en yüksek): 14 gün önceki değer
+m_memory_used_gb_max__gecikme28,metrik,memory_used_gb_max,gecikme28,memory_used_gb (günlük en yüksek): 28 gün önceki değer
+m_memory_used_gb_max__ort7,metrik,memory_used_gb_max,ort7,memory_used_gb (günlük en yüksek): son 7 gün ortalaması
+m_memory_used_gb_max__ort30,metrik,memory_used_gb_max,ort30,memory_used_gb (günlük en yüksek): son 30 gün ortalaması
+m_memory_used_gb_max__std7,metrik,memory_used_gb_max,std7,memory_used_gb (günlük en yüksek): son 7 gün standart sapması
+m_memory_used_gb_max__std30,metrik,memory_used_gb_max,std30,memory_used_gb (günlük en yüksek): son 30 gün standart sapması
+m_memory_used_gb_max__egim7,metrik,memory_used_gb_max,egim7,memory_used_gb (günlük en yüksek): son 7 gün doğrusal eğimi
+m_memory_used_gb_max__egim30,metrik,memory_used_gb_max,egim30,memory_used_gb (günlük en yüksek): son 30 gün doğrusal eğimi
+m_memory_used_gb_max__egim90,metrik,memory_used_gb_max,egim90,memory_used_gb (günlük en yüksek): son 90 gün doğrusal eğimi
+m_memory_used_gb_mean__deger,metrik,memory_used_gb_mean,deger,memory_used_gb (günlük ortalama): o anki değer
+m_memory_used_gb_mean__gecikme1,metrik,memory_used_gb_mean,gecikme1,memory_used_gb (günlük ortalama): 1 gün önceki değer
+m_memory_used_gb_mean__gecikme7,metrik,memory_used_gb_mean,gecikme7,memory_used_gb (günlük ortalama): 7 gün önceki değer
+m_memory_used_gb_mean__gecikme14,metrik,memory_used_gb_mean,gecikme14,memory_used_gb (günlük ortalama): 14 gün önceki değer
+m_memory_used_gb_mean__gecikme28,metrik,memory_used_gb_mean,gecikme28,memory_used_gb (günlük ortalama): 28 gün önceki değer
+m_memory_used_gb_mean__ort7,metrik,memory_used_gb_mean,ort7,memory_used_gb (günlük ortalama): son 7 gün ortalaması
+m_memory_used_gb_mean__ort30,metrik,memory_used_gb_mean,ort30,memory_used_gb (günlük ortalama): son 30 gün ortalaması
+m_memory_used_gb_mean__std7,metrik,memory_used_gb_mean,std7,memory_used_gb (günlük ortalama): son 7 gün standart sapması
+m_memory_used_gb_mean__std30,metrik,memory_used_gb_mean,std30,memory_used_gb (günlük ortalama): son 30 gün standart sapması
+m_memory_used_gb_mean__egim7,metrik,memory_used_gb_mean,egim7,memory_used_gb (günlük ortalama): son 7 gün doğrusal eğimi
+m_memory_used_gb_mean__egim30,metrik,memory_used_gb_mean,egim30,memory_used_gb (günlük ortalama): son 30 gün doğrusal eğimi
+m_memory_used_gb_mean__egim90,metrik,memory_used_gb_mean,egim90,memory_used_gb (günlük ortalama): son 90 gün doğrusal eğimi
+m_disk_used_tb_max__deger,metrik,disk_used_tb_max,deger,disk_used_tb (günlük en yüksek): o anki değer
+m_disk_used_tb_max__gecikme1,metrik,disk_used_tb_max,gecikme1,disk_used_tb (günlük en yüksek): 1 gün önceki değer
+m_disk_used_tb_max__gecikme7,metrik,disk_used_tb_max,gecikme7,disk_used_tb (günlük en yüksek): 7 gün önceki değer
+m_disk_used_tb_max__gecikme14,metrik,disk_used_tb_max,gecikme14,disk_used_tb (günlük en yüksek): 14 gün önceki değer
+m_disk_used_tb_max__gecikme28,metrik,disk_used_tb_max,gecikme28,disk_used_tb (günlük en yüksek): 28 gün önceki değer
+m_disk_used_tb_max__ort7,metrik,disk_used_tb_max,ort7,disk_used_tb (günlük en yüksek): son 7 gün ortalaması
+m_disk_used_tb_max__ort30,metrik,disk_used_tb_max,ort30,disk_used_tb (günlük en yüksek): son 30 gün ortalaması
+m_disk_used_tb_max__std7,metrik,disk_used_tb_max,std7,disk_used_tb (günlük en yüksek): son 7 gün standart sapması
+m_disk_used_tb_max__std30,metrik,disk_used_tb_max,std30,disk_used_tb (günlük en yüksek): son 30 gün standart sapması
+m_disk_used_tb_max__egim7,metrik,disk_used_tb_max,egim7,disk_used_tb (günlük en yüksek): son 7 gün doğrusal eğimi
+m_disk_used_tb_max__egim30,metrik,disk_used_tb_max,egim30,disk_used_tb (günlük en yüksek): son 30 gün doğrusal eğimi
+m_disk_used_tb_max__egim90,metrik,disk_used_tb_max,egim90,disk_used_tb (günlük en yüksek): son 90 gün doğrusal eğimi
+m_disk_used_tb_mean__deger,metrik,disk_used_tb_mean,deger,disk_used_tb (günlük ortalama): o anki değer
+m_disk_used_tb_mean__gecikme1,metrik,disk_used_tb_mean,gecikme1,disk_used_tb (günlük ortalama): 1 gün önceki değer
+m_disk_used_tb_mean__gecikme7,metrik,disk_used_tb_mean,gecikme7,disk_used_tb (günlük ortalama): 7 gün önceki değer
+m_disk_used_tb_mean__gecikme14,metrik,disk_used_tb_mean,gecikme14,disk_used_tb (günlük ortalama): 14 gün önceki değer
+m_disk_used_tb_mean__gecikme28,metrik,disk_used_tb_mean,gecikme28,disk_used_tb (günlük ortalama): 28 gün önceki değer
+m_disk_used_tb_mean__ort7,metrik,disk_used_tb_mean,ort7,disk_used_tb (günlük ortalama): son 7 gün ortalaması
+m_disk_used_tb_mean__ort30,metrik,disk_used_tb_mean,ort30,disk_used_tb (günlük ortalama): son 30 gün ortalaması
+m_disk_used_tb_mean__std7,metrik,disk_used_tb_mean,std7,disk_used_tb (günlük ortalama): son 7 gün standart sapması
+m_disk_used_tb_mean__std30,metrik,disk_used_tb_mean,std30,disk_used_tb (günlük ortalama): son 30 gün standart sapması
+m_disk_used_tb_mean__egim7,metrik,disk_used_tb_mean,egim7,disk_used_tb (günlük ortalama): son 7 gün doğrusal eğimi
+m_disk_used_tb_mean__egim30,metrik,disk_used_tb_mean,egim30,disk_used_tb (günlük ortalama): son 30 gün doğrusal eğimi
+m_disk_used_tb_mean__egim90,metrik,disk_used_tb_mean,egim90,disk_used_tb (günlük ortalama): son 90 gün doğrusal eğimi
+m_vcpu_usage_percent_max__deger,metrik,vcpu_usage_percent_max,deger,vcpu_usage_percent (günlük en yüksek): o anki değer
+m_vcpu_usage_percent_max__gecikme1,metrik,vcpu_usage_percent_max,gecikme1,vcpu_usage_percent (günlük en yüksek): 1 gün önceki değer
+m_vcpu_usage_percent_max__gecikme7,metrik,vcpu_usage_percent_max,gecikme7,vcpu_usage_percent (günlük en yüksek): 7 gün önceki değer
+m_vcpu_usage_percent_max__gecikme14,metrik,vcpu_usage_percent_max,gecikme14,vcpu_usage_percent (günlük en yüksek): 14 gün önceki değer
+m_vcpu_usage_percent_max__gecikme28,metrik,vcpu_usage_percent_max,gecikme28,vcpu_usage_percent (günlük en yüksek): 28 gün önceki değer
+m_vcpu_usage_percent_max__ort7,metrik,vcpu_usage_percent_max,ort7,vcpu_usage_percent (günlük en yüksek): son 7 gün ortalaması
+m_vcpu_usage_percent_max__ort30,metrik,vcpu_usage_percent_max,ort30,vcpu_usage_percent (günlük en yüksek): son 30 gün ortalaması
+m_vcpu_usage_percent_max__std7,metrik,vcpu_usage_percent_max,std7,vcpu_usage_percent (günlük en yüksek): son 7 gün standart sapması
+m_vcpu_usage_percent_max__std30,metrik,vcpu_usage_percent_max,std30,vcpu_usage_percent (günlük en yüksek): son 30 gün standart sapması
+m_vcpu_usage_percent_max__egim7,metrik,vcpu_usage_percent_max,egim7,vcpu_usage_percent (günlük en yüksek): son 7 gün doğrusal eğimi
+m_vcpu_usage_percent_max__egim30,metrik,vcpu_usage_percent_max,egim30,vcpu_usage_percent (günlük en yüksek): son 30 gün doğrusal eğimi
+m_vcpu_usage_percent_max__egim90,metrik,vcpu_usage_percent_max,egim90,vcpu_usage_percent (günlük en yüksek): son 90 gün doğrusal eğimi
+m_vcpu_usage_percent_mean__deger,metrik,vcpu_usage_percent_mean,deger,vcpu_usage_percent (günlük ortalama): o anki değer
+m_vcpu_usage_percent_mean__gecikme1,metrik,vcpu_usage_percent_mean,gecikme1,vcpu_usage_percent (günlük ortalama): 1 gün önceki değer
+m_vcpu_usage_percent_mean__gecikme7,metrik,vcpu_usage_percent_mean,gecikme7,vcpu_usage_percent (günlük ortalama): 7 gün önceki değer
+m_vcpu_usage_percent_mean__gecikme14,metrik,vcpu_usage_percent_mean,gecikme14,vcpu_usage_percent (günlük ortalama): 14 gün önceki değer
+m_vcpu_usage_percent_mean__gecikme28,metrik,vcpu_usage_percent_mean,gecikme28,vcpu_usage_percent (günlük ortalama): 28 gün önceki değer
+m_vcpu_usage_percent_mean__ort7,metrik,vcpu_usage_percent_mean,ort7,vcpu_usage_percent (günlük ortalama): son 7 gün ortalaması
+m_vcpu_usage_percent_mean__ort30,metrik,vcpu_usage_percent_mean,ort30,vcpu_usage_percent (günlük ortalama): son 30 gün ortalaması
+m_vcpu_usage_percent_mean__std7,metrik,vcpu_usage_percent_mean,std7,vcpu_usage_percent (günlük ortalama): son 7 gün standart sapması
+m_vcpu_usage_percent_mean__std30,metrik,vcpu_usage_percent_mean,std30,vcpu_usage_percent (günlük ortalama): son 30 gün standart sapması
+m_vcpu_usage_percent_mean__egim7,metrik,vcpu_usage_percent_mean,egim7,vcpu_usage_percent (günlük ortalama): son 7 gün doğrusal eğimi
+m_vcpu_usage_percent_mean__egim30,metrik,vcpu_usage_percent_mean,egim30,vcpu_usage_percent (günlük ortalama): son 30 gün doğrusal eğimi
+m_vcpu_usage_percent_mean__egim90,metrik,vcpu_usage_percent_mean,egim90,vcpu_usage_percent (günlük ortalama): son 90 gün doğrusal eğimi
+m_memory_usage_percent_max__deger,metrik,memory_usage_percent_max,deger,memory_usage_percent (günlük en yüksek): o anki değer
+m_memory_usage_percent_max__gecikme1,metrik,memory_usage_percent_max,gecikme1,memory_usage_percent (günlük en yüksek): 1 gün önceki değer
+m_memory_usage_percent_max__gecikme7,metrik,memory_usage_percent_max,gecikme7,memory_usage_percent (günlük en yüksek): 7 gün önceki değer
+m_memory_usage_percent_max__gecikme14,metrik,memory_usage_percent_max,gecikme14,memory_usage_percent (günlük en yüksek): 14 gün önceki değer
+m_memory_usage_percent_max__gecikme28,metrik,memory_usage_percent_max,gecikme28,memory_usage_percent (günlük en yüksek): 28 gün önceki değer
+m_memory_usage_percent_max__ort7,metrik,memory_usage_percent_max,ort7,memory_usage_percent (günlük en yüksek): son 7 gün ortalaması
+m_memory_usage_percent_max__ort30,metrik,memory_usage_percent_max,ort30,memory_usage_percent (günlük en yüksek): son 30 gün ortalaması
+m_memory_usage_percent_max__std7,metrik,memory_usage_percent_max,std7,memory_usage_percent (günlük en yüksek): son 7 gün standart sapması
+m_memory_usage_percent_max__std30,metrik,memory_usage_percent_max,std30,memory_usage_percent (günlük en yüksek): son 30 gün standart sapması
+m_memory_usage_percent_max__egim7,metrik,memory_usage_percent_max,egim7,memory_usage_percent (günlük en yüksek): son 7 gün doğrusal eğimi
+m_memory_usage_percent_max__egim30,metrik,memory_usage_percent_max,egim30,memory_usage_percent (günlük en yüksek): son 30 gün doğrusal eğimi
+m_memory_usage_percent_max__egim90,metrik,memory_usage_percent_max,egim90,memory_usage_percent (günlük en yüksek): son 90 gün doğrusal eğimi
+m_memory_usage_percent_mean__deger,metrik,memory_usage_percent_mean,deger,memory_usage_percent (günlük ortalama): o anki değer
+m_memory_usage_percent_mean__gecikme1,metrik,memory_usage_percent_mean,gecikme1,memory_usage_percent (günlük ortalama): 1 gün önceki değer
+m_memory_usage_percent_mean__gecikme7,metrik,memory_usage_percent_mean,gecikme7,memory_usage_percent (günlük ortalama): 7 gün önceki değer
+m_memory_usage_percent_mean__gecikme14,metrik,memory_usage_percent_mean,gecikme14,memory_usage_percent (günlük ortalama): 14 gün önceki değer
+m_memory_usage_percent_mean__gecikme28,metrik,memory_usage_percent_mean,gecikme28,memory_usage_percent (günlük ortalama): 28 gün önceki değer
+m_memory_usage_percent_mean__ort7,metrik,memory_usage_percent_mean,ort7,memory_usage_percent (günlük ortalama): son 7 gün ortalaması
+m_memory_usage_percent_mean__ort30,metrik,memory_usage_percent_mean,ort30,memory_usage_percent (günlük ortalama): son 30 gün ortalaması
+m_memory_usage_percent_mean__std7,metrik,memory_usage_percent_mean,std7,memory_usage_percent (günlük ortalama): son 7 gün standart sapması
+m_memory_usage_percent_mean__std30,metrik,memory_usage_percent_mean,std30,memory_usage_percent (günlük ortalama): son 30 gün standart sapması
+m_memory_usage_percent_mean__egim7,metrik,memory_usage_percent_mean,egim7,memory_usage_percent (günlük ortalama): son 7 gün doğrusal eğimi
+m_memory_usage_percent_mean__egim30,metrik,memory_usage_percent_mean,egim30,memory_usage_percent (günlük ortalama): son 30 gün doğrusal eğimi
+m_memory_usage_percent_mean__egim90,metrik,memory_usage_percent_mean,egim90,memory_usage_percent (günlük ortalama): son 90 gün doğrusal eğimi
+m_disk_usage_percent_max__deger,metrik,disk_usage_percent_max,deger,disk_usage_percent (günlük en yüksek): o anki değer
+m_disk_usage_percent_max__gecikme1,metrik,disk_usage_percent_max,gecikme1,disk_usage_percent (günlük en yüksek): 1 gün önceki değer
+m_disk_usage_percent_max__gecikme7,metrik,disk_usage_percent_max,gecikme7,disk_usage_percent (günlük en yüksek): 7 gün önceki değer
+m_disk_usage_percent_max__gecikme14,metrik,disk_usage_percent_max,gecikme14,disk_usage_percent (günlük en yüksek): 14 gün önceki değer
+m_disk_usage_percent_max__gecikme28,metrik,disk_usage_percent_max,gecikme28,disk_usage_percent (günlük en yüksek): 28 gün önceki değer
+m_disk_usage_percent_max__ort7,metrik,disk_usage_percent_max,ort7,disk_usage_percent (günlük en yüksek): son 7 gün ortalaması
+m_disk_usage_percent_max__ort30,metrik,disk_usage_percent_max,ort30,disk_usage_percent (günlük en yüksek): son 30 gün ortalaması
+m_disk_usage_percent_max__std7,metrik,disk_usage_percent_max,std7,disk_usage_percent (günlük en yüksek): son 7 gün standart sapması
+m_disk_usage_percent_max__std30,metrik,disk_usage_percent_max,std30,disk_usage_percent (günlük en yüksek): son 30 gün standart sapması
+m_disk_usage_percent_max__egim7,metrik,disk_usage_percent_max,egim7,disk_usage_percent (günlük en yüksek): son 7 gün doğrusal eğimi
+m_disk_usage_percent_max__egim30,metrik,disk_usage_percent_max,egim30,disk_usage_percent (günlük en yüksek): son 30 gün doğrusal eğimi
+m_disk_usage_percent_max__egim90,metrik,disk_usage_percent_max,egim90,disk_usage_percent (günlük en yüksek): son 90 gün doğrusal eğimi
+m_disk_usage_percent_mean__deger,metrik,disk_usage_percent_mean,deger,disk_usage_percent (günlük ortalama): o anki değer
+m_disk_usage_percent_mean__gecikme1,metrik,disk_usage_percent_mean,gecikme1,disk_usage_percent (günlük ortalama): 1 gün önceki değer
+m_disk_usage_percent_mean__gecikme7,metrik,disk_usage_percent_mean,gecikme7,disk_usage_percent (günlük ortalama): 7 gün önceki değer
+m_disk_usage_percent_mean__gecikme14,metrik,disk_usage_percent_mean,gecikme14,disk_usage_percent (günlük ortalama): 14 gün önceki değer
+m_disk_usage_percent_mean__gecikme28,metrik,disk_usage_percent_mean,gecikme28,disk_usage_percent (günlük ortalama): 28 gün önceki değer
+m_disk_usage_percent_mean__ort7,metrik,disk_usage_percent_mean,ort7,disk_usage_percent (günlük ortalama): son 7 gün ortalaması
+m_disk_usage_percent_mean__ort30,metrik,disk_usage_percent_mean,ort30,disk_usage_percent (günlük ortalama): son 30 gün ortalaması
+m_disk_usage_percent_mean__std7,metrik,disk_usage_percent_mean,std7,disk_usage_percent (günlük ortalama): son 7 gün standart sapması
+m_disk_usage_percent_mean__std30,metrik,disk_usage_percent_mean,std30,disk_usage_percent (günlük ortalama): son 30 gün standart sapması
+m_disk_usage_percent_mean__egim7,metrik,disk_usage_percent_mean,egim7,disk_usage_percent (günlük ortalama): son 7 gün doğrusal eğimi
+m_disk_usage_percent_mean__egim30,metrik,disk_usage_percent_mean,egim30,disk_usage_percent (günlük ortalama): son 30 gün doğrusal eğimi
+m_disk_usage_percent_mean__egim90,metrik,disk_usage_percent_mean,egim90,disk_usage_percent (günlük ortalama): son 90 gün doğrusal eğimi
+m_api_requests_per_hour_max__deger,metrik,api_requests_per_hour_max,deger,api_requests_per_hour (günlük en yüksek): o anki değer
+m_api_requests_per_hour_max__gecikme1,metrik,api_requests_per_hour_max,gecikme1,api_requests_per_hour (günlük en yüksek): 1 gün önceki değer
+m_api_requests_per_hour_max__gecikme7,metrik,api_requests_per_hour_max,gecikme7,api_requests_per_hour (günlük en yüksek): 7 gün önceki değer
+m_api_requests_per_hour_max__gecikme14,metrik,api_requests_per_hour_max,gecikme14,api_requests_per_hour (günlük en yüksek): 14 gün önceki değer
+m_api_requests_per_hour_max__gecikme28,metrik,api_requests_per_hour_max,gecikme28,api_requests_per_hour (günlük en yüksek): 28 gün önceki değer
+m_api_requests_per_hour_max__ort7,metrik,api_requests_per_hour_max,ort7,api_requests_per_hour (günlük en yüksek): son 7 gün ortalaması
+m_api_requests_per_hour_max__ort30,metrik,api_requests_per_hour_max,ort30,api_requests_per_hour (günlük en yüksek): son 30 gün ortalaması
+m_api_requests_per_hour_max__std7,metrik,api_requests_per_hour_max,std7,api_requests_per_hour (günlük en yüksek): son 7 gün standart sapması
+m_api_requests_per_hour_max__std30,metrik,api_requests_per_hour_max,std30,api_requests_per_hour (günlük en yüksek): son 30 gün standart sapması
+m_api_requests_per_hour_max__egim7,metrik,api_requests_per_hour_max,egim7,api_requests_per_hour (günlük en yüksek): son 7 gün doğrusal eğimi
+m_api_requests_per_hour_max__egim30,metrik,api_requests_per_hour_max,egim30,api_requests_per_hour (günlük en yüksek): son 30 gün doğrusal eğimi
+m_api_requests_per_hour_max__egim90,metrik,api_requests_per_hour_max,egim90,api_requests_per_hour (günlük en yüksek): son 90 gün doğrusal eğimi
+m_api_requests_per_hour_mean__deger,metrik,api_requests_per_hour_mean,deger,api_requests_per_hour (günlük ortalama): o anki değer
+m_api_requests_per_hour_mean__gecikme1,metrik,api_requests_per_hour_mean,gecikme1,api_requests_per_hour (günlük ortalama): 1 gün önceki değer
+m_api_requests_per_hour_mean__gecikme7,metrik,api_requests_per_hour_mean,gecikme7,api_requests_per_hour (günlük ortalama): 7 gün önceki değer
+m_api_requests_per_hour_mean__gecikme14,metrik,api_requests_per_hour_mean,gecikme14,api_requests_per_hour (günlük ortalama): 14 gün önceki değer
+m_api_requests_per_hour_mean__gecikme28,metrik,api_requests_per_hour_mean,gecikme28,api_requests_per_hour (günlük ortalama): 28 gün önceki değer
+m_api_requests_per_hour_mean__ort7,metrik,api_requests_per_hour_mean,ort7,api_requests_per_hour (günlük ortalama): son 7 gün ortalaması
+m_api_requests_per_hour_mean__ort30,metrik,api_requests_per_hour_mean,ort30,api_requests_per_hour (günlük ortalama): son 30 gün ortalaması
+m_api_requests_per_hour_mean__std7,metrik,api_requests_per_hour_mean,std7,api_requests_per_hour (günlük ortalama): son 7 gün standart sapması
+m_api_requests_per_hour_mean__std30,metrik,api_requests_per_hour_mean,std30,api_requests_per_hour (günlük ortalama): son 30 gün standart sapması
+m_api_requests_per_hour_mean__egim7,metrik,api_requests_per_hour_mean,egim7,api_requests_per_hour (günlük ortalama): son 7 gün doğrusal eğimi
+m_api_requests_per_hour_mean__egim30,metrik,api_requests_per_hour_mean,egim30,api_requests_per_hour (günlük ortalama): son 30 gün doğrusal eğimi
+m_api_requests_per_hour_mean__egim90,metrik,api_requests_per_hour_mean,egim90,api_requests_per_hour (günlük ortalama): son 90 gün doğrusal eğimi
+m_api_latency_ms_max__deger,metrik,api_latency_ms_max,deger,api_latency_ms (günlük en yüksek): o anki değer
+m_api_latency_ms_max__gecikme1,metrik,api_latency_ms_max,gecikme1,api_latency_ms (günlük en yüksek): 1 gün önceki değer
+m_api_latency_ms_max__gecikme7,metrik,api_latency_ms_max,gecikme7,api_latency_ms (günlük en yüksek): 7 gün önceki değer
+m_api_latency_ms_max__gecikme14,metrik,api_latency_ms_max,gecikme14,api_latency_ms (günlük en yüksek): 14 gün önceki değer
+m_api_latency_ms_max__gecikme28,metrik,api_latency_ms_max,gecikme28,api_latency_ms (günlük en yüksek): 28 gün önceki değer
+m_api_latency_ms_max__ort7,metrik,api_latency_ms_max,ort7,api_latency_ms (günlük en yüksek): son 7 gün ortalaması
+m_api_latency_ms_max__ort30,metrik,api_latency_ms_max,ort30,api_latency_ms (günlük en yüksek): son 30 gün ortalaması
+m_api_latency_ms_max__std7,metrik,api_latency_ms_max,std7,api_latency_ms (günlük en yüksek): son 7 gün standart sapması
+m_api_latency_ms_max__std30,metrik,api_latency_ms_max,std30,api_latency_ms (günlük en yüksek): son 30 gün standart sapması
+m_api_latency_ms_max__egim7,metrik,api_latency_ms_max,egim7,api_latency_ms (günlük en yüksek): son 7 gün doğrusal eğimi
+m_api_latency_ms_max__egim30,metrik,api_latency_ms_max,egim30,api_latency_ms (günlük en yüksek): son 30 gün doğrusal eğimi
+m_api_latency_ms_max__egim90,metrik,api_latency_ms_max,egim90,api_latency_ms (günlük en yüksek): son 90 gün doğrusal eğimi
+m_api_latency_ms_mean__deger,metrik,api_latency_ms_mean,deger,api_latency_ms (günlük ortalama): o anki değer
+m_api_latency_ms_mean__gecikme1,metrik,api_latency_ms_mean,gecikme1,api_latency_ms (günlük ortalama): 1 gün önceki değer
+m_api_latency_ms_mean__gecikme7,metrik,api_latency_ms_mean,gecikme7,api_latency_ms (günlük ortalama): 7 gün önceki değer
+m_api_latency_ms_mean__gecikme14,metrik,api_latency_ms_mean,gecikme14,api_latency_ms (günlük ortalama): 14 gün önceki değer
+m_api_latency_ms_mean__gecikme28,metrik,api_latency_ms_mean,gecikme28,api_latency_ms (günlük ortalama): 28 gün önceki değer
+m_api_latency_ms_mean__ort7,metrik,api_latency_ms_mean,ort7,api_latency_ms (günlük ortalama): son 7 gün ortalaması
+m_api_latency_ms_mean__ort30,metrik,api_latency_ms_mean,ort30,api_latency_ms (günlük ortalama): son 30 gün ortalaması
+m_api_latency_ms_mean__std7,metrik,api_latency_ms_mean,std7,api_latency_ms (günlük ortalama): son 7 gün standart sapması
+m_api_latency_ms_mean__std30,metrik,api_latency_ms_mean,std30,api_latency_ms (günlük ortalama): son 30 gün standart sapması
+m_api_latency_ms_mean__egim7,metrik,api_latency_ms_mean,egim7,api_latency_ms (günlük ortalama): son 7 gün doğrusal eğimi
+m_api_latency_ms_mean__egim30,metrik,api_latency_ms_mean,egim30,api_latency_ms (günlük ortalama): son 30 gün doğrusal eğimi
+m_api_latency_ms_mean__egim90,metrik,api_latency_ms_mean,egim90,api_latency_ms (günlük ortalama): son 90 gün doğrusal eğimi
+m_error_rate_percent_max__deger,metrik,error_rate_percent_max,deger,error_rate_percent (günlük en yüksek): o anki değer
+m_error_rate_percent_max__gecikme1,metrik,error_rate_percent_max,gecikme1,error_rate_percent (günlük en yüksek): 1 gün önceki değer
+m_error_rate_percent_max__gecikme7,metrik,error_rate_percent_max,gecikme7,error_rate_percent (günlük en yüksek): 7 gün önceki değer
+m_error_rate_percent_max__gecikme14,metrik,error_rate_percent_max,gecikme14,error_rate_percent (günlük en yüksek): 14 gün önceki değer
+m_error_rate_percent_max__gecikme28,metrik,error_rate_percent_max,gecikme28,error_rate_percent (günlük en yüksek): 28 gün önceki değer
+m_error_rate_percent_max__ort7,metrik,error_rate_percent_max,ort7,error_rate_percent (günlük en yüksek): son 7 gün ortalaması
+m_error_rate_percent_max__ort30,metrik,error_rate_percent_max,ort30,error_rate_percent (günlük en yüksek): son 30 gün ortalaması
+m_error_rate_percent_max__std7,metrik,error_rate_percent_max,std7,error_rate_percent (günlük en yüksek): son 7 gün standart sapması
+m_error_rate_percent_max__std30,metrik,error_rate_percent_max,std30,error_rate_percent (günlük en yüksek): son 30 gün standart sapması
+m_error_rate_percent_max__egim7,metrik,error_rate_percent_max,egim7,error_rate_percent (günlük en yüksek): son 7 gün doğrusal eğimi
+m_error_rate_percent_max__egim30,metrik,error_rate_percent_max,egim30,error_rate_percent (günlük en yüksek): son 30 gün doğrusal eğimi
+m_error_rate_percent_max__egim90,metrik,error_rate_percent_max,egim90,error_rate_percent (günlük en yüksek): son 90 gün doğrusal eğimi
+m_error_rate_percent_mean__deger,metrik,error_rate_percent_mean,deger,error_rate_percent (günlük ortalama): o anki değer
+m_error_rate_percent_mean__gecikme1,metrik,error_rate_percent_mean,gecikme1,error_rate_percent (günlük ortalama): 1 gün önceki değer
+m_error_rate_percent_mean__gecikme7,metrik,error_rate_percent_mean,gecikme7,error_rate_percent (günlük ortalama): 7 gün önceki değer
+m_error_rate_percent_mean__gecikme14,metrik,error_rate_percent_mean,gecikme14,error_rate_percent (günlük ortalama): 14 gün önceki değer
+m_error_rate_percent_mean__gecikme28,metrik,error_rate_percent_mean,gecikme28,error_rate_percent (günlük ortalama): 28 gün önceki değer
+m_error_rate_percent_mean__ort7,metrik,error_rate_percent_mean,ort7,error_rate_percent (günlük ortalama): son 7 gün ortalaması
+m_error_rate_percent_mean__ort30,metrik,error_rate_percent_mean,ort30,error_rate_percent (günlük ortalama): son 30 gün ortalaması
+m_error_rate_percent_mean__std7,metrik,error_rate_percent_mean,std7,error_rate_percent (günlük ortalama): son 7 gün standart sapması
+m_error_rate_percent_mean__std30,metrik,error_rate_percent_mean,std30,error_rate_percent (günlük ortalama): son 30 gün standart sapması
+m_error_rate_percent_mean__egim7,metrik,error_rate_percent_mean,egim7,error_rate_percent (günlük ortalama): son 7 gün doğrusal eğimi
+m_error_rate_percent_mean__egim30,metrik,error_rate_percent_mean,egim30,error_rate_percent (günlük ortalama): son 30 gün doğrusal eğimi
+m_error_rate_percent_mean__egim90,metrik,error_rate_percent_mean,egim90,error_rate_percent (günlük ortalama): son 90 gün doğrusal eğimi
+m_network_in_mbps_max__deger,metrik,network_in_mbps_max,deger,network_in_mbps (günlük en yüksek): o anki değer
+m_network_in_mbps_max__gecikme1,metrik,network_in_mbps_max,gecikme1,network_in_mbps (günlük en yüksek): 1 gün önceki değer
+m_network_in_mbps_max__gecikme7,metrik,network_in_mbps_max,gecikme7,network_in_mbps (günlük en yüksek): 7 gün önceki değer
+m_network_in_mbps_max__gecikme14,metrik,network_in_mbps_max,gecikme14,network_in_mbps (günlük en yüksek): 14 gün önceki değer
+m_network_in_mbps_max__gecikme28,metrik,network_in_mbps_max,gecikme28,network_in_mbps (günlük en yüksek): 28 gün önceki değer
+m_network_in_mbps_max__ort7,metrik,network_in_mbps_max,ort7,network_in_mbps (günlük en yüksek): son 7 gün ortalaması
+m_network_in_mbps_max__ort30,metrik,network_in_mbps_max,ort30,network_in_mbps (günlük en yüksek): son 30 gün ortalaması
+m_network_in_mbps_max__std7,metrik,network_in_mbps_max,std7,network_in_mbps (günlük en yüksek): son 7 gün standart sapması
+m_network_in_mbps_max__std30,metrik,network_in_mbps_max,std30,network_in_mbps (günlük en yüksek): son 30 gün standart sapması
+m_network_in_mbps_max__egim7,metrik,network_in_mbps_max,egim7,network_in_mbps (günlük en yüksek): son 7 gün doğrusal eğimi
+m_network_in_mbps_max__egim30,metrik,network_in_mbps_max,egim30,network_in_mbps (günlük en yüksek): son 30 gün doğrusal eğimi
+m_network_in_mbps_max__egim90,metrik,network_in_mbps_max,egim90,network_in_mbps (günlük en yüksek): son 90 gün doğrusal eğimi
+m_network_in_mbps_mean__deger,metrik,network_in_mbps_mean,deger,network_in_mbps (günlük ortalama): o anki değer
+m_network_in_mbps_mean__gecikme1,metrik,network_in_mbps_mean,gecikme1,network_in_mbps (günlük ortalama): 1 gün önceki değer
+m_network_in_mbps_mean__gecikme7,metrik,network_in_mbps_mean,gecikme7,network_in_mbps (günlük ortalama): 7 gün önceki değer
+m_network_in_mbps_mean__gecikme14,metrik,network_in_mbps_mean,gecikme14,network_in_mbps (günlük ortalama): 14 gün önceki değer
+m_network_in_mbps_mean__gecikme28,metrik,network_in_mbps_mean,gecikme28,network_in_mbps (günlük ortalama): 28 gün önceki değer
+m_network_in_mbps_mean__ort7,metrik,network_in_mbps_mean,ort7,network_in_mbps (günlük ortalama): son 7 gün ortalaması
+m_network_in_mbps_mean__ort30,metrik,network_in_mbps_mean,ort30,network_in_mbps (günlük ortalama): son 30 gün ortalaması
+m_network_in_mbps_mean__std7,metrik,network_in_mbps_mean,std7,network_in_mbps (günlük ortalama): son 7 gün standart sapması
+m_network_in_mbps_mean__std30,metrik,network_in_mbps_mean,std30,network_in_mbps (günlük ortalama): son 30 gün standart sapması
+m_network_in_mbps_mean__egim7,metrik,network_in_mbps_mean,egim7,network_in_mbps (günlük ortalama): son 7 gün doğrusal eğimi
+m_network_in_mbps_mean__egim30,metrik,network_in_mbps_mean,egim30,network_in_mbps (günlük ortalama): son 30 gün doğrusal eğimi
+m_network_in_mbps_mean__egim90,metrik,network_in_mbps_mean,egim90,network_in_mbps (günlük ortalama): son 90 gün doğrusal eğimi
+m_network_out_mbps_max__deger,metrik,network_out_mbps_max,deger,network_out_mbps (günlük en yüksek): o anki değer
+m_network_out_mbps_max__gecikme1,metrik,network_out_mbps_max,gecikme1,network_out_mbps (günlük en yüksek): 1 gün önceki değer
+m_network_out_mbps_max__gecikme7,metrik,network_out_mbps_max,gecikme7,network_out_mbps (günlük en yüksek): 7 gün önceki değer
+m_network_out_mbps_max__gecikme14,metrik,network_out_mbps_max,gecikme14,network_out_mbps (günlük en yüksek): 14 gün önceki değer
+m_network_out_mbps_max__gecikme28,metrik,network_out_mbps_max,gecikme28,network_out_mbps (günlük en yüksek): 28 gün önceki değer
+m_network_out_mbps_max__ort7,metrik,network_out_mbps_max,ort7,network_out_mbps (günlük en yüksek): son 7 gün ortalaması
+m_network_out_mbps_max__ort30,metrik,network_out_mbps_max,ort30,network_out_mbps (günlük en yüksek): son 30 gün ortalaması
+m_network_out_mbps_max__std7,metrik,network_out_mbps_max,std7,network_out_mbps (günlük en yüksek): son 7 gün standart sapması
+m_network_out_mbps_max__std30,metrik,network_out_mbps_max,std30,network_out_mbps (günlük en yüksek): son 30 gün standart sapması
+m_network_out_mbps_max__egim7,metrik,network_out_mbps_max,egim7,network_out_mbps (günlük en yüksek): son 7 gün doğrusal eğimi
+m_network_out_mbps_max__egim30,metrik,network_out_mbps_max,egim30,network_out_mbps (günlük en yüksek): son 30 gün doğrusal eğimi
+m_network_out_mbps_max__egim90,metrik,network_out_mbps_max,egim90,network_out_mbps (günlük en yüksek): son 90 gün doğrusal eğimi
+m_network_out_mbps_mean__deger,metrik,network_out_mbps_mean,deger,network_out_mbps (günlük ortalama): o anki değer
+m_network_out_mbps_mean__gecikme1,metrik,network_out_mbps_mean,gecikme1,network_out_mbps (günlük ortalama): 1 gün önceki değer
+m_network_out_mbps_mean__gecikme7,metrik,network_out_mbps_mean,gecikme7,network_out_mbps (günlük ortalama): 7 gün önceki değer
+m_network_out_mbps_mean__gecikme14,metrik,network_out_mbps_mean,gecikme14,network_out_mbps (günlük ortalama): 14 gün önceki değer
+m_network_out_mbps_mean__gecikme28,metrik,network_out_mbps_mean,gecikme28,network_out_mbps (günlük ortalama): 28 gün önceki değer
+m_network_out_mbps_mean__ort7,metrik,network_out_mbps_mean,ort7,network_out_mbps (günlük ortalama): son 7 gün ortalaması
+m_network_out_mbps_mean__ort30,metrik,network_out_mbps_mean,ort30,network_out_mbps (günlük ortalama): son 30 gün ortalaması
+m_network_out_mbps_mean__std7,metrik,network_out_mbps_mean,std7,network_out_mbps (günlük ortalama): son 7 gün standart sapması
+m_network_out_mbps_mean__std30,metrik,network_out_mbps_mean,std30,network_out_mbps (günlük ortalama): son 30 gün standart sapması
+m_network_out_mbps_mean__egim7,metrik,network_out_mbps_mean,egim7,network_out_mbps (günlük ortalama): son 7 gün doğrusal eğimi
+m_network_out_mbps_mean__egim30,metrik,network_out_mbps_mean,egim30,network_out_mbps (günlük ortalama): son 30 gün doğrusal eğimi
+m_network_out_mbps_mean__egim90,metrik,network_out_mbps_mean,egim90,network_out_mbps (günlük ortalama): son 90 gün doğrusal eğimi
+m_vm_count_max__deger,metrik,vm_count_max,deger,vm_count (günlük en yüksek): o anki değer
+m_vm_count_max__gecikme1,metrik,vm_count_max,gecikme1,vm_count (günlük en yüksek): 1 gün önceki değer
+m_vm_count_max__gecikme7,metrik,vm_count_max,gecikme7,vm_count (günlük en yüksek): 7 gün önceki değer
+m_vm_count_max__gecikme14,metrik,vm_count_max,gecikme14,vm_count (günlük en yüksek): 14 gün önceki değer
+m_vm_count_max__gecikme28,metrik,vm_count_max,gecikme28,vm_count (günlük en yüksek): 28 gün önceki değer
+m_vm_count_max__ort7,metrik,vm_count_max,ort7,vm_count (günlük en yüksek): son 7 gün ortalaması
+m_vm_count_max__ort30,metrik,vm_count_max,ort30,vm_count (günlük en yüksek): son 30 gün ortalaması
+m_vm_count_max__std7,metrik,vm_count_max,std7,vm_count (günlük en yüksek): son 7 gün standart sapması
+m_vm_count_max__std30,metrik,vm_count_max,std30,vm_count (günlük en yüksek): son 30 gün standart sapması
+m_vm_count_max__egim7,metrik,vm_count_max,egim7,vm_count (günlük en yüksek): son 7 gün doğrusal eğimi
+m_vm_count_max__egim30,metrik,vm_count_max,egim30,vm_count (günlük en yüksek): son 30 gün doğrusal eğimi
+m_vm_count_max__egim90,metrik,vm_count_max,egim90,vm_count (günlük en yüksek): son 90 gün doğrusal eğimi
+m_vm_count_mean__deger,metrik,vm_count_mean,deger,vm_count (günlük ortalama): o anki değer
+m_vm_count_mean__gecikme1,metrik,vm_count_mean,gecikme1,vm_count (günlük ortalama): 1 gün önceki değer
+m_vm_count_mean__gecikme7,metrik,vm_count_mean,gecikme7,vm_count (günlük ortalama): 7 gün önceki değer
+m_vm_count_mean__gecikme14,metrik,vm_count_mean,gecikme14,vm_count (günlük ortalama): 14 gün önceki değer
+m_vm_count_mean__gecikme28,metrik,vm_count_mean,gecikme28,vm_count (günlük ortalama): 28 gün önceki değer
+m_vm_count_mean__ort7,metrik,vm_count_mean,ort7,vm_count (günlük ortalama): son 7 gün ortalaması
+m_vm_count_mean__ort30,metrik,vm_count_mean,ort30,vm_count (günlük ortalama): son 30 gün ortalaması
+m_vm_count_mean__std7,metrik,vm_count_mean,std7,vm_count (günlük ortalama): son 7 gün standart sapması
+m_vm_count_mean__std30,metrik,vm_count_mean,std30,vm_count (günlük ortalama): son 30 gün standart sapması
+m_vm_count_mean__egim7,metrik,vm_count_mean,egim7,vm_count (günlük ortalama): son 7 gün doğrusal eğimi
+m_vm_count_mean__egim30,metrik,vm_count_mean,egim30,vm_count (günlük ortalama): son 30 gün doğrusal eğimi
+m_vm_count_mean__egim90,metrik,vm_count_mean,egim90,vm_count (günlük ortalama): son 90 gün doğrusal eğimi
+c_vcpu__kapasite,kapasite,vcpu,kapasite,vcpu kurulu kapasitesi (gün sonu)
+c_vcpu__esige_pay,kapasite,vcpu,esige_pay,kapasite × eşik (%85) − kullanılan (günlük en yüksek); eşiğe kalan mutlak pay
+c_memory__kapasite,kapasite,memory,kapasite,memory kurulu kapasitesi (gün sonu)
+c_memory__esige_pay,kapasite,memory,esige_pay,kapasite × eşik (%80) − kullanılan (günlük en yüksek); eşiğe kalan mutlak pay
+c_disk__kapasite,kapasite,disk,kapasite,disk kurulu kapasitesi (gün sonu)
+c_disk__esige_pay,kapasite,disk,esige_pay,kapasite × eşik (%75) − kullanılan (günlük en yüksek); eşiğe kalan mutlak pay
+t_haftanin_gunu,takvim,haftanin_gunu,,haftanın günü (0 = pazartesi)
+t_hafta_sonu,takvim,hafta_sonu,,hafta sonu mu (1/0)
+t_resmi_tatil,takvim,resmi_tatil,,Türkiye resmî tatili mi (1/0)
+t_ay,takvim,ay,,ay (1–12)
+t_ayin_gunu,takvim,ayin_gunu,,ayın günü
+l_sablon_yeni__deger,log,sablon_yeni,deger,şablon -1 sayısı «<eğitimde görülmemiş şablon>»: o anki değer
+l_sablon_yeni__ort7,log,sablon_yeni,ort7,şablon -1 sayısı «<eğitimde görülmemiş şablon>»: son 7 gün ortalaması
+l_sablon_yeni__rz28,log,sablon_yeni,rz28,şablon -1 sayısı «<eğitimde görülmemiş şablon>»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon1__deger,log,sablon1,deger,şablon 1 sayısı «Slow request: <*> /v3/auth/tokens took <NUM>»: o anki değer
+l_sablon1__ort7,log,sablon1,ort7,şablon 1 sayısı «Slow request: <*> /v3/auth/tokens took <NUM>»: son 7 gün ortalaması
+l_sablon1__rz28,log,sablon1,rz28,şablon 1 sayısı «Slow request: <*> /v3/auth/tokens took <NUM>»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon2__deger,log,sablon2,deger,şablon 2 sayısı «[instance: <UUID>] Disk vda latency high: avg write latency <NUM> ms over last <»: o anki değer
+l_sablon2__ort7,log,sablon2,ort7,şablon 2 sayısı «[instance: <UUID>] Disk vda latency high: avg write latency <NUM> ms over last <»: son 7 gün ortalaması
+l_sablon2__rz28,log,sablon2,rz28,şablon 2 sayısı «[instance: <UUID>] Disk vda latency high: avg write latency <NUM> ms over last <»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon3__deger,log,sablon3,deger,şablon 3 sayısı «Timed out waiting for port <UUID> to become ACTIVE after binding on host <HOST>»: o anki değer
+l_sablon3__ort7,log,sablon3,ort7,şablon 3 sayısı «Timed out waiting for port <UUID> to become ACTIVE after binding on host <HOST>»: son 7 gün ortalaması
+l_sablon3__rz28,log,sablon3,rz28,şablon 3 sayısı «Timed out waiting for port <UUID> to become ACTIVE after binding on host <HOST>»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon4__deger,log,sablon4,deger,şablon 4 sayısı «Got no allocation candidates from the Placement API. This could be due to insuff»: o anki değer
+l_sablon4__ort7,log,sablon4,ort7,şablon 4 sayısı «Got no allocation candidates from the Placement API. This could be due to insuff»: son 7 gün ortalaması
+l_sablon4__rz28,log,sablon4,rz28,şablon 4 sayısı «Got no allocation candidates from the Placement API. This could be due to insuff»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon5__deger,log,sablon5,deger,şablon 5 sayısı «[instance: <UUID>] Took <NUM> seconds to spawn the instance on the hypervisor.»: o anki değer
+l_sablon5__ort7,log,sablon5,ort7,şablon 5 sayısı «[instance: <UUID>] Took <NUM> seconds to spawn the instance on the hypervisor.»: son 7 gün ortalaması
+l_sablon5__rz28,log,sablon5,rz28,şablon 5 sayısı «[instance: <UUID>] Took <NUM> seconds to spawn the instance on the hypervisor.»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon6__deger,log,sablon6,deger,şablon 6 sayısı «Failed to validate token: The request you have made requires authentication.»: o anki değer
+l_sablon6__ort7,log,sablon6,ort7,şablon 6 sayısı «Failed to validate token: The request you have made requires authentication.»: son 7 gün ortalaması
+l_sablon6__rz28,log,sablon6,rz28,şablon 6 sayısı «Failed to validate token: The request you have made requires authentication.»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon7__deger,log,sablon7,deger,şablon 7 sayısı «Function <*> run outlasted interval by <NUM> sec»: o anki değer
+l_sablon7__ort7,log,sablon7,ort7,şablon 7 sayısı «Function <*> run outlasted interval by <NUM> sec»: son 7 gün ortalaması
+l_sablon7__rz28,log,sablon7,rz28,şablon 7 sayısı «Function <*> run outlasted interval by <NUM> sec»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon8__deger,log,sablon8,deger,"şablon 8 sayısı «[<UUID>] A recoverable connection/channel error occurred, trying to reconnect: [»: o anki değer"
+l_sablon8__ort7,log,sablon8,ort7,"şablon 8 sayısı «[<UUID>] A recoverable connection/channel error occurred, trying to reconnect: [»: son 7 gün ortalaması"
+l_sablon8__rz28,log,sablon8,rz28,"şablon 8 sayısı «[<UUID>] A recoverable connection/channel error occurred, trying to reconnect: [»: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon9__deger,log,sablon9,deger,"şablon 9 sayısı «DB error, retrying: (pymysql.err.OperationalError) (<NUM>, 'Deadlock found when »: o anki değer"
+l_sablon9__ort7,log,sablon9,ort7,"şablon 9 sayısı «DB error, retrying: (pymysql.err.OperationalError) (<NUM>, 'Deadlock found when »: son 7 gün ortalaması"
+l_sablon9__rz28,log,sablon9,rz28,"şablon 9 sayısı «DB error, retrying: (pymysql.err.OperationalError) (<NUM>, 'Deadlock found when »: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon10__deger,log,sablon10,deger,şablon 10 sayısı «Backup id <UUID>: create failed: rbd.Timeout: [errno <NUM>] RBD operation timeou»: o anki değer
+l_sablon10__ort7,log,sablon10,ort7,şablon 10 sayısı «Backup id <UUID>: create failed: rbd.Timeout: [errno <NUM>] RBD operation timeou»: son 7 gün ortalaması
+l_sablon10__rz28,log,sablon10,rz28,şablon 10 sayısı «Backup id <UUID>: create failed: rbd.Timeout: [errno <NUM>] RBD operation timeou»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon11__deger,log,sablon11,deger,şablon 11 sayısı «[instance: <UUID>] Setting instance to ERROR state.: nova.exception.MaxRetriesEx»: o anki değer
+l_sablon11__ort7,log,sablon11,ort7,şablon 11 sayısı «[instance: <UUID>] Setting instance to ERROR state.: nova.exception.MaxRetriesEx»: son 7 gün ortalaması
+l_sablon11__rz28,log,sablon11,rz28,şablon 11 sayısı «[instance: <UUID>] Setting instance to ERROR state.: nova.exception.MaxRetriesEx»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon12__deger,log,sablon12,deger,"şablon 12 sayısı «QueuePool overflow in use: <NUM>/<NUM> connections (pool_size=<NUM>, checked out»: o anki değer"
+l_sablon12__ort7,log,sablon12,ort7,"şablon 12 sayısı «QueuePool overflow in use: <NUM>/<NUM> connections (pool_size=<NUM>, checked out»: son 7 gün ortalaması"
+l_sablon12__rz28,log,sablon12,rz28,"şablon 12 sayısı «QueuePool overflow in use: <NUM>/<NUM> connections (pool_size=<NUM>, checked out»: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon13__deger,log,sablon13,deger,şablon 13 sayısı «Seems service nova-compute on host <HOST> is down. Last heartbeat was <NUM>-<NUM»: o anki değer
+l_sablon13__ort7,log,sablon13,ort7,şablon 13 sayısı «Seems service nova-compute on host <HOST> is down. Last heartbeat was <NUM>-<NUM»: son 7 gün ortalaması
+l_sablon13__rz28,log,sablon13,rz28,şablon 13 sayısı «Seems service nova-compute on host <HOST> is down. Last heartbeat was <NUM>-<NUM»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon14__deger,log,sablon14,deger,"şablon 14 sayısı «<IP> <*> <*> HTTP/<NUM>"" status: <NUM> len: <NUM> time: <NUM>»: o anki değer"
+l_sablon14__ort7,log,sablon14,ort7,"şablon 14 sayısı «<IP> <*> <*> HTTP/<NUM>"" status: <NUM> len: <NUM> time: <NUM>»: son 7 gün ortalaması"
+l_sablon14__rz28,log,sablon14,rz28,"şablon 14 sayısı «<IP> <*> <*> HTTP/<NUM>"" status: <NUM> len: <NUM> time: <NUM>»: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon15__deger,log,sablon15,deger,"şablon 15 sayısı «Ceph cluster <UUID> is HEALTH_WARN: <NUM> slow ops, oldest one blocked for <NUM>»: o anki değer"
+l_sablon15__ort7,log,sablon15,ort7,"şablon 15 sayısı «Ceph cluster <UUID> is HEALTH_WARN: <NUM> slow ops, oldest one blocked for <NUM>»: son 7 gün ortalaması"
+l_sablon15__rz28,log,sablon15,rz28,"şablon 15 sayısı «Ceph cluster <UUID> is HEALTH_WARN: <NUM> slow ops, oldest one blocked for <NUM>»: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon16__deger,log,sablon16,deger,şablon 16 sayısı «[instance: <UUID>] RBD clone of image <UUID> for instance took <NUM>»: o anki değer
+l_sablon16__ort7,log,sablon16,ort7,şablon 16 sayısı «[instance: <UUID>] RBD clone of image <UUID> for instance took <NUM>»: son 7 gün ortalaması
+l_sablon16__rz28,log,sablon16,rz28,şablon 16 sayısı «[instance: <UUID>] RBD clone of image <UUID> for instance took <NUM>»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon17__deger,log,sablon17,deger,şablon 17 sayısı «[instance: <UUID>] Rescheduling instance <UUID> after build failure on <HOST>: a»: o anki değer
+l_sablon17__ort7,log,sablon17,ort7,şablon 17 sayısı «[instance: <UUID>] Rescheduling instance <UUID> after build failure on <HOST>: a»: son 7 gün ortalaması
+l_sablon17__rz28,log,sablon17,rz28,şablon 17 sayısı «[instance: <UUID>] Rescheduling instance <UUID> after build failure on <HOST>: a»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon18__deger,log,sablon18,deger,"şablon 18 sayısı «Only <NUM> allocation candidates returned for flavor <*> (requested <NUM> VCPU, »: o anki değer"
+l_sablon18__ort7,log,sablon18,ort7,"şablon 18 sayısı «Only <NUM> allocation candidates returned for flavor <*> (requested <NUM> VCPU, »: son 7 gün ortalaması"
+l_sablon18__rz28,log,sablon18,rz28,"şablon 18 sayısı «Only <NUM> allocation candidates returned for flavor <*> (requested <NUM> VCPU, »: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon19__deger,log,sablon19,deger,"şablon 19 sayısı «Connection pool is full, discarding connection: <*> Connection pool size: <NUM>»: o anki değer"
+l_sablon19__ort7,log,sablon19,ort7,"şablon 19 sayısı «Connection pool is full, discarding connection: <*> Connection pool size: <NUM>»: son 7 gün ortalaması"
+l_sablon19__rz28,log,sablon19,rz28,"şablon 19 sayısı «Connection pool is full, discarding connection: <*> Connection pool size: <NUM>»: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon20__deger,log,sablon20,deger,"şablon 20 sayısı «Lock ""compute_resources"" acquired by ""nova.compute.resource_tracker.ResourceTrac»: o anki değer"
+l_sablon20__ort7,log,sablon20,ort7,"şablon 20 sayısı «Lock ""compute_resources"" acquired by ""nova.compute.resource_tracker.ResourceTrac»: son 7 gün ortalaması"
+l_sablon20__rz28,log,sablon20,rz28,"şablon 20 sayısı «Lock ""compute_resources"" acquired by ""nova.compute.resource_tracker.ResourceTrac»: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon21__deger,log,sablon21,deger,şablon 21 sayısı «Authorization failed. The request you have made requires authentication. from <I»: o anki değer
+l_sablon21__ort7,log,sablon21,ort7,şablon 21 sayısı «Authorization failed. The request you have made requires authentication. from <I»: son 7 gün ortalaması
+l_sablon21__rz28,log,sablon21,rz28,şablon 21 sayısı «Authorization failed. The request you have made requires authentication. from <I»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon22__deger,log,sablon22,deger,şablon 22 sayısı «VolumeLimitExceeded: Maximum number of volumes allowed (<NUM>) exceeded for quot»: o anki değer
+l_sablon22__ort7,log,sablon22,ort7,şablon 22 sayısı «VolumeLimitExceeded: Maximum number of volumes allowed (<NUM>) exceeded for quot»: son 7 gün ortalaması
+l_sablon22__rz28,log,sablon22,rz28,şablon 22 sayısı «VolumeLimitExceeded: Maximum number of volumes allowed (<NUM>) exceeded for quot»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon23__deger,log,sablon23,deger,şablon 23 sayısı «Backup <UUID> of volume <UUID> is progressing slowly: <NUM> MB/s (expected >= <N»: o anki değer
+l_sablon23__ort7,log,sablon23,ort7,şablon 23 sayısı «Backup <UUID> of volume <UUID> is progressing slowly: <NUM> MB/s (expected >= <N»: son 7 gün ortalaması
+l_sablon23__rz28,log,sablon23,rz28,şablon 23 sayısı «Backup <UUID> of volume <UUID> is progressing slowly: <NUM> MB/s (expected >= <N»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon24__deger,log,sablon24,deger,"şablon 24 sayısı «Number of call queues is <NUM>, greater than warning threshold: <*> There could »: o anki değer"
+l_sablon24__ort7,log,sablon24,ort7,"şablon 24 sayısı «Number of call queues is <NUM>, greater than warning threshold: <*> There could »: son 7 gün ortalaması"
+l_sablon24__rz28,log,sablon24,rz28,"şablon 24 sayısı «Number of call queues is <NUM>, greater than warning threshold: <*> There could »: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon25__deger,log,sablon25,deger,şablon 25 sayısı «[instance: <UUID>] Failed to detach volume <UUID> from /dev/vdb: nova.exception.»: o anki değer
+l_sablon25__ort7,log,sablon25,ort7,şablon 25 sayısı «[instance: <UUID>] Failed to detach volume <UUID> from /dev/vdb: nova.exception.»: son 7 gün ortalaması
+l_sablon25__rz28,log,sablon25,rz28,şablon 25 sayısı «[instance: <UUID>] Failed to detach volume <UUID> from /dev/vdb: nova.exception.»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon26__deger,log,sablon26,deger,şablon 26 sayısı «Scheduling took <NUM> for request <UUID>; placement returned <NUM> allocation ca»: o anki değer
+l_sablon26__ort7,log,sablon26,ort7,şablon 26 sayısı «Scheduling took <NUM> for request <UUID>; placement returned <NUM> allocation ca»: son 7 gün ortalaması
+l_sablon26__rz28,log,sablon26,rz28,şablon 26 sayısı «Scheduling took <NUM> for request <UUID>; placement returned <NUM> allocation ca»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon27__deger,log,sablon27,deger,şablon 27 sayısı «Database connection was found disconnected; reconnecting: oslo_db.exception.DBCo»: o anki değer
+l_sablon27__ort7,log,sablon27,ort7,şablon 27 sayısı «Database connection was found disconnected; reconnecting: oslo_db.exception.DBCo»: son 7 gün ortalaması
+l_sablon27__rz28,log,sablon27,rz28,şablon 27 sayısı «Database connection was found disconnected; reconnecting: oslo_db.exception.DBCo»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon28__deger,log,sablon28,deger,şablon 28 sayısı «Filtering removed all hosts for the request with instance ID '<UUID>'. Filter re»: o anki değer
+l_sablon28__ort7,log,sablon28,ort7,şablon 28 sayısı «Filtering removed all hosts for the request with instance ID '<UUID>'. Filter re»: son 7 gün ortalaması
+l_sablon28__rz28,log,sablon28,rz28,şablon 28 sayısı «Filtering removed all hosts for the request with instance ID '<UUID>'. Filter re»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon29__deger,log,sablon29,deger,"şablon 29 sayısı «(pymysql.err.OperationalError) (<NUM>, ""MySQL server has gone away (BrokenPipeEr»: o anki değer"
+l_sablon29__ort7,log,sablon29,ort7,"şablon 29 sayısı «(pymysql.err.OperationalError) (<NUM>, ""MySQL server has gone away (BrokenPipeEr»: son 7 gün ortalaması"
+l_sablon29__rz28,log,sablon29,rz28,"şablon 29 sayısı «(pymysql.err.OperationalError) (<NUM>, ""MySQL server has gone away (BrokenPipeEr»: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon30__deger,log,sablon30,deger,şablon 30 sayısı «Failed reporting state!: oslo_messaging.exceptions.MessagingTimeout: Timed out w»: o anki değer
+l_sablon30__ort7,log,sablon30,ort7,şablon 30 sayısı «Failed reporting state!: oslo_messaging.exceptions.MessagingTimeout: Timed out w»: son 7 gün ortalaması
+l_sablon30__rz28,log,sablon30,rz28,şablon 30 sayısı «Failed reporting state!: oslo_messaging.exceptions.MessagingTimeout: Timed out w»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon31__deger,log,sablon31,deger,"şablon 31 sayısı «Memcache client pool exhausted: <NUM>/<NUM> connections in use, waiting for a fr»: o anki değer"
+l_sablon31__ort7,log,sablon31,ort7,"şablon 31 sayısı «Memcache client pool exhausted: <NUM>/<NUM> connections in use, waiting for a fr»: son 7 gün ortalaması"
+l_sablon31__rz28,log,sablon31,rz28,"şablon 31 sayısı «Memcache client pool exhausted: <NUM>/<NUM> connections in use, waiting for a fr»: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon32__deger,log,sablon32,deger,şablon 32 sayısı «POST failed.: neutron_lib.exceptions.OverQuota: Quota exceeded for resources: <*»: o anki değer
+l_sablon32__ort7,log,sablon32,ort7,şablon 32 sayısı «POST failed.: neutron_lib.exceptions.OverQuota: Quota exceeded for resources: <*»: son 7 gün ortalaması
+l_sablon32__rz28,log,sablon32,rz28,şablon 32 sayısı «POST failed.: neutron_lib.exceptions.OverQuota: Quota exceeded for resources: <*»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon33__deger,log,sablon33,deger,şablon 33 sayısı «Failed to retrieve allocation candidates from placement API for filters: {'resou»: o anki değer
+l_sablon33__ort7,log,sablon33,ort7,şablon 33 sayısı «Failed to retrieve allocation candidates from placement API for filters: {'resou»: son 7 gün ortalaması
+l_sablon33__rz28,log,sablon33,rz28,şablon 33 sayısı «Failed to retrieve allocation candidates from placement API for filters: {'resou»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon34__deger,log,sablon34,deger,şablon 34 sayısı «[instance: <UUID>] Error from last host: <HOST> (node <HOST>.cloud.internal): ['»: o anki değer
+l_sablon34__ort7,log,sablon34,ort7,şablon 34 sayısı «[instance: <UUID>] Error from last host: <HOST> (node <HOST>.cloud.internal): ['»: son 7 gün ortalaması
+l_sablon34__rz28,log,sablon34,rz28,şablon 34 sayısı «[instance: <UUID>] Error from last host: <HOST> (node <HOST>.cloud.internal): ['»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon35__deger,log,sablon35,deger,şablon 35 sayısı «Agent healthcheck: found <NUM> dead agents out of <NUM>: Open vSwitch agent last»: o anki değer
+l_sablon35__ort7,log,sablon35,ort7,şablon 35 sayısı «Agent healthcheck: found <NUM> dead agents out of <NUM>: Open vSwitch agent last»: son 7 gün ortalaması
+l_sablon35__rz28,log,sablon35,rz28,şablon 35 sayısı «Agent healthcheck: found <NUM> dead agents out of <NUM>: Open vSwitch agent last»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon36__deger,log,sablon36,deger,şablon 36 sayısı «Failed to copy image <UUID> to volume: <UUID>»: o anki değer
+l_sablon36__ort7,log,sablon36,ort7,şablon 36 sayısı «Failed to copy image <UUID> to volume: <UUID>»: son 7 gün ortalaması
+l_sablon36__rz28,log,sablon36,rz28,şablon 36 sayısı «Failed to copy image <UUID> to volume: <UUID>»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon37__deger,log,sablon37,deger,şablon 37 sayısı «Could not find user: <*>»: o anki değer
+l_sablon37__ort7,log,sablon37,ort7,şablon 37 sayısı «Could not find user: <*>»: son 7 gün ortalaması
+l_sablon37__rz28,log,sablon37,rz28,şablon 37 sayısı «Could not find user: <*>»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon38__deger,log,sablon38,deger,şablon 38 sayısı «Unable to validate token: Identity server rejected authorization necessary to fe»: o anki değer
+l_sablon38__ort7,log,sablon38,ort7,şablon 38 sayısı «Unable to validate token: Identity server rejected authorization necessary to fe»: son 7 gün ortalaması
+l_sablon38__rz28,log,sablon38,rz28,şablon 38 sayısı «Unable to validate token: Identity server rejected authorization necessary to fe»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon39__deger,log,sablon39,deger,"şablon 39 sayısı «Unable to submit allocation for instance <UUID> (<NUM> {""errors"": [{""status"": <N»: o anki değer"
+l_sablon39__ort7,log,sablon39,ort7,"şablon 39 sayısı «Unable to submit allocation for instance <UUID> (<NUM> {""errors"": [{""status"": <N»: son 7 gün ortalaması"
+l_sablon39__rz28,log,sablon39,rz28,"şablon 39 sayısı «Unable to submit allocation for instance <UUID> (<NUM> {""errors"": [{""status"": <N»: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon40__deger,log,sablon40,deger,şablon 40 sayısı «Failed to <*> <*> <*> Timed out waiting for a reply to message ID <HEX>»: o anki değer
+l_sablon40__ort7,log,sablon40,ort7,şablon 40 sayısı «Failed to <*> <*> <*> Timed out waiting for a reply to message ID <HEX>»: son 7 gün ortalaması
+l_sablon40__rz28,log,sablon40,rz28,şablon 40 sayısı «Failed to <*> <*> <*> Timed out waiting for a reply to message ID <HEX>»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon41__deger,log,sablon41,deger,şablon 41 sayısı «Unable to enable dhcp for <UUID>.»: o anki değer
+l_sablon41__ort7,log,sablon41,ort7,şablon 41 sayısı «Unable to enable dhcp for <UUID>.»: son 7 gün ortalaması
+l_sablon41__rz28,log,sablon41,rz28,şablon 41 sayısı «Unable to enable dhcp for <UUID>.»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon42__deger,log,sablon42,deger,şablon 42 sayısı «User <HEX> is disabled. from <IP>»: o anki değer
+l_sablon42__ort7,log,sablon42,ort7,şablon 42 sayısı «User <HEX> is disabled. from <IP>»: son 7 gün ortalaması
+l_sablon42__rz28,log,sablon42,rz28,şablon 42 sayısı «User <HEX> is disabled. from <IP>»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon43__deger,log,sablon43,deger,şablon 43 sayısı «Caught error: <class 'oslo_db.exception.DBConnectionError'> (pymysql.err.Operati»: o anki değer
+l_sablon43__ort7,log,sablon43,ort7,şablon 43 sayısı «Caught error: <class 'oslo_db.exception.DBConnectionError'> (pymysql.err.Operati»: son 7 gün ortalaması
+l_sablon43__rz28,log,sablon43,rz28,şablon 43 sayısı «Caught error: <class 'oslo_db.exception.DBConnectionError'> (pymysql.err.Operati»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon44__deger,log,sablon44,deger,şablon 44 sayısı «Failed to process compatible router: <UUID>»: o anki değer
+l_sablon44__ort7,log,sablon44,ort7,şablon 44 sayısı «Failed to process compatible router: <UUID>»: son 7 gün ortalaması
+l_sablon44__rz28,log,sablon44,rz28,şablon 44 sayısı «Failed to process compatible router: <UUID>»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon45__deger,log,sablon45,deger,"şablon 45 sayısı «Quota exceeded for <HEX>, tried to create <*> volume <*> of <*> already consumed»: o anki değer"
+l_sablon45__ort7,log,sablon45,ort7,"şablon 45 sayısı «Quota exceeded for <HEX>, tried to create <*> volume <*> of <*> already consumed»: son 7 gün ortalaması"
+l_sablon45__rz28,log,sablon45,rz28,"şablon 45 sayısı «Quota exceeded for <HEX>, tried to create <*> volume <*> of <*> already consumed»: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon46__deger,log,sablon46,deger,şablon 46 sayısı «[instance: <UUID>] Driver failed to attach volume <UUID> at /dev/vdb: libvirt.li»: o anki değer
+l_sablon46__ort7,log,sablon46,ort7,şablon 46 sayısı «[instance: <UUID>] Driver failed to attach volume <UUID> at /dev/vdb: libvirt.li»: son 7 gün ortalaması
+l_sablon46__rz28,log,sablon46,rz28,şablon 46 sayısı «[instance: <UUID>] Driver failed to attach volume <UUID> at /dev/vdb: libvirt.li»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon47__deger,log,sablon47,deger,şablon 47 sayısı «Failed synchronizing routers due to RPC error: oslo_messaging.exceptions.Messagi»: o anki değer
+l_sablon47__ort7,log,sablon47,ort7,şablon 47 sayısı «Failed synchronizing routers due to RPC error: oslo_messaging.exceptions.Messagi»: son 7 gün ortalaması
+l_sablon47__rz28,log,sablon47,rz28,şablon 47 sayısı «Failed synchronizing routers due to RPC error: oslo_messaging.exceptions.Messagi»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon48__deger,log,sablon48,deger,şablon 48 sayısı «DB exceeded retry limit.: oslo_db.exception.DBDeadlock: (pymysql.err.Operational»: o anki değer
+l_sablon48__ort7,log,sablon48,ort7,şablon 48 sayısı «DB exceeded retry limit.: oslo_db.exception.DBDeadlock: (pymysql.err.Operational»: son 7 gün ortalaması
+l_sablon48__rz28,log,sablon48,rz28,şablon 48 sayısı «DB exceeded retry limit.: oslo_db.exception.DBDeadlock: (pymysql.err.Operational»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon49__deger,log,sablon49,deger,şablon 49 sayısı «[instance: <UUID>] Failed to allocate network(s): nova.exception.VirtualInterfac»: o anki değer
+l_sablon49__ort7,log,sablon49,ort7,şablon 49 sayısı «[instance: <UUID>] Failed to allocate network(s): nova.exception.VirtualInterfac»: son 7 gün ortalaması
+l_sablon49__rz28,log,sablon49,rz28,şablon 49 sayısı «[instance: <UUID>] Failed to allocate network(s): nova.exception.VirtualInterfac»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon50__deger,log,sablon50,deger,şablon 50 sayısı «Unexpected exception in API method: oslo_messaging.exceptions.MessagingTimeout: »: o anki değer
+l_sablon50__ort7,log,sablon50,ort7,şablon 50 sayısı «Unexpected exception in API method: oslo_messaging.exceptions.MessagingTimeout: »: son 7 gün ortalaması
+l_sablon50__rz28,log,sablon50,rz28,şablon 50 sayısı «Unexpected exception in API method: oslo_messaging.exceptions.MessagingTimeout: »: önceki 28 gün medyanına göre robust z-skoru
+l_sablon51__deger,log,sablon51,deger,şablon 51 sayısı «[instance: <UUID>] Timeout waiting for ['network-vif-plugged-<UUID>'] for instan»: o anki değer
+l_sablon51__ort7,log,sablon51,ort7,şablon 51 sayısı «[instance: <UUID>] Timeout waiting for ['network-vif-plugged-<UUID>'] for instan»: son 7 gün ortalaması
+l_sablon51__rz28,log,sablon51,rz28,şablon 51 sayısı «[instance: <UUID>] Timeout waiting for ['network-vif-plugged-<UUID>'] for instan»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon52__deger,log,sablon52,deger,şablon 52 sayısı «Unable to retrieve volume stats for backend rbd-ceph: rados.TimedOut: [errno <NU»: o anki değer
+l_sablon52__ort7,log,sablon52,ort7,şablon 52 sayısı «Unable to retrieve volume stats for backend rbd-ceph: rados.TimedOut: [errno <NU»: son 7 gün ortalaması
+l_sablon52__rz28,log,sablon52,rz28,şablon 52 sayısı «Unable to retrieve volume stats for backend rbd-ceph: rados.TimedOut: [errno <NU»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon53__deger,log,sablon53,deger,şablon 53 sayısı «Unable to validate token: Request to https://keystone-int.cloud.internal:<NUM>/v»: o anki değer
+l_sablon53__ort7,log,sablon53,ort7,şablon 53 sayısı «Unable to validate token: Request to https://keystone-int.cloud.internal:<NUM>/v»: son 7 gün ortalaması
+l_sablon53__rz28,log,sablon53,rz28,şablon 53 sayısı «Unable to validate token: Request to https://keystone-int.cloud.internal:<NUM>/v»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon54__deger,log,sablon54,deger,şablon 54 sayısı «Failed to bind port <UUID> on host <HOST> for vnic_type normal using segments [{»: o anki değer
+l_sablon54__ort7,log,sablon54,ort7,şablon 54 sayısı «Failed to bind port <UUID> on host <HOST> for vnic_type normal using segments [{»: son 7 gün ortalaması
+l_sablon54__rz28,log,sablon54,rz28,şablon 54 sayısı «Failed to bind port <UUID> on host <HOST> for vnic_type normal using segments [{»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon55__deger,log,sablon55,deger,şablon 55 sayısı «[instance: <UUID>] Failed to start libvirt guest: libvirt.libvirtError: Timed ou»: o anki değer
+l_sablon55__ort7,log,sablon55,ort7,şablon 55 sayısı «[instance: <UUID>] Failed to start libvirt guest: libvirt.libvirtError: Timed ou»: son 7 gün ortalaması
+l_sablon55__rz28,log,sablon55,rz28,şablon 55 sayısı «[instance: <UUID>] Failed to start libvirt guest: libvirt.libvirtError: Timed ou»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon56__deger,log,sablon56,deger,şablon 56 sayısı «Error connecting to ceph cluster.»: o anki değer
+l_sablon56__ort7,log,sablon56,ort7,şablon 56 sayısı «Error connecting to ceph cluster.»: son 7 gün ortalaması
+l_sablon56__rz28,log,sablon56,rz28,şablon 56 sayısı «Error connecting to ceph cluster.»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon57__deger,log,sablon57,deger,şablon 57 sayısı «Unable to delete busy volume <UUID>: rbd.ImageBusy: [errno <NUM>] RBD image is b»: o anki değer
+l_sablon57__ort7,log,sablon57,ort7,şablon 57 sayısı «Unable to delete busy volume <UUID>: rbd.ImageBusy: [errno <NUM>] RBD image is b»: son 7 gün ortalaması
+l_sablon57__rz28,log,sablon57,rz28,şablon 57 sayısı «Unable to delete busy volume <UUID>: rbd.ImageBusy: [errno <NUM>] RBD image is b»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon58__deger,log,sablon58,deger,şablon 58 sayısı «Error while processing VIF ports: RuntimeError: ovs-vsctl: unix:/run/openvswitch»: o anki değer
+l_sablon58__ort7,log,sablon58,ort7,şablon 58 sayısı «Error while processing VIF ports: RuntimeError: ovs-vsctl: unix:/run/openvswitch»: son 7 gün ortalaması
+l_sablon58__rz28,log,sablon58,rz28,şablon 58 sayısı «Error while processing VIF ports: RuntimeError: ovs-vsctl: unix:/run/openvswitch»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon59__deger,log,sablon59,deger,şablon 59 sayısı «[instance: <UUID>] Instance failed to spawn: nova.exception.PortBindingFailed: B»: o anki değer
+l_sablon59__ort7,log,sablon59,ort7,şablon 59 sayısı «[instance: <UUID>] Instance failed to spawn: nova.exception.PortBindingFailed: B»: son 7 gün ortalaması
+l_sablon59__rz28,log,sablon59,rz28,şablon 59 sayısı «[instance: <UUID>] Instance failed to spawn: nova.exception.PortBindingFailed: B»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon60__deger,log,sablon60,deger,şablon 60 sayısı «Error updating resources for node <HOST>.: oslo_messaging.exceptions.MessagingTi»: o anki değer
+l_sablon60__ort7,log,sablon60,ort7,şablon 60 sayısı «Error updating resources for node <HOST>.: oslo_messaging.exceptions.MessagingTi»: son 7 gün ortalaması
+l_sablon60__rz28,log,sablon60,rz28,şablon 60 sayısı «Error updating resources for node <HOST>.: oslo_messaging.exceptions.MessagingTi»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon61__deger,log,sablon61,deger,şablon 61 sayısı «An unexpected error prevented the server from fulfilling your request: timed out»: o anki değer
+l_sablon61__ort7,log,sablon61,ort7,şablon 61 sayısı «An unexpected error prevented the server from fulfilling your request: timed out»: son 7 gün ortalaması
+l_sablon61__rz28,log,sablon61,rz28,şablon 61 sayısı «An unexpected error prevented the server from fulfilling your request: timed out»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon62__deger,log,sablon62,deger,şablon 62 sayısı «Ceph cluster <UUID> is HEALTH_WARN: <NUM> osds down; <*> (<HOST>) is down»: o anki değer
+l_sablon62__ort7,log,sablon62,ort7,şablon 62 sayısı «Ceph cluster <UUID> is HEALTH_WARN: <NUM> osds down; <*> (<HOST>) is down»: son 7 gün ortalaması
+l_sablon62__rz28,log,sablon62,rz28,şablon 62 sayısı «Ceph cluster <UUID> is HEALTH_WARN: <NUM> osds down; <*> (<HOST>) is down»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon63__deger,log,sablon63,deger,şablon 63 sayısı «Ceph cluster <UUID> is HEALTH_WARN: Degraded data redundancy: <NUM>/<NUM> object»: o anki değer
+l_sablon63__ort7,log,sablon63,ort7,şablon 63 sayısı «Ceph cluster <UUID> is HEALTH_WARN: Degraded data redundancy: <NUM>/<NUM> object»: son 7 gün ortalaması
+l_sablon63__rz28,log,sablon63,rz28,şablon 63 sayısı «Ceph cluster <UUID> is HEALTH_WARN: Degraded data redundancy: <NUM>/<NUM> object»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon64__deger,log,sablon64,deger,şablon 64 sayısı «[instance: <UUID>] Failed to snapshot image: rbd.Timeout: [errno <NUM>] RBD oper»: o anki değer
+l_sablon64__ort7,log,sablon64,ort7,şablon 64 sayısı «[instance: <UUID>] Failed to snapshot image: rbd.Timeout: [errno <NUM>] RBD oper»: son 7 gün ortalaması
+l_sablon64__rz28,log,sablon64,rz28,şablon 64 sayısı «[instance: <UUID>] Failed to snapshot image: rbd.Timeout: [errno <NUM>] RBD oper»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon65__deger,log,sablon65,deger,şablon 65 sayısı «Volume <UUID>: create failed: rados.TimedOut: [errno <NUM>] RADOS timed out (err»: o anki değer
+l_sablon65__ort7,log,sablon65,ort7,şablon 65 sayısı «Volume <UUID>: create failed: rados.TimedOut: [errno <NUM>] RADOS timed out (err»: son 7 gün ortalaması
+l_sablon65__rz28,log,sablon65,rz28,şablon 65 sayısı «Volume <UUID>: create failed: rados.TimedOut: [errno <NUM>] RADOS timed out (err»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon66__deger,log,sablon66,deger,şablon 66 sayısı «Unhandled error: rados.TimedOut: [errno <NUM>] RADOS timed out (error connecting»: o anki değer
+l_sablon66__ort7,log,sablon66,ort7,şablon 66 sayısı «Unhandled error: rados.TimedOut: [errno <NUM>] RADOS timed out (error connecting»: son 7 gün ortalaması
+l_sablon66__rz28,log,sablon66,rz28,şablon 66 sayısı «Unhandled error: rados.TimedOut: [errno <NUM>] RADOS timed out (error connecting»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon67__deger,log,sablon67,deger,şablon 67 sayısı «Lost connection to nova-conductor for reporting service status.»: o anki değer
+l_sablon67__ort7,log,sablon67,ort7,şablon 67 sayısı «Lost connection to nova-conductor for reporting service status.»: son 7 gün ortalaması
+l_sablon67__rz28,log,sablon67,rz28,şablon 67 sayısı «Lost connection to nova-conductor for reporting service status.»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon68__deger,log,sablon68,deger,şablon 68 sayısı «OVS is dead. OVSNeutronAgent will keep running and checking OVS status periodica»: o anki değer
+l_sablon68__ort7,log,sablon68,ort7,şablon 68 sayısı «OVS is dead. OVSNeutronAgent will keep running and checking OVS status periodica»: son 7 gün ortalaması
+l_sablon68__rz28,log,sablon68,rz28,şablon 68 sayısı «OVS is dead. OVSNeutronAgent will keep running and checking OVS status periodica»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon69__deger,log,sablon69,deger,şablon 69 sayısı «[instance: <UUID>] Timed out waiting for compute <HOST> to acknowledge build_and»: o anki değer
+l_sablon69__ort7,log,sablon69,ort7,şablon 69 sayısı «[instance: <UUID>] Timed out waiting for compute <HOST> to acknowledge build_and»: son 7 gün ortalaması
+l_sablon69__rz28,log,sablon69,rz28,şablon 69 sayısı «[instance: <UUID>] Timed out waiting for compute <HOST> to acknowledge build_and»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon70__deger,log,sablon70,deger,şablon 70 sayısı «Error updating resources for node <HOST>.: libvirt.libvirtError: Timed out durin»: o anki değer
+l_sablon70__ort7,log,sablon70,ort7,şablon 70 sayısı «Error updating resources for node <HOST>.: libvirt.libvirtError: Timed out durin»: son 7 gün ortalaması
+l_sablon70__rz28,log,sablon70,rz28,şablon 70 sayısı «Error updating resources for node <HOST>.: libvirt.libvirtError: Timed out durin»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon71__deger,log,sablon71,deger,"şablon 71 sayısı «Port <UUID> on network <UUID> not bound, no agent of type Open vSwitch agent reg»: o anki değer"
+l_sablon71__ort7,log,sablon71,ort7,"şablon 71 sayısı «Port <UUID> on network <UUID> not bound, no agent of type Open vSwitch agent reg»: son 7 gün ortalaması"
+l_sablon71__rz28,log,sablon71,rz28,"şablon 71 sayısı «Port <UUID> on network <UUID> not bound, no agent of type Open vSwitch agent reg»: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon72__deger,log,sablon72,deger,şablon 72 sayısı «[<UUID>] AMQP server on <IP> is unreachable: [Errno <NUM>] ECONNREFUSED. Trying »: o anki değer
+l_sablon72__ort7,log,sablon72,ort7,şablon 72 sayısı «[<UUID>] AMQP server on <IP> is unreachable: [Errno <NUM>] ECONNREFUSED. Trying »: son 7 gün ortalaması
+l_sablon72__rz28,log,sablon72,rz28,şablon 72 sayısı «[<UUID>] AMQP server on <IP> is unreachable: [Errno <NUM>] ECONNREFUSED. Trying »: önceki 28 gün medyanına göre robust z-skoru
+l_sablon73__deger,log,sablon73,deger,şablon 73 sayısı «Unexpected error while reporting service status: oslo_messaging.exceptions.Messa»: o anki değer
+l_sablon73__ort7,log,sablon73,ort7,şablon 73 sayısı «Unexpected error while reporting service status: oslo_messaging.exceptions.Messa»: son 7 gün ortalaması
+l_sablon73__rz28,log,sablon73,rz28,şablon 73 sayısı «Unexpected error while reporting service status: oslo_messaging.exceptions.Messa»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon74__deger,log,sablon74,deger,şablon 74 sayısı «[<UUID>] AMQP server on <IP> is unreachable: [Errno <NUM>] Connection reset by p»: o anki değer
+l_sablon74__ort7,log,sablon74,ort7,şablon 74 sayısı «[<UUID>] AMQP server on <IP> is unreachable: [Errno <NUM>] Connection reset by p»: son 7 gün ortalaması
+l_sablon74__rz28,log,sablon74,rz28,şablon 74 sayısı «[<UUID>] AMQP server on <IP> is unreachable: [Errno <NUM>] Connection reset by p»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon75__deger,log,sablon75,deger,şablon 75 sayısı «volume service is down. (host: <HOST>@rbd-ceph)»: o anki değer
+l_sablon75__ort7,log,sablon75,ort7,şablon 75 sayısı «volume service is down. (host: <HOST>@rbd-ceph)»: son 7 gün ortalaması
+l_sablon75__rz28,log,sablon75,rz28,şablon 75 sayısı «volume service is down. (host: <HOST>@rbd-ceph)»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon76__deger,log,sablon76,deger,şablon 76 sayısı «Timed out waiting for nova-conductor. Is it running? Or did this service start b»: o anki değer
+l_sablon76__ort7,log,sablon76,ort7,şablon 76 sayısı «Timed out waiting for nova-conductor. Is it running? Or did this service start b»: son 7 gün ortalaması
+l_sablon76__rz28,log,sablon76,rz28,şablon 76 sayısı «Timed out waiting for nova-conductor. Is it running? Or did this service start b»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon77__deger,log,sablon77,deger,şablon 77 sayısı «Unhandled error: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting f»: o anki değer
+l_sablon77__ort7,log,sablon77,ort7,şablon 77 sayısı «Unhandled error: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting f»: son 7 gün ortalaması
+l_sablon77__rz28,log,sablon77,rz28,şablon 77 sayısı «Unhandled error: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting f»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon78__deger,log,sablon78,deger,"şablon 78 sayısı «Over capacity for MEMORY_MB on resource provider <UUID>. Needed: <NUM>, Used: <N»: o anki değer"
+l_sablon78__ort7,log,sablon78,ort7,"şablon 78 sayısı «Over capacity for MEMORY_MB on resource provider <UUID>. Needed: <NUM>, Used: <N»: son 7 gün ortalaması"
+l_sablon78__rz28,log,sablon78,rz28,"şablon 78 sayısı «Over capacity for MEMORY_MB on resource provider <UUID>. Needed: <NUM>, Used: <N»: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon79__deger,log,sablon79,deger,"şablon 79 sayısı «Free memory on <HOST> is <NUM> MB (<NUM> of <NUM> MB, reserved_host_memory_mb=<N»: o anki değer"
+l_sablon79__ort7,log,sablon79,ort7,"şablon 79 sayısı «Free memory on <HOST> is <NUM> MB (<NUM> of <NUM> MB, reserved_host_memory_mb=<N»: son 7 gün ortalaması"
+l_sablon79__rz28,log,sablon79,rz28,"şablon 79 sayısı «Free memory on <HOST> is <NUM> MB (<NUM> of <NUM> MB, reserved_host_memory_mb=<N»: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon80__deger,log,sablon80,deger,"şablon 80 sayısı «[instance: <UUID>] Guest memory balloon target not reached: target <NUM> KiB, ac»: o anki değer"
+l_sablon80__ort7,log,sablon80,ort7,"şablon 80 sayısı «[instance: <UUID>] Guest memory balloon target not reached: target <NUM> KiB, ac»: son 7 gün ortalaması"
+l_sablon80__rz28,log,sablon80,rz28,"şablon 80 sayısı «[instance: <UUID>] Guest memory balloon target not reached: target <NUM> KiB, ac»: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon81__deger,log,sablon81,deger,"şablon 81 sayısı «Host <HOST> under memory pressure: ksmd sharing <NUM> pages, kswapd active, MemA»: o anki değer"
+l_sablon81__ort7,log,sablon81,ort7,"şablon 81 sayısı «Host <HOST> under memory pressure: ksmd sharing <NUM> pages, kswapd active, MemA»: son 7 gün ortalaması"
+l_sablon81__rz28,log,sablon81,rz28,"şablon 81 sayısı «Host <HOST> under memory pressure: ksmd sharing <NUM> pages, kswapd active, MemA»: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon82__deger,log,sablon82,deger,şablon 82 sayısı «Unhandled error: libvirt.libvirtError: Failed to connect socket to '/var/run/lib»: o anki değer
+l_sablon82__ort7,log,sablon82,ort7,şablon 82 sayısı «Unhandled error: libvirt.libvirtError: Failed to connect socket to '/var/run/lib»: son 7 gün ortalaması
+l_sablon82__rz28,log,sablon82,rz28,şablon 82 sayısı «Unhandled error: libvirt.libvirtError: Failed to connect socket to '/var/run/lib»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon83__deger,log,sablon83,deger,şablon 83 sayısı «Unable to authenticate application credential <HEX>: Application credential has »: o anki değer
+l_sablon83__ort7,log,sablon83,ort7,şablon 83 sayısı «Unable to authenticate application credential <HEX>: Application credential has »: son 7 gün ortalaması
+l_sablon83__rz28,log,sablon83,rz28,şablon 83 sayısı «Unable to authenticate application credential <HEX>: Application credential has »: önceki 28 gün medyanına göre robust z-skoru
+l_sablon84__deger,log,sablon84,deger,şablon 84 sayısı «POST failed.: neutron_lib.exceptions.IpAddressGenerationFailure: No more IP addr»: o anki değer
+l_sablon84__ort7,log,sablon84,ort7,şablon 84 sayısı «POST failed.: neutron_lib.exceptions.IpAddressGenerationFailure: No more IP addr»: son 7 gün ortalaması
+l_sablon84__rz28,log,sablon84,rz28,şablon 84 sayısı «POST failed.: neutron_lib.exceptions.IpAddressGenerationFailure: No more IP addr»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon85__deger,log,sablon85,deger,şablon 85 sayısı «Router <UUID> transition to master failed: keepalived process for router exited »: o anki değer
+l_sablon85__ort7,log,sablon85,ort7,şablon 85 sayısı «Router <UUID> transition to master failed: keepalived process for router exited »: son 7 gün ortalaması
+l_sablon85__rz28,log,sablon85,rz28,şablon 85 sayısı «Router <UUID> transition to master failed: keepalived process for router exited »: önceki 28 gün medyanına göre robust z-skoru
+l_sablon86__deger,log,sablon86,deger,"şablon 86 sayısı «Router <UUID> transitioned to backup, VRRP master lost on <HOST>»: o anki değer"
+l_sablon86__ort7,log,sablon86,ort7,"şablon 86 sayısı «Router <UUID> transitioned to backup, VRRP master lost on <HOST>»: son 7 gün ortalaması"
+l_sablon86__rz28,log,sablon86,rz28,"şablon 86 sayısı «Router <UUID> transitioned to backup, VRRP master lost on <HOST>»: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon87__deger,log,sablon87,deger,şablon 87 sayısı «[instance: <UUID>] Build of instance <UUID> was re-scheduled: Insufficient compu»: o anki değer
+l_sablon87__ort7,log,sablon87,ort7,şablon 87 sayısı «[instance: <UUID>] Build of instance <UUID> was re-scheduled: Insufficient compu»: son 7 gün ortalaması
+l_sablon87__rz28,log,sablon87,rz28,şablon 87 sayısı «[instance: <UUID>] Build of instance <UUID> was re-scheduled: Insufficient compu»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon88__deger,log,sablon88,deger,şablon 88 sayısı «[instance: <UUID>] Setting instance to ERROR state.: nova.exception.NoValidHost:»: o anki değer
+l_sablon88__ort7,log,sablon88,ort7,şablon 88 sayısı «[instance: <UUID>] Setting instance to ERROR state.: nova.exception.NoValidHost:»: son 7 gün ortalaması
+l_sablon88__rz28,log,sablon88,rz28,şablon 88 sayısı «[instance: <UUID>] Setting instance to ERROR state.: nova.exception.NoValidHost:»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon89__deger,log,sablon89,deger,şablon 89 sayısı «Failed to schedule instances: nova.exception_Remote.NoValidHost_Remote: No valid»: o anki değer
+l_sablon89__ort7,log,sablon89,ort7,şablon 89 sayısı «Failed to schedule instances: nova.exception_Remote.NoValidHost_Remote: No valid»: son 7 gün ortalaması
+l_sablon89__rz28,log,sablon89,rz28,şablon 89 sayısı «Failed to schedule instances: nova.exception_Remote.NoValidHost_Remote: No valid»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon90__deger,log,sablon90,deger,şablon 90 sayısı «Project <HEX> is at <NUM> of its ram quota (<NUM>/<NUM> MB)»: o anki değer
+l_sablon90__ort7,log,sablon90,ort7,şablon 90 sayısı «Project <HEX> is at <NUM> of its ram quota (<NUM>/<NUM> MB)»: son 7 gün ortalaması
+l_sablon90__rz28,log,sablon90,rz28,şablon 90 sayısı «Project <HEX> is at <NUM> of its ram quota (<NUM>/<NUM> MB)»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon91__deger,log,sablon91,deger,şablon 91 sayısı «Project <HEX> is at <NUM> of its <*> quota <*>»: o anki değer
+l_sablon91__ort7,log,sablon91,ort7,şablon 91 sayısı «Project <HEX> is at <NUM> of its <*> quota <*>»: son 7 gün ortalaması
+l_sablon91__rz28,log,sablon91,rz28,şablon 91 sayısı «Project <HEX> is at <NUM> of its <*> quota <*>»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon92__deger,log,sablon92,deger,şablon 92 sayısı «Compute service nova-compute on host <HOST> reported down; instances on it are u»: o anki değer
+l_sablon92__ort7,log,sablon92,ort7,şablon 92 sayısı «Compute service nova-compute on host <HOST> reported down; instances on it are u»: son 7 gün ortalaması
+l_sablon92__rz28,log,sablon92,rz28,şablon 92 sayısı «Compute service nova-compute on host <HOST> reported down; instances on it are u»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon93__deger,log,sablon93,deger,şablon 93 sayısı «[instance: <UUID>] Error trying to reschedule: nova.exception.InstanceNotRunning»: o anki değer
+l_sablon93__ort7,log,sablon93,ort7,şablon 93 sayısı «[instance: <UUID>] Error trying to reschedule: nova.exception.InstanceNotRunning»: son 7 gün ortalaması
+l_sablon93__rz28,log,sablon93,rz28,şablon 93 sayısı «[instance: <UUID>] Error trying to reschedule: nova.exception.InstanceNotRunning»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon94__deger,log,sablon94,deger,şablon 94 sayısı «[instance: <UUID>] Failed to evacuate instance from host <HOST>: nova.exception.»: o anki değer
+l_sablon94__ort7,log,sablon94,ort7,şablon 94 sayısı «[instance: <UUID>] Failed to evacuate instance from host <HOST>: nova.exception.»: son 7 gün ortalaması
+l_sablon94__rz28,log,sablon94,rz28,şablon 94 sayısı «[instance: <UUID>] Failed to evacuate instance from host <HOST>: nova.exception.»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon95__deger,log,sablon95,deger,şablon 95 sayısı «Ceph pool 'volumes' is at <NUM> of usable capacity (nearfull_ratio=<NUM>)»: o anki değer
+l_sablon95__ort7,log,sablon95,ort7,şablon 95 sayısı «Ceph pool 'volumes' is at <NUM> of usable capacity (nearfull_ratio=<NUM>)»: son 7 gün ortalaması
+l_sablon95__rz28,log,sablon95,rz28,şablon 95 sayısı «Ceph pool 'volumes' is at <NUM> of usable capacity (nearfull_ratio=<NUM>)»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon96__deger,log,sablon96,deger,şablon 96 sayısı «Bad response code while validating token: <NUM>»: o anki değer
+l_sablon96__ort7,log,sablon96,ort7,şablon 96 sayısı «Bad response code while validating token: <NUM>»: son 7 gün ortalaması
+l_sablon96__rz28,log,sablon96,rz28,şablon 96 sayısı «Bad response code while validating token: <NUM>»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon97__deger,log,sablon97,deger,şablon 97 sayısı «Marking memcached server <IP> dead for <NUM> seconds»: o anki değer
+l_sablon97__ort7,log,sablon97,ort7,şablon 97 sayısı «Marking memcached server <IP> dead for <NUM> seconds»: son 7 gün ortalaması
+l_sablon97__rz28,log,sablon97,rz28,şablon 97 sayısı «Marking memcached server <IP> dead for <NUM> seconds»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon98__deger,log,sablon98,deger,"şablon 98 sayısı «Quota exceeded for <*> Requested <NUM>, but already used <NUM> of <NUM> <*>»: o anki değer"
+l_sablon98__ort7,log,sablon98,ort7,"şablon 98 sayısı «Quota exceeded for <*> Requested <NUM>, but already used <NUM> of <NUM> <*>»: son 7 gün ortalaması"
+l_sablon98__rz28,log,sablon98,rz28,"şablon 98 sayısı «Quota exceeded for <*> Requested <NUM>, but already used <NUM> of <NUM> <*>»: önceki 28 gün medyanına göre robust z-skoru"
+l_sablon99__deger,log,sablon99,deger,şablon 99 sayısı «Unhandled error: oslo_db.exception.DBError: (pymysql.err.ProgrammingError) (<NUM»: o anki değer
+l_sablon99__ort7,log,sablon99,ort7,şablon 99 sayısı «Unhandled error: oslo_db.exception.DBError: (pymysql.err.ProgrammingError) (<NUM»: son 7 gün ortalaması
+l_sablon99__rz28,log,sablon99,rz28,şablon 99 sayısı «Unhandled error: oslo_db.exception.DBError: (pymysql.err.ProgrammingError) (<NUM»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon100__deger,log,sablon100,deger,şablon 100 sayısı «DB exceeded retry limit.: oslo_db.exception.DBConnectionError: (pymysql.err.Oper»: o anki değer
+l_sablon100__ort7,log,sablon100,ort7,şablon 100 sayısı «DB exceeded retry limit.: oslo_db.exception.DBConnectionError: (pymysql.err.Oper»: son 7 gün ortalaması
+l_sablon100__rz28,log,sablon100,rz28,şablon 100 sayısı «DB exceeded retry limit.: oslo_db.exception.DBConnectionError: (pymysql.err.Oper»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon101__deger,log,sablon101,deger,şablon 101 sayısı «Unhandled error: oslo_db.exception.DBError: (pymysql.err.OperationalError) (<NUM»: o anki değer
+l_sablon101__ort7,log,sablon101,ort7,şablon 101 sayısı «Unhandled error: oslo_db.exception.DBError: (pymysql.err.OperationalError) (<NUM»: son 7 gün ortalaması
+l_sablon101__rz28,log,sablon101,rz28,şablon 101 sayısı «Unhandled error: oslo_db.exception.DBError: (pymysql.err.OperationalError) (<NUM»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon102__deger,log,sablon102,deger,şablon 102 sayısı «Error from libvirt while getting domain info for <*> [Error Code <NUM>] internal»: o anki değer
+l_sablon102__ort7,log,sablon102,ort7,şablon 102 sayısı «Error from libvirt while getting domain info for <*> [Error Code <NUM>] internal»: son 7 gün ortalaması
+l_sablon102__rz28,log,sablon102,rz28,şablon 102 sayısı «Error from libvirt while getting domain info for <*> [Error Code <NUM>] internal»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon103__deger,log,sablon103,deger,şablon 103 sayısı «Error updating resources for node <HOST>.: libvirt.libvirtError: Cannot recv dat»: o anki değer
+l_sablon103__ort7,log,sablon103,ort7,şablon 103 sayısı «Error updating resources for node <HOST>.: libvirt.libvirtError: Cannot recv dat»: son 7 gün ortalaması
+l_sablon103__rz28,log,sablon103,rz28,şablon 103 sayısı «Error updating resources for node <HOST>.: libvirt.libvirtError: Cannot recv dat»: önceki 28 gün medyanına göre robust z-skoru
+l_sablon_nadir__deger,log,sablon_nadir,deger,nadir şablonların (eğitimde < 5 gün görülen) toplam sayısı: o anki değer
+l_sablon_nadir__fark1,log,sablon_nadir,fark1,nadir şablonların (eğitimde < 5 gün görülen) toplam sayısı: bir önceki adıma göre değişim
+l_sablon_nadir__ort7,log,sablon_nadir,ort7,nadir şablonların (eğitimde < 5 gün görülen) toplam sayısı: son 7 gün ortalaması
+l_sablon_nadir__std7,log,sablon_nadir,std7,nadir şablonların (eğitimde < 5 gün görülen) toplam sayısı: son 7 gün standart sapması
+l_sablon_nadir__rz28,log,sablon_nadir,rz28,nadir şablonların (eğitimde < 5 gün görülen) toplam sayısı: önceki 28 gün medyanına göre robust z-skoru
+l_sablon_nadir__oran,log,sablon_nadir,oran,nadir şablonların (eğitimde < 5 gün görülen) toplam sayısı: toplam log satırı içindeki payı
+l_servis_cinder__deger,log,servis_cinder,deger,servis cinder log satırı sayısı: o anki değer
+l_servis_cinder__fark1,log,servis_cinder,fark1,servis cinder log satırı sayısı: bir önceki adıma göre değişim
+l_servis_cinder__ort7,log,servis_cinder,ort7,servis cinder log satırı sayısı: son 7 gün ortalaması
+l_servis_cinder__std7,log,servis_cinder,std7,servis cinder log satırı sayısı: son 7 gün standart sapması
+l_servis_cinder__rz28,log,servis_cinder,rz28,servis cinder log satırı sayısı: önceki 28 gün medyanına göre robust z-skoru
+l_servis_cinder__oran,log,servis_cinder,oran,servis cinder log satırı sayısı: toplam log satırı içindeki payı
+l_servis_keystone__deger,log,servis_keystone,deger,servis keystone log satırı sayısı: o anki değer
+l_servis_keystone__fark1,log,servis_keystone,fark1,servis keystone log satırı sayısı: bir önceki adıma göre değişim
+l_servis_keystone__ort7,log,servis_keystone,ort7,servis keystone log satırı sayısı: son 7 gün ortalaması
+l_servis_keystone__std7,log,servis_keystone,std7,servis keystone log satırı sayısı: son 7 gün standart sapması
+l_servis_keystone__rz28,log,servis_keystone,rz28,servis keystone log satırı sayısı: önceki 28 gün medyanına göre robust z-skoru
+l_servis_keystone__oran,log,servis_keystone,oran,servis keystone log satırı sayısı: toplam log satırı içindeki payı
+l_servis_neutron__deger,log,servis_neutron,deger,servis neutron log satırı sayısı: o anki değer
+l_servis_neutron__fark1,log,servis_neutron,fark1,servis neutron log satırı sayısı: bir önceki adıma göre değişim
+l_servis_neutron__ort7,log,servis_neutron,ort7,servis neutron log satırı sayısı: son 7 gün ortalaması
+l_servis_neutron__std7,log,servis_neutron,std7,servis neutron log satırı sayısı: son 7 gün standart sapması
+l_servis_neutron__rz28,log,servis_neutron,rz28,servis neutron log satırı sayısı: önceki 28 gün medyanına göre robust z-skoru
+l_servis_neutron__oran,log,servis_neutron,oran,servis neutron log satırı sayısı: toplam log satırı içindeki payı
+l_servis_nova_api__deger,log,servis_nova_api,deger,servis nova api log satırı sayısı: o anki değer
+l_servis_nova_api__fark1,log,servis_nova_api,fark1,servis nova api log satırı sayısı: bir önceki adıma göre değişim
+l_servis_nova_api__ort7,log,servis_nova_api,ort7,servis nova api log satırı sayısı: son 7 gün ortalaması
+l_servis_nova_api__std7,log,servis_nova_api,std7,servis nova api log satırı sayısı: son 7 gün standart sapması
+l_servis_nova_api__rz28,log,servis_nova_api,rz28,servis nova api log satırı sayısı: önceki 28 gün medyanına göre robust z-skoru
+l_servis_nova_api__oran,log,servis_nova_api,oran,servis nova api log satırı sayısı: toplam log satırı içindeki payı
+l_servis_nova_compute__deger,log,servis_nova_compute,deger,servis nova compute log satırı sayısı: o anki değer
+l_servis_nova_compute__fark1,log,servis_nova_compute,fark1,servis nova compute log satırı sayısı: bir önceki adıma göre değişim
+l_servis_nova_compute__ort7,log,servis_nova_compute,ort7,servis nova compute log satırı sayısı: son 7 gün ortalaması
+l_servis_nova_compute__std7,log,servis_nova_compute,std7,servis nova compute log satırı sayısı: son 7 gün standart sapması
+l_servis_nova_compute__rz28,log,servis_nova_compute,rz28,servis nova compute log satırı sayısı: önceki 28 gün medyanına göre robust z-skoru
+l_servis_nova_compute__oran,log,servis_nova_compute,oran,servis nova compute log satırı sayısı: toplam log satırı içindeki payı
+l_servis_nova_scheduler__deger,log,servis_nova_scheduler,deger,servis nova scheduler log satırı sayısı: o anki değer
+l_servis_nova_scheduler__fark1,log,servis_nova_scheduler,fark1,servis nova scheduler log satırı sayısı: bir önceki adıma göre değişim
+l_servis_nova_scheduler__ort7,log,servis_nova_scheduler,ort7,servis nova scheduler log satırı sayısı: son 7 gün ortalaması
+l_servis_nova_scheduler__std7,log,servis_nova_scheduler,std7,servis nova scheduler log satırı sayısı: son 7 gün standart sapması
+l_servis_nova_scheduler__rz28,log,servis_nova_scheduler,rz28,servis nova scheduler log satırı sayısı: önceki 28 gün medyanına göre robust z-skoru
+l_servis_nova_scheduler__oran,log,servis_nova_scheduler,oran,servis nova scheduler log satırı sayısı: toplam log satırı içindeki payı
+l_seviye_critical__deger,log,seviye_critical,deger,seviye critical log satırı sayısı: o anki değer
+l_seviye_critical__fark1,log,seviye_critical,fark1,seviye critical log satırı sayısı: bir önceki adıma göre değişim
+l_seviye_critical__ort7,log,seviye_critical,ort7,seviye critical log satırı sayısı: son 7 gün ortalaması
+l_seviye_critical__std7,log,seviye_critical,std7,seviye critical log satırı sayısı: son 7 gün standart sapması
+l_seviye_critical__rz28,log,seviye_critical,rz28,seviye critical log satırı sayısı: önceki 28 gün medyanına göre robust z-skoru
+l_seviye_critical__oran,log,seviye_critical,oran,seviye critical log satırı sayısı: toplam log satırı içindeki payı
+l_seviye_error__deger,log,seviye_error,deger,seviye error log satırı sayısı: o anki değer
+l_seviye_error__fark1,log,seviye_error,fark1,seviye error log satırı sayısı: bir önceki adıma göre değişim
+l_seviye_error__ort7,log,seviye_error,ort7,seviye error log satırı sayısı: son 7 gün ortalaması
+l_seviye_error__std7,log,seviye_error,std7,seviye error log satırı sayısı: son 7 gün standart sapması
+l_seviye_error__rz28,log,seviye_error,rz28,seviye error log satırı sayısı: önceki 28 gün medyanına göre robust z-skoru
+l_seviye_error__oran,log,seviye_error,oran,seviye error log satırı sayısı: toplam log satırı içindeki payı
+l_seviye_warning__deger,log,seviye_warning,deger,seviye warning log satırı sayısı: o anki değer
+l_seviye_warning__fark1,log,seviye_warning,fark1,seviye warning log satırı sayısı: bir önceki adıma göre değişim
+l_seviye_warning__ort7,log,seviye_warning,ort7,seviye warning log satırı sayısı: son 7 gün ortalaması
+l_seviye_warning__std7,log,seviye_warning,std7,seviye warning log satırı sayısı: son 7 gün standart sapması
+l_seviye_warning__rz28,log,seviye_warning,rz28,seviye warning log satırı sayısı: önceki 28 gün medyanına göre robust z-skoru
+l_seviye_warning__oran,log,seviye_warning,oran,seviye warning log satırı sayısı: toplam log satırı içindeki payı
+l_host_api__deger,log,host_api,deger,host api log satırı sayısı: o anki değer
+l_host_api__fark1,log,host_api,fark1,host api log satırı sayısı: bir önceki adıma göre değişim
+l_host_api__ort7,log,host_api,ort7,host api log satırı sayısı: son 7 gün ortalaması
+l_host_api__std7,log,host_api,std7,host api log satırı sayısı: son 7 gün standart sapması
+l_host_api__rz28,log,host_api,rz28,host api log satırı sayısı: önceki 28 gün medyanına göre robust z-skoru
+l_host_api__oran,log,host_api,oran,host api log satırı sayısı: toplam log satırı içindeki payı
+l_host_cmp_a__deger,log,host_cmp_a,deger,host cmp a log satırı sayısı: o anki değer
+l_host_cmp_a__fark1,log,host_cmp_a,fark1,host cmp a log satırı sayısı: bir önceki adıma göre değişim
+l_host_cmp_a__ort7,log,host_cmp_a,ort7,host cmp a log satırı sayısı: son 7 gün ortalaması
+l_host_cmp_a__std7,log,host_cmp_a,std7,host cmp a log satırı sayısı: son 7 gün standart sapması
+l_host_cmp_a__rz28,log,host_cmp_a,rz28,host cmp a log satırı sayısı: önceki 28 gün medyanına göre robust z-skoru
+l_host_cmp_a__oran,log,host_cmp_a,oran,host cmp a log satırı sayısı: toplam log satırı içindeki payı
+l_host_cmp_b__deger,log,host_cmp_b,deger,host cmp b log satırı sayısı: o anki değer
+l_host_cmp_b__fark1,log,host_cmp_b,fark1,host cmp b log satırı sayısı: bir önceki adıma göre değişim
+l_host_cmp_b__ort7,log,host_cmp_b,ort7,host cmp b log satırı sayısı: son 7 gün ortalaması
+l_host_cmp_b__std7,log,host_cmp_b,std7,host cmp b log satırı sayısı: son 7 gün standart sapması
+l_host_cmp_b__rz28,log,host_cmp_b,rz28,host cmp b log satırı sayısı: önceki 28 gün medyanına göre robust z-skoru
+l_host_cmp_b__oran,log,host_cmp_b,oran,host cmp b log satırı sayısı: toplam log satırı içindeki payı
+l_host_cmp_c__deger,log,host_cmp_c,deger,host cmp c log satırı sayısı: o anki değer
+l_host_cmp_c__fark1,log,host_cmp_c,fark1,host cmp c log satırı sayısı: bir önceki adıma göre değişim
+l_host_cmp_c__ort7,log,host_cmp_c,ort7,host cmp c log satırı sayısı: son 7 gün ortalaması
+l_host_cmp_c__std7,log,host_cmp_c,std7,host cmp c log satırı sayısı: son 7 gün standart sapması
+l_host_cmp_c__rz28,log,host_cmp_c,rz28,host cmp c log satırı sayısı: önceki 28 gün medyanına göre robust z-skoru
+l_host_cmp_c__oran,log,host_cmp_c,oran,host cmp c log satırı sayısı: toplam log satırı içindeki payı
+l_host_ctl__deger,log,host_ctl,deger,host ctl log satırı sayısı: o anki değer
+l_host_ctl__fark1,log,host_ctl,fark1,host ctl log satırı sayısı: bir önceki adıma göre değişim
+l_host_ctl__ort7,log,host_ctl,ort7,host ctl log satırı sayısı: son 7 gün ortalaması
+l_host_ctl__std7,log,host_ctl,std7,host ctl log satırı sayısı: son 7 gün standart sapması
+l_host_ctl__rz28,log,host_ctl,rz28,host ctl log satırı sayısı: önceki 28 gün medyanına göre robust z-skoru
+l_host_ctl__oran,log,host_ctl,oran,host ctl log satırı sayısı: toplam log satırı içindeki payı
+l_host_net__deger,log,host_net,deger,host net log satırı sayısı: o anki değer
+l_host_net__fark1,log,host_net,fark1,host net log satırı sayısı: bir önceki adıma göre değişim
+l_host_net__ort7,log,host_net,ort7,host net log satırı sayısı: son 7 gün ortalaması
+l_host_net__std7,log,host_net,std7,host net log satırı sayısı: son 7 gün standart sapması
+l_host_net__rz28,log,host_net,rz28,host net log satırı sayısı: önceki 28 gün medyanına göre robust z-skoru
+l_host_net__oran,log,host_net,oran,host net log satırı sayısı: toplam log satırı içindeki payı
+l_toplam__deger,log,toplam,deger,toplam WARNING/ERROR/CRITICAL log satırı: o anki değer
+l_toplam__fark1,log,toplam,fark1,toplam WARNING/ERROR/CRITICAL log satırı: bir önceki adıma göre değişim
+l_toplam__ort7,log,toplam,ort7,toplam WARNING/ERROR/CRITICAL log satırı: son 7 gün ortalaması
+l_toplam__std7,log,toplam,std7,toplam WARNING/ERROR/CRITICAL log satırı: son 7 gün standart sapması
+l_toplam__rz28,log,toplam,rz28,toplam WARNING/ERROR/CRITICAL log satırı: önceki 28 gün medyanına göre robust z-skoru

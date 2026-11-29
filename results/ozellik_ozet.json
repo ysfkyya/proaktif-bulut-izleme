@@ -1,0 +1,50 @@
+{
+  "gunluk": {
+    "satir": 546,
+    "ozellik": 712,
+    "grup": {
+      "log": 413,
+      "metrik": 288,
+      "kapasite": 6,
+      "takvim": 5
+    },
+    "log_alt_grup": {
+      "sablon": 318,
+      "servis": 36,
+      "host": 36,
+      "seviye": 18,
+      "toplam": 5
+    },
+    "eksik_iceren_ilk_satir_sayisi": 44,
+    "tamamen_dolu_ilk_zaman": "2025-02-14 00:00:00",
+    "egitimde_sabit_ozellik": 9,
+    "egitimde_sabit_gruplar": {
+      "log": 9
+    },
+    "sonsuz_deger": 0
+  },
+  "saatlik": {
+    "satir": 13104,
+    "ozellik": 560,
+    "grup": {
+      "log": 430,
+      "metrik": 120,
+      "kapasite": 6,
+      "takvim": 4
+    },
+    "log_alt_grup": {
+      "sablon": 319,
+      "servis": 42,
+      "host": 42,
+      "seviye": 21,
+      "toplam": 6
+    },
+    "eksik_iceren_ilk_satir_sayisi": 84,
+    "tamamen_dolu_ilk_zaman": "2025-01-04 12:00:00",
+    "egitimde_sabit_ozellik": 10,
+    "egitimde_sabit_gruplar": {
+      "log": 10
+    },
+    "sonsuz_deger": 0
+  }
+}

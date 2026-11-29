@@ -4,9 +4,9 @@
 > Yetkili görev tanımı: `yönergeler.md`. Resmî konu: `Tez Konusu Bildirimi Formu.docx`.
 
 ## Şu anki durum
-- **Aşama:** Aşama 0 (veri denetimi) TAMAMLANDI — rapor `results/denetim_raporu.md`.
-- **Sıradaki adım:** Aşama 1 — log ayrıştırma (Drain) ve özellik üretimi (yönergeler §5).
-- **Onay bekleyen:** Hipotezlerin onayı (aşağıda) + `git push origin main` (izin denetimi engelledi; kullanıcı `! git push origin main` ile gönderecek).
+- **Aşama:** Aşama 1 (ortak hazırlık: Drain log ayrıştırma + özellik üretimi) TAMAMLANDI — rapor `results/asama1_raporu.md`.
+- **Sıradaki adım:** Aşama 2 (Bileşen 1) — özellik seçimi + model × k karşılaştırması (yönergeler §6–7).
+- **Onay bekleyen:** Aşama 1 raporunun onayı; commit + `git push origin main` (push'u kullanıcı yapar).
 
 ## Tez kimliği
 - Başlık (formda onaylı): "Bulut Platformlarında Log ve Metrik Korelasyonuna Dayalı Yapay Zekâ Destekli Proaktif Sağlık ve Kapasite Yönetimi"
@@ -27,8 +27,8 @@ Kullanıcının tez tasarımı üç bileşenden oluşur; "Aşama" numaraları y�
 |---|---|---|---|
 | H | Hazırlık: proje iskeleti, ortam (venv, lock), git, DURUM.md | çalışan ortam | tamam |
 | 0 | Veri denetimi | tanımlayıcı tablolar, genel bakış şekilleri, denetim raporu | tamam |
-| H0/H1 | Hipotezlerin deneyden ÖNCE yazılması (S1–S4) | bu dosyada "Hipotezler" | yazıldı (onay bekliyor) |
-| 1 | Log ayrıştırma (Drain+regex) ve özellik üretimi | saatlik özellik matrisi, eşleşmeme oranı | — |
+| H0/H1 | Hipotezlerin deneyden ÖNCE yazılması (S1–S4) | bu dosyada "Hipotezler" | tamam (onaylandı) |
+| 1 | Log ayrıştırma (Drain+regex) ve özellik üretimi | saatlik özellik matrisi, eşleşmeme oranı | tamam (onay bekliyor) |
 | 2 | Özellik seçimi + model × k karşılaştırması | CSV/JSON, tablo, grafik | — |
 | 3 | ANA: Eşiğe kalan süre (TTT) [S1, S2] | TTT sonuçları, ablasyon, SHAP | — |
 | 3b | (isteğe bağlı) 24 saatlik kısa vadeli tahmin | — | karar bekliyor |
@@ -135,6 +135,15 @@ soru için aşağıdadır; sonuç ne çıkarsa çıksın "evet / hayır / kısme
 | 2026-11-29 | Kullanım modellerinde hedef: h gün sonraki kullanılan miktar − bugünkü miktar (birim vCPU/GB/TB); tahmin bugünkü değere eklenerek miktara döner | Bellek/disk kullanımı doğrulama/testte eğitim aralığının üstünde; ağaç modelleri düzey tahmininde aralık dışına çıkamaz |
 | 2026-11-29 | Çok ufuk (1–90 gün): Ridge/Lasso her ufka ayrı; ağaç modelleri ufku özellik olarak alan tek model | 90 ayrı ağaç modeli × k × yöntem × kaynak hesaplama olarak ağır; ara ufuk enterpolasyonu kesişim gününü kaydırır |
 | 2026-11-29 | Model seçimi akışı: Aşama 2'de dolaylı modeller (Ridge, Lasso, LightGBM, XGBoost, CatBoost) × k × seçim yöntemi doğrulama MASE ile → tek model; Aşama 3'te bu modelle TTT + taban çizgileriyle karşılaştırma. RSF/Cox doğrudan TTT yaklaşımı olarak aynı havuz/seçimle ayrıca kurulur, doğrulamada C-index ile ayarlanır, S1'de tamamlayıcı karşılaştırma olarak raporlanır | Doğrudan modeller kullanım tahmini üretmez, MASE ile kıyaslanamaz; doğrulamada az aşım olduğundan TTT MAE ile seçim kararsız |
+| 2026-11-29 | Drain yalnız EĞİTİM loglarıyla eğitilir; doğrulama/test yalnız eşleştirilir, eşleşmeyen → "yeni şablon" (-1) | Gelecekteki log türlerini önceden görmemek (sızıntı); eşleşmeyen oran raporlanır ve "yeni şablon" sayısı kendisi bir uyarı sinyalidir |
+| 2026-11-29 | Drain ayarları: drain3 varsayılanları (benzerlik 0,4, derinlik 4) + maskeler UUID, 32-hex, IP, host, sayı | Varsayılanlar 103 şablon ve %99,9 kategori saflığı verdi; ayar teste bakılmadan, eğitim saflığına göre kabul edildi |
+| 2026-11-29 | Nadir şablonlar (eğitimde < 5 gün) ELENMEZ; ayrıca toplamları "sablon_nadir" özelliği | Elenmeye aday 16 şablonun çoğu arızaya özgü (router failover, compute down, memcached dead) → S3 için en değerli sinyal |
+| 2026-11-29 | Hazır `category` sütunu özellik olarak KULLANILMAZ; özellikler Drain şablonu + servis + seviye + host grubundan | Yöntem baştan sona kontrolümüzde; category yalnız şablon saflığı karşılaştırması |
+| 2026-11-29 | Günlük havuz: 12 metrik × (günlük maks., ort.) × 12 dönüşüm; şablonlar 3 dönüşüm (değer, ort7, rz28), toplu log serileri 6 dönüşüm (değer, fark, oran, ort7, std7, rz28) | Şablonlarda oran/fark/std çoğunlukla değer ile aynı bilgi → havuzu gereksiz şişirmemek |
+| 2026-11-29 | Robust z-skor: geçmiş pencerenin (o adım HARİÇ) medyanı ve IQR/1,349 ölçeği; sayımlarda ölçek+1 | Rolling MAD yavaş; IQR/1,349 normalde std'ye eşit ve robust; sıfır yoğun sayımlarda bölme patlamasını önler |
+| 2026-11-29 | Kayan pencereler en az %50 dolulukla başlar (ısınma: günlük 44 gün → 14.02.2025; saatlik 84 saat) | 90 günlük eğim tam pencere beklerse eğitimin dörtte biri kaybolurdu |
+| 2026-11-29 | "Son kapasite değişiminden beri geçen süre" özelliği ÇIKARILDI | Veri başından önce bilinmiyor (vCPU/bellek Haziran, disk Eylül 2025'e kadar boş); zaman indeksi gibi davranıp dışa tahmin riskini artırır; kapasitenin kendisi zaten özellik |
+| 2026-11-29 | `holidays` paketi eklendi (Türkiye resmî tatilleri); python-dateutil 3.0.0 → 2.9.0.post0 düştü (holidays bağımlılığı), lock güncellendi, testler geçti | Bayram dönemlerinde yük değişimi takvim özelliğiyle yakalanabilsin |
 | 2026-11-29 | Kapasite değişimleri metriklerden basamak olarak saptanır; 14 gün içinde geri dönen düşüşler "geçici" (host arızası) | Tüm geçici düşüşler compute_host_failure olaylarıyla eşleşti; kalıcı olanlar CHG-002/009/011 ve iki disk genişlemesi |
 
 ## Tamamlanan işler
@@ -144,6 +153,8 @@ soru için aşağıdadır; sonuç ne çıkarsa çıksın "evet / hayır / kısme
 
 - 2026-11-29 (Aşama 0): `src/cloudmon/audit.py` + `tests/test_audit.py` (3 test geçti) + `make audit`. Çıktılar: `results/denetim_raporu.md`, `results/denetim_ozet.json`, 14 tablo `results/tables/denetim_*.csv`, 6 şekil `results/figures/denetim_*.png`. config.py'ye PERIODS ve AUDIT_* parametreleri eklendi.
 
+- 2026-11-29 (Aşama 1): `src/cloudmon/logparse.py` (Drain), `src/cloudmon/features.py` (günlük + saatlik havuz), `src/cloudmon/rapor_asama1.py`, `tests/test_features.py` (sızıntı testi dahil; toplam 9 test geçti), `make features`. Çıktılar: `results/asama1_raporu.md`, `results/log_ayristirma_ozet.json`, `results/ozellik_ozet.json`, `results/tables/{log_sablonlar,ozellik_sozlugu_*,ozellik_gruplari_*}.csv`, `results/figures/asama1_yeni_sablon.png`; matrisler `data/processed/` (git dışı).
+
 ## Veriden doğrulanmış olgular (safir-data/)
 - Dönem: 2025-01-01 00:00 → 2026-06-30 23:00, saatlik 13.104 satır, metrik ve log tablolarında eksik değer yok, zaman ekseni kesintisiz.
 - metrics.csv 15 sütun; log_features.csv 26 sayısal sütun; raw_logs.csv.gz 770.410 WARNING/ERROR/CRITICAL satırı (15 kategori; toplamlar log_features ile birebir); events.csv 101 olay (45 incident, 26 degradation, 18 maintenance, 12 change); incidents.csv 71 satır (incident+degradation).
@@ -152,6 +163,8 @@ soru için aşağıdadır; sonuç ne çıkarsa çıksın "evet / hayır / kısme
 - (Aşama 0) metrics: eksik saat 0, tekrar 0, yüzde = kullanılan/kapasite (maks. fark 0,009 pp); kaynak kullanım sütunlarında aykırı değer yok; aykırılar API gecikmesi (%1,8), hata oranı (%2,5), API isteği (%0,4) — olay dönemleriyle örtüşüyor.
 - (Aşama 0) Ölçek: API istek 68 bin–296 bin/saat (maks/min 4,3), gecikme 72–1.904 ms (26,6×), hata oranı %0,006–%44,1 (7.475×) → mutlak eşik anlamsız, göreli/öğrenilmiş eşik zorunlu.
 - (Aşama 0) raw_logs: 770.410 satır, WARNING 596.099 / ERROR 174.243 / CRITICAL 68; logsuz saat 0; saatlik 13–3.825 satır (medyan 41); 24 log_features sütunu ham logla saat saat birebir.
+- (Aşama 1) Drain: 103 şablon (16 nadir); eşleşmeyen satır eğitim %0, doğrulama %2,81 (5.239; çoğu TLS/SSL keystone hatası ve Galera/QueuePool limit hataları), test %0,10 (113); kategori saflığı %99,93.
+- (Aşama 1) Havuzlar: GÜNLÜK 546 × 712 (metrik 288, log 413, kapasite 6, takvim 5); SAATLİK 13.104 × 560 (metrik 120, log 430, kapasite 6, takvim 4). Eğitimde sabit özellik: günlük 9, saatlik 10 (hepsi log; Aşama 2'de elenecek).
 - (Aşama 0) events: 71 arıza+bozulma (eğitim 44 / doğrulama 17 / test 10), 9 capacity_exhaustion (4 eğitim May–Haz 2025, 5 doğrulama Oca 2026; test'te yok); bakımla çakışan arıza 5; incidents.csv = events arıza+bozulma kümesi.
 
 ## Eşik aşım özeti (85/80/75) — Aşama 0'da kesinleşti (`denetim_esik_asimlari.csv`)

@@ -63,3 +63,31 @@ PERIODS = {
 AUDIT_APPROACH_PP = 5.0     # "eşiğe yaklaşma" bandı: eşik - 5 yüzde puan
 AUDIT_ROBUST_Z = 5.0        # aykırı değer sayımı: |x - medyan| / (1,4826·MAD) > 5
 AUDIT_IQR_K = 3.0           # aykırı değer sayımı: Q1 - 3·IQR / Q3 + 3·IQR dışı
+
+# --- Aşama 1: log ayrıştırma (Drain) --------------------------------------
+# Drain YALNIZ eğitim dönemi loglarıyla eğitilir; doğrulama/test satırları
+# yalnız eşleştirilir (yeni şablon öğrenilmez) → eşleşmeyen oran raporlanır.
+DRAIN_SIM_TH = 0.4          # Drain benzerlik eşiği (drain3 varsayılanı)
+DRAIN_DEPTH = 4             # Drain ağaç derinliği (drain3 varsayılanı)
+# Eğitimde bundan az FARKLI günde görülen şablon "nadir" sayılır (yine özellik olur;
+# ayrıca nadir şablonların toplamı ayrı bir özellik olarak eklenir)
+LOG_TEMPLATE_MIN_DAYS = 5
+LOGS_PARSED = DATA_INTERIM / "logs_parsed.parquet"
+DRAIN_STATE = DATA_INTERIM / "drain_state.json"
+
+# --- Aşama 1: özellik üretimi ---------------------------------------------
+FEATURES_DAILY = DATA_PROCESSED / "features_daily.parquet"
+FEATURES_HOURLY = DATA_PROCESSED / "features_hourly.parquet"
+# Günlük dönüşümler (gün): gecikme, kayan pencere, eğim
+DAILY_LAGS = [1, 7, 14, 28]
+DAILY_ROLL = [7, 30]
+DAILY_SLOPE = [7, 30, 90]
+DAILY_LOG_ROLL = 7          # log serileri için kayan ortalama/std penceresi
+DAILY_ROBUST_WIN = 28       # log robust z-skor için geçmiş pencere (bugün hariç)
+# Saatlik dönüşümler (saat)
+HOURLY_LAGS = [1, 24]
+HOURLY_ROLL = [6, 24]
+HOURLY_SLOPE = [24]
+HOURLY_ROBUST_WIN = 168     # 1 hafta
+# Kayan pencerelerde en az gözlem oranı (ısınma dönemini kısaltmak için)
+ROLL_MIN_FRAC = 0.5

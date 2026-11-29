@@ -1,0 +1,10 @@
+grup,alt_grup,temel_seri,ozellik,donusumler
+kapasite,kapasite,3,6,"esige_pay, kapasite"
+log,host,6,36,"deger, fark1, oran, ort7, rz28, std7"
+log,sablon,103,309,"deger, ort7, rz28"
+log,sablon (nadir/yeni),2,9,"deger, fark1, oran, ort7, rz28, std7"
+log,servis,6,36,"deger, fark1, oran, ort7, rz28, std7"
+log,seviye,3,18,"deger, fark1, oran, ort7, rz28, std7"
+log,toplam,1,5,"deger, fark1, ort7, rz28, std7"
+metrik,metrik serisi,24,288,"deger, egim30, egim7, egim90, gecikme1, gecikme14, gecikme28, gecikme7, ort30, ort7, std30, std7"
+takvim,takvim,5,5,
