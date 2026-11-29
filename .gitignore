@@ -1,0 +1,31 @@
+# Ham veri (kurumsal veri; depoya girmez)
+safir-data/
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# Ara/büyük çıktılar
+data/interim/
+data/processed/
+*.done
+logs/
+# LaTeX derleme kalıntıları
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+# API anahtarları
+.env
+# Kişisel belgeler (herkese açık depoya girmez)
+Yusuf KayaCV.pdf
+Tez Konusu Bildirimi Formu.docx

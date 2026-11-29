@@ -1,0 +1,990 @@
+\chapter{MALZEME VE YÖNTEM}
+\label{ch:malzemeveyontem}
+
+Bu bölümde, bulut altyapısındaki vCPU, bellek ve disk kullanımının 24 ve 72 saat sonrası için tahmin edilmesinde kullanılan veri kümesi ve yöntemler ayrıntılı olarak açıklanmaktadır.
+Bölüm; Safir Bulut platformundan toplanan veri kümesini, tahmin probleminin biçimsel tanımını, özellik mühendisliğini, özellik seçimini, karşılaştırılan regresyon modellerini, model seçiminde kullanılan zaman serisi çapraz doğrulamasını, başarım ölçütlerini ve istatistiksel testleri, sonuçların sağlamlığını sınayan ek deneyleri, model açıklanabilirliğini ve kapasite eşiğine kalan sürenin kestirimini kapsamaktadır.
+Tüm adımlar açık kaynak kodlu Python kütüphaneleriyle gerçekleştirilmiş olup aynı veri ve aynı rastgelelik tohumu kullanıldığında birebir aynı sonuçlar elde edilmektedir.
+
+% NOT (taslak): Log işleme hattı ve öneri üretim katmanı bu bölüme daha sonra
+% eklenecektir. Önceki sürüm: bolumler/eski/malzemeveyontem_eski.tex
+
+
+\section{Kapasite Tahmin Hattının Genel Akışı}
+\label{sec:akis}
+
+Kapasite tahmin hattı, ham saatlik verilerden başlayarak her kaynak ve tahmin ufku için ayrı bir modelin seçilmesine ve değerlendirilmesine kadar uzanan ardışık adımlardan oluşmaktadır.
+Hattın genel akışı \autoref{fig:akis}'te gösterilmektedir.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        kutu/.style={draw, rectangle, rounded corners=2pt, align=center,
+                     minimum width=3.2cm, minimum height=1.05cm, font=\small},
+        ok/.style={->, >=stealth, thick}]
+        \node[kutu] (veri)  at (0, 0)      {Saatlik metrik ve\\log sayım verisi};
+        \node[kutu] (ozel)  at (4.6, 0)    {Özellik\\mühendisliği};
+        \node[kutu] (bol)   at (9.2, 0)    {Zamana göre bölme\\ve arındırma};
+        \node[kutu] (cv)    at (9.2, -2.1) {Katman içi özellik\\seçimi ve zaman serisi\\çapraz doğrulaması};
+        \node[kutu] (sec)   at (4.6, -2.1) {Model, $k$ ve\\hiperparametre seçimi};
+        \node[kutu] (test)  at (0, -2.1)   {Tüm eğitim kümesiyle\\yeniden eğitim};
+        \node[kutu] (deg)   at (0, -4.2)   {Test kümesinde\\değerlendirme ve\\istatistiksel test};
+        \node[kutu] (shap)  at (4.6, -4.2) {SHAP ile\\açıklama};
+        \node[kutu] (esik)  at (9.2, -4.2) {Eşiğe kalan\\süre kestirimi};
+        \draw[ok] (veri) -- (ozel);
+        \draw[ok] (ozel) -- (bol);
+        \draw[ok] (bol) -- (cv);
+        \draw[ok] (cv) -- (sec);
+        \draw[ok] (sec) -- (test);
+        \draw[ok] (test) -- (deg);
+        \draw[ok] (deg) -- (shap);
+        \draw[ok] (shap) -- (esik);
+    \end{tikzpicture}
+    \caption{Kapasite tahmin hattının genel akışı.}
+    \label{fig:akis}
+\end{figure}
+
+Hattın adımları aşağıda özetlenmektedir:
+\begin{maddelendir}
+    \item Metrik ve log sayım tabloları zaman damgası üzerinden birleştirilir ve her saat için 263 aday özellik türetilir (\autoref{sec:ozellik}).
+    \item Veri kümesi sabit bir tarihte eğitim ve test dönemlerine ayrılır; hedef değeri test dönemine düşen eğitim satırları çıkarılır (\autoref{sec:bolme}).
+    \item Her kaynak ve ufuk çifti (senaryo) için altı regresyon modeli, birer hiperparametre ızgarası ve dört farklı özellik sayısı ile genişleyen pencereli zaman serisi çapraz doğrulamasında değerlendirilir; özellik seçimi her katmanda yalnızca o katmanın eğitim kısmından yeniden yapılır (\autoref{sec:secim}, \autoref{sec:modeller}, \autoref{sec:cv}).
+    \item Çapraz doğrulama hatası en düşük olan kurulum seçilir, tüm eğitim kümesiyle yeniden eğitilir ve test kümesinde yalnızca bir kez değerlendirilir; seçilen model naif tahminlerle istatistiksel olarak karşılaştırılır (\autoref{sec:olcutler}).
+    \item Sonuçların tek bir bölmeye bağlı olmadığını sınamak için ek deneyler yapılır (\autoref{sec:ekdeneyler}).
+    \item Seçilen modellerin kararları SHAP değerleriyle açıklanır (\autoref{sec:shap}) ve uzun vadeli kapasite eşiğine kalan süre ayrı bir trend modeliyle kestirilir (\autoref{sec:esik}).
+\end{maddelendir}
+
+
+\section{Veri Kümesi}
+\label{sec:veri}
+
+\subsection{Verinin Kaynağı: Safir Bulut}
+\label{sec:verikaynagi}
+
+Bu çalışmada kullanılan veri kümesi, TÜBİTAK BİLGEM tarafından geliştirilen ve işletilen OpenStack tabanlı özel bulut platformu Safir Bulut'un üretim ortamından toplanmıştır.
+Kaynak kullanım ve servis metrikleri platformun izleme altyapısındaki Prometheus/Thanos zaman serisi veritabanından (\autoref{sec:prometheus}), servis logları ise merkezi log yönetim sistemi olan OpenSearch'ten (\autoref{sec:opensearch}) elde edilmiştir.
+Dolayısıyla veri kümesi, gerçek kullanıcı iş yüklerinin, gerçek arıza ve bakım olaylarının ve gerçek kapasite planlama kararlarının izlerini taşımaktadır.
+
+Gerçek bir üretim ortamından toplanan verinin kullanılması, çalışmanın sonuçlarına iki önemli nitelik kazandırmaktadır.
+Birincisi, veri kümesi önceden tasarlanmış mekanizmalarla sınırlı değildir; donanım arızaları, yazılım sürüm geçişleri, ağ ve depolama katmanındaki sorunlar ile kapasite yetersizliği dönemleri gibi bir bulut platformunun işletiminde karşılaşılan öngörülemeyen davranışları doğal olarak içermektedir.
+İkincisi, log ve metrik verisi arasındaki ilişki varsayılmamış, platformun kendi davranışından kendiliğinden ortaya çıkmıştır; bu nedenle log özelliklerinin kapasite tahminine katkısına ilişkin bulgular gerçek bir operasyonel ilişkiyi yansıtmaktadır.
+
+Verinin gerçek bir ortamdan gelmesi bazı sınırlılıkları da beraberinde getirmektedir.
+Veri tek bir bulut kurulumuna aittir ve sonuçların farklı ölçek, donanım ya da kullanım profiline sahip kurulumlara genellenebilirliği ayrıca sınanmalıdır.
+Ayrıca kurumsal gizlilik gereği proje, kullanıcı ve sanal makine düzeyindeki ayrıntılar çalışmaya dahil edilmemiş; analizler platform düzeyindeki toplam değerler ve servis düzeyindeki log sayımları üzerinden yürütülmüştür.
+% TODO (yazar): Veri paylaşım/izin durumu ve uygulanan anonimleştirme adımları
+% (ör. proje ve kullanıcı kimliklerinin özetlenmesi) burada netleştirilmelidir.
+
+Veri kümesi 1 Ocak 2025 00.00 ile 30 Haziran 2026 23.00 arasındaki 18 aylık dönemi saatlik çözünürlükte kapsamakta ve 13.104 zaman noktasından oluşmaktadır.
+Metrik ve log sayım tablolarında zaman ekseni kesintisizdir ve eksik değer bulunmamaktadır.
+Veri dört bileşenden oluşmaktadır:
+\begin{maddelendir}
+    \item \textbf{Saatlik kaynak metrikleri:} Thanos üzerinden PromQL sorgularıyla saatlik çözünürlükte dışa aktarılan 15 metrik sütunu (\autoref{sec:metrikler}).
+    \item \textbf{Saatlik log sayımları:} OpenSearch toplulaştırma sorgularıyla elde edilen 26 sayısal sütun (\autoref{sec:logdegisken}).
+    \item \textbf{Ham log kayıtları:} Aynı dönemdeki WARNING, ERROR ve CRITICAL düzeyindeki 770.410 log satırı (\autoref{sec:hamlog}).
+    \item \textbf{Olay kayıtları:} Platformun operasyon kayıtlarından derlenen 101 olay; bunların 71'i arıza veya servis bozulmasıdır (\autoref{sec:olaylar}).
+\end{maddelendir}
+Olay kayıtları yalnızca doğrulama ve raporlama amacıyla kullanılmakta, hiçbir tahmin modeline girdi olarak verilmemektedir.
+
+\subsection{Altyapının Yapısı}
+\label{sec:altyapi}
+
+Veri toplama dönemi boyunca platform; kontrol düzlemi, API, ağ, hesaplama ve depolama katmanlarından oluşmuştur.
+Kontrol düzlemi üç düğümlü yüksek erişilebilir bir yapıdadır; API katmanı ise artan istek yükü nedeniyle Ekim 2025'te iki ek düğümle ölçeklendirilmiştir.
+Ham log kayıtlarında yer alan sunucular rollerine göre \autoref{tab:altyapi}'de özetlenmektedir.
+Hesaplama katmanı farklı zamanlarda devreye alınmış üç donanım kuşağından oluşmaktadır; ikinci ve üçüncü kuşak düğümler veri dönemi içinde, kapasite yetersizliği dönemlerinin ardından devreye alınmıştır (\autoref{sec:genisletme}).
+Blok depolama Ceph kümesi üzerinden Cinder servisiyle sağlanmaktadır.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Ham log kayıtlarında yer alan sunucuların rollere göre dağılımı.}
+    \label{tab:altyapi}
+    \begin{tabular}{p{3.4cm}cp{8.4cm}}
+        \hline
+        Rol & Sunucu sayısı & Üzerinde çalışan başlıca servisler \\
+        \hline
+        Kontrol düzlemi & 3 & keystone, nova-api, nova-scheduler, nova-conductor, placement-api, neutron-server, cinder-api, cinder-scheduler, cinder-volume, cinder-backup \\
+        API (Ekim 2025'te eklendi) & 2 & keystone, nova-api, placement-api, neutron-server, cinder-api \\
+        Ağ & 3 & neutron-l3-agent, neutron-dhcp-agent, neutron-openvswitch-agent \\
+        Hesaplama (1. kuşak) & 48 & nova-compute, neutron-openvswitch-agent \\
+        Hesaplama (2. kuşak) & 16 & nova-compute, neutron-openvswitch-agent \\
+        Hesaplama (3. kuşak) & 16 & nova-compute, neutron-openvswitch-agent \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Dönem başında platformda 3.072 vCPU, 24.576 GB bellek ve 420 TB kullanılabilir disk kapasitesi bulunmakta, yaklaşık 1.100 sanal makine çalışmaktaydı.
+Dönem sonunda kurulu kapasite 6.144 vCPU, 49.152 GB bellek ve 720 TB diske, aktif sanal makine sayısı ise yaklaşık 2.200'e ulaşmıştır.
+Platformdaki sanal makine sayısı veri dönemi boyunca 1.097 ile 2.575 arasında değişmiştir.
+
+\subsection{Metrik Değişkenleri}
+\label{sec:metrikler}
+
+Metrik tablosu her saat için 15 sütun içermektedir.
+Bunlardan modelde kullanılan dokuz metrik \autoref{tab:metrikler}'de verilmektedir.
+Tahmin hedefleri ilk üç değişkendir: vCPU, bellek ve disk kullanım yüzdeleri.
+Kalan altı sütun kullanılan ve kurulu kapasitenin mutlak değerleridir (örneğin kullanılan vCPU sayısı ve toplam vCPU sayısı); bu sütunların neden modele verilmediği \autoref{sec:dislanan}'de açıklanmaktadır.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Modelde kullanılan metrik değişkenleri.}
+    \label{tab:metrikler}
+    \begin{tabular}{lll}
+        \hline
+        Değişken & Açıklama & Birim \\
+        \hline
+        vcpu\_usage\_percent      & vCPU kullanım oranı (hedef)   & \% \\
+        memory\_usage\_percent    & Bellek kullanım oranı (hedef) & \% \\
+        disk\_usage\_percent      & Disk kullanım oranı (hedef)   & \% \\
+        api\_requests\_per\_hour  & Saatlik API istek sayısı      & adet/saat \\
+        api\_latency\_ms          & API yanıt gecikmesi           & ms \\
+        error\_rate\_percent      & API hata oranı                & \% \\
+        network\_in\_mbps         & Gelen ağ trafiği              & Mbps \\
+        network\_out\_mbps        & Giden ağ trafiği              & Mbps \\
+        vm\_count                 & Aktif sanal makine sayısı     & adet \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Kullanım yüzdeleri, kullanılan miktarın o saatteki kurulu kapasiteye oranı olarak hesaplanmaktadır.
+Örneğin vCPU kullanım yüzdesi
+\begin{equation}
+    u^{\mathrm{vCPU}}_t = 100 \cdot \frac{U^{\mathrm{vCPU}}_t}{C^{\mathrm{vCPU}}_t}
+    \label{eq:vcpu}
+\end{equation}
+biçiminde tanımlıdır; burada $U^{\mathrm{vCPU}}_t$ $t$ saatinde sanal makinelere ayrılmış vCPU sayısını, $C^{\mathrm{vCPU}}_t$ ise kurulu vCPU kapasitesini göstermektedir.
+Bellek ve disk kullanım yüzdeleri de aynı biçimde tanımlanmaktadır.
+Bu tanım nedeniyle kapasite genişletmeleri kullanım yüzdelerinde basamak biçiminde düşüşlere yol açmaktadır (\autoref{sec:genisletme}).
+
+Hedef değişkenlerin ve başlıca metriklerin veri dönemindeki temel istatistikleri \autoref{tab:metrikistatistik}'te verilmektedir.
+vCPU kullanımı yüksek değişkenlik göstermekte ve kısa süreli yüklenme dönemlerinde yüzde 98,5'e kadar çıkmaktadır.
+API gecikmesi ve hata oranındaki çok yüksek en büyük değerler, olay kayıtlarındaki arıza dönemlerine karşılık gelmektedir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Başlıca metriklerin 18 aylık dönemdeki temel istatistikleri.}
+    \label{tab:metrikistatistik}
+    \begin{tabular}{lrrr}
+        \hline
+        Değişken & En küçük & Ortalama & En büyük \\
+        \hline
+        vCPU kullanımı (\%)          & 29,78    & 54,42     & 98,50 \\
+        Bellek kullanımı (\%)        & 49,71    & 66,08     & 87,24 \\
+        Disk kullanımı (\%)          & 58,18    & 68,40     & 82,39 \\
+        Aktif sanal makine (adet)    & 1.097    & 1.700     & 2.575 \\
+        API isteği (adet/saat)       & 68.351   & 110.174   & 295.558 \\
+        API gecikmesi (ms)           & 71,52    & 93,15     & 1.903,63 \\
+        API hata oranı (\%)          & 0,01     & 0,07      & 44,10 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Log Sayım Değişkenleri}
+\label{sec:logdegisken}
+
+Log tablosu her saat için 26 sayısal sütun içermektedir.
+Bu sütunlar dört gruba ayrılmaktadır (\autoref{tab:logsutun}).
+Servis bazında hata sayıları ile hata ve erken uyarı türü sayıları, OpenSearch'te sınıflandırılmış log kayıtlarının saatlik pencerede sayılmasıyla elde edilmektedir.
+Toplam log sayısı ise INFO ve DEBUG düzeyleri de dahil olmak üzere o saatte üretilen tüm log kayıtlarının sayısıdır; veri döneminde toplam yaklaşık 1,9 milyar log kaydı üretilmiştir.
+Bu bölümde log sayımları yalnızca kapasite tahmin modellerine aday girdi olarak ele alınmaktadır.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Saatlik log sayım sütunlarının grupları.}
+    \label{tab:logsutun}
+    \begin{tabular}{p{3.6cm}cp{8.2cm}}
+        \hline
+        Grup & Sayı & Sütunlar \\
+        \hline
+        Servis bazında hata sayıları & 6 & nova-api, nova-compute, nova-scheduler, keystone, neutron, cinder \\
+        Hata türü sayıları & 9 & zaman aşımı, veritabanı bağlantısı, kaynak tükenmesi, kota aşımı, kimlik doğrulama, ağ hatası, zamanlayıcı hatası, giriş/çıkış hatası, kritik \\
+        Erken uyarı türü sayıları & 7 & yavaş yanıt, bellek baskısı, bağlantı havuzu, zamanlayıcı bozulması, kota baskısı, disk giriş/çıkış bozulması, zincirleme belirti \\
+        Toplamlar ve oranlar & 4 & toplam hata, toplam uyarı, toplam log, hata/log oranı \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Ham Log Kayıtları}
+\label{sec:hamlog}
+
+Saatlik sayımların yanı sıra, aynı dönemde OpenStack servislerinin ürettiği WARNING, ERROR ve CRITICAL düzeyindeki tüm log satırları ham biçimde dışa aktarılmıştır.
+Her kayıt zaman damgası, sunucu adı, program adı, servis grubu, log düzeyi, Python logger adı, kategori, ilişkili olay kimliği (varsa) ve özgün log satırını içermektedir.
+Ham kayıtların 596.099'u WARNING, 174.243'ü ERROR ve 68'i CRITICAL düzeyindedir; 140.665 kayıt (yaklaşık yüzde 18) olay kayıtlarındaki bir olayla ilişkilendirilmiştir.
+
+Ham kayıtların servis gruplarına ve kategorilere göre dağılımı \autoref{tab:hamlog}'da verilmektedir.
+Her kategorinin ham kayıtlardaki toplamı, saatlik log tablosundaki karşılık gelen sütunun toplamıyla birebir örtüşmektedir; bu tutarlılık, saatlik sayımların ham kayıtlardan doğru biçimde türetildiğini doğrulamaktadır.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Ham log kayıtlarının kategorilere göre dağılımı.}
+    \label{tab:hamlog}
+    \begin{tabular}{llr}
+        \hline
+        Kategori & Tür & Kayıt sayısı \\
+        \hline
+        slow\_response            & Erken uyarı & 165.916 \\
+        disk\_io\_degradation     & Erken uyarı & 150.411 \\
+        auth\_failure             & Hata        & 107.418 \\
+        scheduler\_degradation    & Erken uyarı & 102.353 \\
+        connection\_pool\_warn    & Erken uyarı & 80.306 \\
+        cascade\_indicator        & Erken uyarı & 51.583 \\
+        quota\_pressure           & Erken uyarı & 23.269 \\
+        memory\_pressure          & Erken uyarı & 22.261 \\
+        timeout                   & Hata        & 14.852 \\
+        network\_error            & Hata        & 14.825 \\
+        db\_connection            & Hata        & 8.595 \\
+        scheduler\_error          & Hata        & 8.366 \\
+        io\_error                 & Hata        & 7.969 \\
+        resource\_exhausted       & Hata        & 7.590 \\
+        quota\_exceeded           & Hata        & 4.696 \\
+        \hline
+        Toplam                    &             & 770.410 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Servis gruplarına göre kayıtların 157.954'ü nova-scheduler/conductor/placement, 157.193'ü nova-compute, 142.958'i cinder, 127.546'sı keystone, 107.153'ü neutron ve 77.606'sı nova-api kaynaklıdır.
+Örnek bir ham kayıt aşağıda verilmektedir:
+\begin{verbatim}
+2025-01-01 00:02:21.719 10456 WARNING nova.virt.libvirt.driver [-]
+  [instance: 8a0c31b9-...] Disk vda latency high: avg write
+  latency 302.5 ms over last 60s
+\end{verbatim}
+
+\subsection{Olay Kayıtları}
+\label{sec:olaylar}
+
+Platformun operasyon kayıtlarından veri dönemine ait 101 olay derlenmiştir.
+Her olay için olay türü, sınıfı, önem derecesi, (varsa) öncül belirtilerin başlangıcı, başlangıç ve bitiş zamanları, etkilenen servisler ve sunucular, kök neden ve tepe hata oranı ile tepe API gecikmesi kayıt altındadır.
+Olayların sınıf ve önem derecesine göre dağılımı \autoref{tab:olaylar}'da verilmektedir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Olay kayıtlarının sınıf ve önem derecesine göre dağılımı.}
+    \label{tab:olaylar}
+    \begin{tabular}{lrl}
+        \hline
+        Sınıf & Sayı & Önem dereceleri \\
+        \hline
+        Arıza (incident)          & 45 & SEV1--SEV4 \\
+        Servis bozulması (degradation) & 26 & SEV4 \\
+        Planlı bakım (maintenance)& 18 & MAINT \\
+        Değişiklik (change)       & 12 & CHANGE \\
+        \hline
+        Toplam                    & 101 & \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Arıza ve servis bozulması sınıfındaki 71 olayın önem derecesine göre dağılımı 1 SEV1, 9 SEV2, 23 SEV3 ve 38 SEV4 biçimindedir.
+En sık görülen olay türleri libvirt donmaları (11), kapasite tükenmesi nedeniyle sanal makine oluşturma hataları (9), Neutron Open vSwitch ajanı arızaları (7), hesaplama sunucusu arızaları (7), Ceph yavaş işlemleri (6), süresi dolmuş uygulama kimlik bilgileri (6) ve RabbitMQ bölünmeleridir (5).
+Değişiklik kayıtları ise kapasite siparişleri, hesaplama ve depolama genişletmeleri, API katmanının ölçeklendirilmesi, veritabanı bağlantı havuzu ayarı ve donanım yenileme gibi planlı müdahaleleri kapsamaktadır.
+Arıza ve servis bozulması olayları, log işleme hattının ve erken uyarı sinyallerinin doğrulanmasında temel gerçeklik (ground truth) olarak kullanılmaktadır.
+
+\subsection{Kapasite Değişiklikleri}
+\label{sec:genisletme}
+
+Veri dönemi boyunca platformun kurulu kapasitesi beş kez değiştirilmiştir (\autoref{tab:genisletme}).
+Hesaplama genişletmelerinin her ikisinden önce kapasite tükenmesi nedeniyle sanal makine oluşturma isteklerinin başarısız olduğu olaylar yaşanmıştır (2025 Mayıs--Haziran döneminde dört, 2026 Ocak ayında beş olay).
+Bu olaylar ve ardından gelen genişletmeler, proaktif kapasite yönetiminin pratik önemini somut biçimde göstermektedir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Veri dönemindeki kurulu kapasite değişiklikleri.}
+    \label{tab:genisletme}
+    \begin{tabular}{lp{9.0cm}l}
+        \hline
+        Tarih & Değişiklik & Dönem \\
+        \hline
+        11.06.2025 & 16 adet 2. kuşak hesaplama düğümü: vCPU 3.072 $\rightarrow$ 4.608; bellek 24.576 $\rightarrow$ 36.864 GB & Eğitim \\
+        25.09.2025 & Ceph genişletmesi: disk 420 $\rightarrow$ 560 TB & Eğitim \\
+        28.01.2026 & 16 adet 3. kuşak hesaplama düğümü: vCPU 4.608 $\rightarrow$ 6.656; bellek 36.864 $\rightarrow$ 53.248 GB & Eğitim \\
+        18--20.02.2026 & Donanım yenileme, 8 adet 1. kuşak düğümün devreden çıkarılması: vCPU 6.656 $\rightarrow$ 6.144; bellek 53.248 $\rightarrow$ 49.152 GB & Eğitim \\
+        12.03.2026 & Ceph genişletmesi: disk 560 $\rightarrow$ 720 TB & Eğitim \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Bir genişletme anında kullanım yüzdesi, geçmiş gözlemlerden öngörülemeyecek biçimde basamak şeklinde değişmektedir.
+Örneğin 25 Eylül 2025 00.00'daki Ceph genişletmesinde disk kullanımı bir saat içinde yüzde 81,64'ten yüzde 61,24'e inmiştir.
+Hesaplama genişletmelerinde ise etki daha karmaşıktır: 11 Haziran 2025'teki genişletmede bellek kullanımı yüzde 74,62'den yüzde 56,50'ye düşerken, kapasite beklemekte olan taleplerin hızla karşılanmasıyla aktif sanal makine sayısı aynı gün içinde 1.344'ten 1.629'a çıkmış ve vCPU kullanımı yüzde 56,04'ten yüzde 61,02'ye yükselmiştir.
+Benzer biçimde 28 Ocak 2026 genişletmesinde bellek kullanımı yüzde 79,39'dan yüzde 60,81'e düşerken sanal makine sayısı 1.869'dan 2.200'e çıkmıştır.
+Bu yapısal kırılmalar tahmin modelleri için zorlayıcıdır ve özellikle 72 saatlik ufuktaki başarımı sınırlamaktadır.
+Genişletme tarihleri gerçek işletimde kapasite planlama ekibi tarafından önceden bilinen bilgiler olmakla birlikte, bu çalışmada modellere girdi olarak verilmemiştir.
+Tüm kapasite değişiklikleri eğitim dönemine düşmekte; test döneminde (Nisan--Haziran 2026) kurulu kapasite, yalnızca bakım amaçlı düğüm boşaltmalarından kaynaklanan yüzde 2'nin altındaki geçici azalmalar dışında sabit kalmaktadır.
+
+Altı temel metriğin 18 aylık seyri, kritik eşikler, kayıtlı arıza olayları, kapasite değişiklikleri ve eğitim/test sınırı ile birlikte \autoref{fig:metrikgenel}'de gösterilmektedir.
+Şekilde vCPU ve bellek kullanımının günlük ve haftalık döngülerin yanında dönemsel dalgalanmalar gösterdiği, disk kullanımının ise genişletmeler arasında yavaş arttığı ve her genişletmede basamak biçiminde düştüğü görülmektedir.
+% TODO: metrics_overview.png gerçek veriyle yeniden üretilmeli (genişletme
+% çizgileri tab:genisletme ile uyumlu olmalı).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{metrics_overview}
+    \caption{Altı temel metriğin günlük ortalaması ve günlük en küçük--en büyük aralığı; kesikli yatay çizgiler kritik eşikleri, noktalı dikey çizgiler kapasite değişikliklerini, düz dikey çizgi eğitim/test sınırını göstermektedir.}
+    \label{fig:metrikgenel}
+\end{figure}
+
+
+\section{Tahmin Probleminin Tanımı}
+\label{sec:problem}
+
+Bu çalışmada amaç, $t$ anında elde bulunan bilgilerle bir kaynağın $h$ saat sonraki kullanım yüzdesini tahmin etmektir.
+Kaynak $r \in \{\mathrm{vCPU}, \mathrm{bellek}, \mathrm{disk}\}$ ve ufuk $h \in \{24, 72\}$ saat olmak üzere tahmin,
+\begin{equation}
+    \hat{y}^{(r)}_{t+h} = f_{r,h}\left(\mathbf{x}_t\right)
+    \label{eq:problem}
+\end{equation}
+biçiminde tanımlanmaktadır; burada $\mathbf{x}_t$, $t$ anına kadar (t anı dahil) gözlenen değerlerden türetilen özellik vektörünü, $f_{r,h}$ ise o kaynak ve ufuk için ayrı olarak seçilip eğitilen regresyon modelini göstermektedir.
+Bu yaklaşım çok adımlı tahminde doğrudan strateji olarak adlandırılmaktadır \autocite{bentaieb2012}.
+Doğrudan stratejide her ufuk için ayrı bir model eğitildiğinden, bir adımlık tahminin girdi olarak tekrar kullanıldığı yinelemeli stratejideki hata birikimi oluşmamaktadır.
+
+Üç kaynak ve iki ufuk birlikte altı tahmin senaryosu oluşturmaktadır (\autoref{tab:senaryo}).
+Her senaryoda model, özellik sayısı ve hiperparametreler birbirinden bağımsız olarak seçilmektedir.
+24 saatlik ufuk ertesi gün için operasyonel önlem almaya, 72 saatlik ufuk ise hafta sonu öncesi gibi daha uzun bir hazırlık süresi gerektiren planlamaya karşılık gelmektedir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Tahmin senaryoları ve örnek sayıları.}
+    \label{tab:senaryo}
+    \begin{tabular}{lcrr}
+        \hline
+        Senaryo & Ufuk (saat) & Eğitim örneği & Test örneği \\
+        \hline
+        vCPU kullanımı    & 24 & 10.728 & 2.160 \\
+        Bellek kullanımı  & 24 & 10.728 & 2.160 \\
+        Disk kullanımı    & 24 & 10.728 & 2.160 \\
+        vCPU kullanımı    & 72 & 10.680 & 2.112 \\
+        Bellek kullanımı  & 72 & 10.680 & 2.112 \\
+        Disk kullanımı    & 72 & 10.680 & 2.112 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Örnek olarak 16 Mart 2026 Pazartesi 14.00 anı ele alındığında, o andaki vCPU kullanımı yüzde 87,43'tür.
+24 saatlik senaryoda bu satırın hedef değeri 17 Mart 2026 14.00'teki kullanım olan yüzde 90,08, 72 saatlik senaryoda ise 19 Mart 2026 14.00'teki kullanım olan yüzde 88,06'dır.
+Model bu hedefleri yalnızca 16 Mart 14.00 ve öncesine ait bilgilerle tahmin etmek zorundadır.
+
+
+\section{Özellik Mühendisliği}
+\label{sec:ozellik}
+
+Ham saatlik değerler tek başına geçmişin dinamiğini yansıtmadığından, her değişken için farklı zaman pencerelerinde özetleyici özellikler türetilmiştir.
+Tüm özellikler yalnızca $t$ anı ve öncesindeki değerler kullanılarak hesaplanmaktadır; gelecekteki hiçbir değer özellik hesabına girmemektedir.
+
+\subsection{Zaman Özellikleri}
+
+Takvime bağlı örüntüleri yakalamak için yedi zaman özelliği kullanılmıştır: günün saati (0--23), haftanın günü (0 Pazartesi, 6 Pazar), ayın günü, yılın haftası, ay, hafta sonu göstergesi ve mesai saati göstergesi.
+Mesai saati göstergesi hafta içi 08.00 ile 18.00 arasındaki saatlerde 1, diğer saatlerde 0 değerini almaktadır.
+
+\subsection{Hareketli İstatistikler, Gecikmeler ve Değişim Hızları}
+
+$x_t$ bir değişkenin $t$ anındaki değeri olmak üzere $w$ saatlik hareketli ortalama,
+\begin{equation}
+    \mu_w(t) = \frac{1}{w} \sum_{j=0}^{w-1} x_{t-j}, \qquad w \in \{3, 6, 12, 24, 168\}
+    \label{eq:rmean}
+\end{equation}
+ve $w$ saatlik hareketli standart sapma,
+\begin{equation}
+    s_w(t) = \sqrt{\frac{1}{w-1} \sum_{j=0}^{w-1} \left(x_{t-j} - \mu_w(t)\right)^2}, \qquad w \in \{3, 6, 12, 24\}
+    \label{eq:rstd}
+\end{equation}
+olarak hesaplanmaktadır.
+168 saatlik (bir haftalık) pencere haftalık düzeyi, kısa pencereler ise gün içi değişimi özetlemektedir.
+$\tau$ saatlik gecikme ve değişim hızı özellikleri sırasıyla,
+\begin{equation}
+    \ell_\tau(t) = x_{t-\tau}, \qquad \tau \in \{1, 6, 24, 48, 168\}
+    \label{eq:lag}
+\end{equation}
+\begin{equation}
+    \delta_\tau(t) = x_t - x_{t-\tau}, \qquad \tau \in \{1, 6, 24\}
+    \label{eq:delta}
+\end{equation}
+biçimindedir.
+24 ve 168 saatlik gecikmeler sırasıyla bir gün ve bir hafta önceki aynı saatin değerini vermekte; böylece günlük ve haftalık döngü modele doğrudan aktarılmaktadır.
+
+Hareketli ortalama ve gecikme özellikleri \autoref{tab:metrikler}'deki dokuz metriğin tamamı için, hareketli standart sapma da yine bu dokuz metrik için hesaplanmıştır.
+Değişim hızı özellikleri ise üç hedef metrik ile API gecikmesi, hata oranı ve VM sayısı olmak üzere altı metrik için türetilmiştir.
+
+\subsection{Log Sayımlarından Türetilen Özellikler}
+
+Log sayımlarının saatlik değerleri gürültülü olduğundan, 18 log sayım sütunu için 6 saatlik hareketli ortalama ile 24 ve 72 saatlik hareketli toplamlar hesaplanmıştır; $w$ saatlik hareketli toplam,
+\begin{equation}
+    S_w(t) = \sum_{j=0}^{w-1} x_{t-j}, \qquad w \in \{24, 72\}
+    \label{eq:rsum}
+\end{equation}
+biçimindedir.
+Ayrıca toplam hata sayısı, toplam uyarı sayısı ve hata/log oranı için gecikme özellikleri; yavaş yanıt, bellek baskısı ve bağlantı havuzu uyarıları için değişim hızı özellikleri türetilmiştir.
+Yedi erken uyarı türünün saatlik toplamı bileşik bir erken uyarı sinyali olarak ve bu sinyalin 24 saatlik hareketli ortalaması ayrı birer özellik olarak eklenmiştir.
+
+\subsection{Modele Verilmeyen Sütunlar}
+\label{sec:dislanan}
+
+Bilgi sızıntısını ve yanıltıcı ilişkileri önlemek amacıyla bazı sütunlar bilinçli olarak modele verilmemiştir:
+\begin{maddelendir}
+    \item Hedef değişkenlerin $t$ anındaki ham değerleri (vCPU, bellek ve disk kullanım yüzdeleri) özellik listesinde ham sütun olarak yer almamaktadır; bu değerlerin bilgisi gecikme ve hareketli ortalama özellikleri aracılığıyla modele ulaşmaktadır.
+    \item Kullanılan kaynak miktarlarının mutlak değerleri (örneğin kullanılan vCPU sayısı) modele verilmemiştir. Bu sütunlar, kurulu kapasiteye bölündüğünde doğrudan hedef yüzdeyi verdiğinden hedefin başka bir birimdeki kopyası niteliğindedir.
+    \item Kurulu kapasite sütunları (örneğin toplam vCPU sayısı) modele verilmemiştir. Bu sütunlar her genişletmede eğitim döneminde hiç görülmemiş düzeylere sıçramakta ve özellikle ağaç tabanlı modellerin eğitim aralığı dışındaki değerlerle karşılaştığında kararsız davranmasına yol açmaktadır. Kapasite değişiminin etkisi zaten kullanım yüzdelerine yansımaktadır.
+\end{maddelendir}
+
+\subsection{Özellik Sayılarının Dökümü}
+
+Yukarıdaki işlemler sonucunda her saat için 263 aday özellik elde edilmiştir.
+Özelliklerin kaynak ve türlerine göre dağılımı \autoref{tab:ozelliksayi}'da verilmektedir.
+168 saatlik gecikme ve pencere özellikleri ilk bir haftalık dönemde hesaplanamadığından, veri kümesinin ilk 168 saati (1--7 Ocak 2025) dışarıda bırakılmış ve modelleme 8 Ocak 2025 00.00'dan başlatılmıştır.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Aday özelliklerin kaynak ve türlerine göre dağılımı.}
+    \label{tab:ozelliksayi}
+    \begin{tabular}{llr}
+        \hline
+        Kaynak & Özellik türü & Sayı \\
+        \hline
+        Metrik & Ham değer (hedef dışı altı metrik)             & 6 \\
+        Metrik & Hareketli ortalama (9 metrik $\times$ 5 pencere) & 45 \\
+        Metrik & Hareketli standart sapma (9 $\times$ 4)          & 36 \\
+        Metrik & Gecikme (9 $\times$ 5)                           & 45 \\
+        Metrik & Değişim hızı (6 $\times$ 3)                      & 18 \\
+        \multicolumn{2}{l}{Metrik toplamı}                        & 150 \\
+        \hline
+        Log & Ham sayım ve oranlar (26 sütun ve bileşik sinyal)   & 27 \\
+        Log & Hareketli ortalama (18 $\times$ 1 ve bileşik sinyal) & 19 \\
+        Log & Hareketli toplam (18 $\times$ 2)                    & 36 \\
+        Log & Gecikme (3 $\times$ 5)                              & 15 \\
+        Log & Değişim hızı (3 $\times$ 3)                         & 9 \\
+        \multicolumn{2}{l}{Log toplamı}                           & 106 \\
+        \hline
+        Zaman & Takvim özellikleri                                 & 7 \\
+        \hline
+        \multicolumn{2}{l}{Genel toplam}                          & 263 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Özellik hesabının somut bir örneği \autoref{tab:ozellikornek}'te verilmektedir.
+Örneğin 16 Mart 2026 14.00 anındaki 3 saatlik hareketli ortalama, 12.00, 13.00 ve 14.00 saatlerine ait yüzde 87,58, 86,92 ve 87,43 değerlerinin ortalaması olan yüzde 87,31'dir.
+Aynı anda 24 saatlik değişim hızının yüzde 10,86 olması, kullanımın bir önceki günün aynı saatine göre belirgin biçimde arttığını göstermektedir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{16 Mart 2026 14.00 anı için örnek özellik değerleri (vCPU).}
+    \label{tab:ozellikornek}
+    \begin{tabular}{lr}
+        \hline
+        Özellik & Değer \\
+        \hline
+        vCPU kullanımı, $t$ anı (\%)                  & 87,43 \\
+        1 saatlik gecikme, $\ell_1$ (\%)              & 86,92 \\
+        24 saatlik gecikme, $\ell_{24}$ (\%)          & 76,57 \\
+        168 saatlik gecikme, $\ell_{168}$ (\%)        & 85,47 \\
+        3 saatlik hareketli ortalama, $\mu_3$ (\%)    & 87,31 \\
+        24 saatlik hareketli ortalama, $\mu_{24}$ (\%) & 82,45 \\
+        24 saatlik hareketli standart sapma, $s_{24}$ (\%) & 3,59 \\
+        24 saatlik değişim hızı, $\delta_{24}$ (\%)   & 10,86 \\
+        Günün saati                                   & 14 \\
+        Haftanın günü (0 = Pazartesi)                 & 0 \\
+        Mesai saati göstergesi                        & 1 \\
+        Bellek baskısı uyarısı, 24 saatlik toplam (adet) & 514 \\
+        \hline
+        Hedef: 24 saat sonraki vCPU kullanımı (\%)    & 90,08 \\
+        Hedef: 72 saat sonraki vCPU kullanımı (\%)    & 88,06 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+
+\section{Eğitim ve Test Dönemleri ile Arındırma}
+\label{sec:bolme}
+
+Zaman serilerinde rastgele bölme, gelecekteki gözlemlerin eğitimde kullanılmasına ve başarımın olduğundan iyi görünmesine yol açtığından, veri kümesi sabit bir tarihte zamana göre bölünmüştür \autocite{tashman2000}.
+8 Ocak 2025 ile 31 Mart 2026 arası eğitim dönemini, 1 Nisan 2026 ile 30 Haziran 2026 arası test dönemini oluşturmaktadır.
+Test dönemi modelleme sürecinin hiçbir aşamasında (özellik seçimi, model seçimi, hiperparametre seçimi) kullanılmamakta; yalnızca seçilmiş kurulumların nihai başarımının raporlanmasında bir kez kullanılmaktadır.
+
+Doğrudan tahmin stratejisinde $t$ anındaki eğitim satırının hedefi $t+h$ anında ölçülmektedir.
+Bu nedenle eğitim döneminin son $h$ saatine ait satırların hedefleri test dönemine düşmekte ve test dönemine ait bilgi eğitim etiketlerine sızmaktadır.
+Bu sızıntıyı önlemek için arındırma (purging) uygulanmış \autocite{lopezdeprado2018}; bir satırın eğitim kümesinde yer alabilmesi için
+\begin{equation}
+    t + h < t_{\mathrm{b}}
+    \label{eq:purge}
+\end{equation}
+koşulu aranmıştır; burada $t_{\mathrm{b}}$ = 1 Nisan 2026 00.00 bölme anıdır.
+Örneğin 24 saatlik senaryoda son eğitim satırı 30 Mart 2026 23.00'tür; bu satırın hedefi 31 Mart 2026 23.00'te ölçülmekte ve eğitim döneminde kalmaktadır.
+31 Mart 2026'ya ait 24 satır ise hedefleri test dönemine düştüğü için eğitimden çıkarılmıştır.
+72 saatlik senaryoda aynı nedenle son 72 satır çıkarılmış ve son eğitim satırı 28 Mart 2026 23.00 olmuştur.
+Test kümesinin sonunda ise hedefi veri kümesinin bitişinden sonraya düşen satırlar için gerçek değer bulunmadığından bu satırlar değerlendirmeye alınmamıştır; bu nedenle test örneği sayısı 24 saatlik ufukta 2.160, 72 saatlik ufukta 2.112'dir (\autoref{tab:senaryo}).
+
+
+\section{Filtre Tipi Özellik Seçimi}
+\label{sec:secim}
+
+263 aday özelliğin önemli bir kısmı birbirleriyle yüksek düzeyde ilişkilidir; örneğin bir metriğin 1 saatlik gecikmesi ile 3 saatlik hareketli ortalaması neredeyse aynı bilgiyi taşımaktadır.
+Gereksiz özellikler özellikle doğrusal modellerde kestirim varyansını artırmakta ve eğitim süresini uzatmaktadır.
+Bu nedenle modellerden bağımsız çalışan, hesaplama maliyeti düşük filtre tipi bir özellik seçimi uygulanmıştır \autocite{guyon2003}.
+
+Filtre yöntemi iki adımdan oluşmaktadır.
+Önce eğitim kümesinde varyansı sıfır olan sabit özellikler elenmektedir.
+Ardından kalan her özellik hedefle ilişkisine göre puanlanmakta ve en yüksek puanlı $k$ özellik seçilmektedir.
+$k$ değeri sabit tutulmamış, $k \in \{25, 50, 100, 263\}$ kümesinden model ve hiperparametrelerle birlikte çapraz doğrulama ile seçilmiştir; $k = 263$ seçeneği tüm aday özelliklerin kullanılmasına karşılık gelmektedir.
+
+\subsection{Pearson Korelasyonu ile Puanlama}
+
+Ana yöntemde her özellik, hedefle arasındaki Pearson korelasyon katsayısının mutlak değeri ile puanlanmaktadır;
+\begin{equation}
+    \rho_j = \left| \frac{\sum_{i=1}^{n} (x_{ij} - \bar{x}_j)(y_i - \bar{y})}
+    {\sqrt{\sum_{i=1}^{n} (x_{ij} - \bar{x}_j)^2} \, \sqrt{\sum_{i=1}^{n} (y_i - \bar{y})^2}} \right|
+    \label{eq:pearson}
+\end{equation}
+burada $x_{ij}$, $i$. eğitim örneğindeki $j$. özelliğin değerini, $y_i$ ise aynı örneğin hedef değerini göstermektedir.
+Mutlak değer alındığından hedefle ters yönde güçlü ilişkili özellikler de yüksek puan almaktadır.
+Pearson katsayısı yalnızca doğrusal ilişkiyi ölçtüğünden, doğrusal olmayan ilişkileri de yakalayan karşılıklı bilgi ölçütü bir karşılaştırma deneyinde ayrıca denenmiştir.
+
+\subsection{Karşılıklı Bilgi ile Puanlama}
+
+Karşılıklı bilgi, bir özelliği bilmenin hedef hakkındaki belirsizliği ne kadar azalttığını ölçmekte ve doğrusal olmayan ilişkileri de yakalamaktadır;
+\begin{equation}
+    I(X_j; Y) = \iint p(x, y) \log \frac{p(x, y)}{p(x)\, p(y)} \, dx \, dy
+    \label{eq:mi}
+\end{equation}
+Sürekli değişkenler için bu büyüklük en yakın komşu tabanlı kestirici ile hesaplanmıştır \autocite{kraskov2004}.
+Kestirici hesaplama açısından pahalı olduğundan eğitim kümesinden zaman sırasını koruyan, eşit aralıklı 5.000 örneklik bir alt örneklem kullanılmış ve komşu sayısı 3 alınmıştır.
+Karşılıklı bilgi ana hatta değil, yalnızca iki filtre yönteminin karşılaştırıldığı ek deneyde kullanılmıştır (\autoref{sec:ekdeneyler}).
+
+\subsection{Seçimin Çapraz Doğrulama İçinde Yapılması}
+
+Özellik seçimi tüm eğitim kümesi üzerinde bir kez yapılıp ardından aynı özelliklerle çapraz doğrulama uygulanırsa, doğrulama katmanlarının bilgisi seçime karışmakta ve çapraz doğrulama hatası olduğundan iyimser çıkmaktadır.
+Seçim yanlılığı olarak bilinen bu sorun \autocite{ambroise2002}, bu çalışmada özellik sıralamasının her çapraz doğrulama katmanında yalnızca o katmanın eğitim kısmından yeniden hesaplanmasıyla önlenmiştir.
+Seçilen kurulumun nihai eğitiminde ise sıralama tüm eğitim kümesi üzerinden yeniden hesaplanmaktadır.
+Her iki durumda da test kümesi seçime hiçbir biçimde katılmamaktadır.
+
+
+\section{Tahmin Modelleri}
+\label{sec:modeller}
+
+Her senaryo için altı regresyon modeli karşılaştırılmıştır: doğrusal regresyon, Lasso regresyonu, rastgele orman, XGBoost, LightGBM ve CatBoost.
+Model kümesi, düzenlileştirmesiz ve düzenlileştirmeli iki doğrusal model ile tablo biçimindeki verilerde güçlü başarım gösterdiği bilinen dört ağaç tabanlı topluluk modelinden oluşacak biçimde belirlenmiştir \autocite{grinsztajn2022}.
+Doğrusal modeller özellik ölçeklerine duyarlı olduğundan, bu modellerin girdileri eğitim kümesinin ortalaması ve standart sapması ile standartlaştırılmıştır;
+\begin{equation}
+    \tilde{x}_{ij} = \frac{x_{ij} - \bar{x}_j}{\hat{\sigma}_j}
+    \label{eq:olcekleme}
+\end{equation}
+Standartlaştırma parametreleri her eğitimde yalnızca o eğitimin verisinden hesaplanmakta ve aynı parametreler doğrulama ya da test verisine uygulanmaktadır.
+Ağaç tabanlı modeller bölme noktalarını değerlerin sırasına göre belirlediğinden ölçeklemeye gereksinim duymamaktadır.
+
+\subsection{Doğrusal Regresyon}
+
+Doğrusal regresyon, hedefi özelliklerin ağırlıklı toplamı olarak modellemekte;
+\begin{equation}
+    \hat{y}_i = \beta_0 + \sum_{j=1}^{k} \beta_j \tilde{x}_{ij}
+    \label{eq:lr}
+\end{equation}
+katsayıları ise hata kareleri toplamını en küçükleyecek biçimde,
+\begin{equation}
+    \hat{\boldsymbol{\beta}} = \arg\min_{\boldsymbol{\beta}} \sum_{i=1}^{n} \left(y_i - \hat{y}_i\right)^2
+    \label{eq:ols}
+\end{equation}
+kestirmektedir.
+Yorumlanabilir olması ve hesaplama maliyetinin düşüklüğü nedeniyle temel karşılaştırma modeli olarak kullanılmıştır.
+Ancak birbirine yakın bilgiler taşıyan çok sayıda özellik bulunduğunda katsayı kestirimleri kararsızlaşabilmektedir.
+
+\subsection{Lasso Regresyonu}
+
+Lasso regresyonu, hata kareleri toplamına katsayıların mutlak değerlerinin toplamıyla orantılı bir ceza ekleyerek,
+\begin{equation}
+    \hat{\boldsymbol{\beta}} = \arg\min_{\boldsymbol{\beta}} \frac{1}{2n} \sum_{i=1}^{n} \left(y_i - \hat{y}_i\right)^2 + \alpha \sum_{j=1}^{k} |\beta_j|
+    \label{eq:lasso}
+\end{equation}
+problemini çözmektedir \autocite{tibshirani1996}.
+$\alpha$ düzenlileştirme katsayısı büyüdükçe katsayılar sıfıra doğru büzülmekte ve bilgi taşımayan özelliklerin katsayıları tam olarak sıfır olmaktadır.
+Böylece Lasso, filtre tipi seçimden sonra model içinde ikinci bir özellik seçimi yapmaktadır.
+Bu özellik, birbiriyle yüksek düzeyde ilişkili özelliklerin bulunduğu bu çalışma için özellikle uygundur.
+
+\subsection{Rastgele Orman}
+
+Rastgele orman, eğitim kümesinden yerine koyarak çekilen örneklemlerle eğitilen çok sayıda karar ağacının tahminlerinin ortalamasını almaktadır \autocite{breiman2001};
+\begin{equation}
+    \hat{y}_i = \frac{1}{B} \sum_{b=1}^{B} T_b(\mathbf{x}_i)
+    \label{eq:rf}
+\end{equation}
+burada $B$ ağaç sayısını, $T_b$ ise $b$. ağacın tahminini göstermektedir.
+Her bölmede özelliklerin yalnızca rastgele bir alt kümesi değerlendirildiğinden ağaçlar arasındaki ilişki azalmakta ve ortalama alma işlemi varyansı düşürmektedir.
+Bu çalışmada 300 ağaç kullanılmış ve her bölmede özelliklerin üçte biri değerlendirilmiştir.
+
+\subsection{Gradyan Artırmalı Ağaçlar: XGBoost, LightGBM ve CatBoost}
+
+Gradyan artırma, ağaçları ardışık olarak eğitmekte ve her yeni ağacı o ana kadarki topluluğun hatalarını düzeltecek biçimde eklemektedir \autocite{friedman2001};
+\begin{equation}
+    F_m(\mathbf{x}) = F_{m-1}(\mathbf{x}) + \eta \, T_m(\mathbf{x})
+    \label{eq:boosting}
+\end{equation}
+burada $F_m$, $m$ ağaçtan oluşan topluluğun tahminini, $T_m$ kayıp fonksiyonunun negatif gradyanına uydurulan yeni ağacı, $\eta$ ise öğrenme oranını göstermektedir.
+Küçük öğrenme oranı daha fazla sayıda ağaç gerektirmekle birlikte genellikle daha iyi genelleme sağlamaktadır.
+Bu çalışmada gradyan artırmanın üç yaygın uygulaması kullanılmıştır:
+\begin{maddelendir}
+    \item XGBoost, ikinci dereceden gradyan bilgisi ve düzenlileştirilmiş amaç fonksiyonu kullanan, ağaçları düzey düzey büyüten bir uygulamadır \autocite{chen2016}.
+    \item LightGBM, histogram tabanlı bölme ve yaprak öncelikli ağaç büyütme ile büyük veri kümelerinde hızlı eğitim sağlamaktadır \autocite{ke2017}.
+    \item CatBoost, simetrik (dengeli) ağaçlar ve sıralı artırma yöntemiyle hedef sızıntısına bağlı tahmin kaymasını azaltmaktadır \autocite{prokhorenkova2018}.
+\end{maddelendir}
+Her üç uygulamada 400 ağaç kullanılmıştır.
+XGBoost ve LightGBM'de her ağaç örneklerin yüzde 85'i ve özelliklerin yüzde 80'i ile eğitilerek ek bir rastgelelik sağlanmıştır.
+
+\subsection{Hiperparametre Izgarası}
+
+Her model için küçük bir hiperparametre ızgarası tanımlanmıştır (\autoref{tab:izgara}).
+Izgara değerleri, her modelin karmaşıklığını belirleyen bir ya da iki temel hiperparametreyi düşük ve yüksek düzeylerde deneyecek biçimde seçilmiştir.
+Tüm modellerde rastgelelik tohumu 42 olarak sabitlenmiştir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Modeller ve hiperparametre ızgaraları.}
+    \label{tab:izgara}
+    \begin{tabular}{p{2.9cm}p{6.6cm}r}
+        \hline
+        Model & Denenen değerler & Kurulum \\
+        \hline
+        Doğrusal regresyon & Hiperparametre yok & 1 \\
+        Lasso & $\alpha \in \{0{,}001;\ 0{,}01;\ 0{,}03;\ 0{,}1;\ 0{,}3;\ 1\}$ & 6 \\
+        Rastgele orman & En büyük derinlik $\in \{8, 16\}$; yapraktaki en az örnek $\in \{5, 20\}$ & 4 \\
+        XGBoost & Öğrenme oranı $\in \{0{,}03;\ 0{,}1\}$; en büyük derinlik $\in \{3, 6\}$ & 4 \\
+        LightGBM & Öğrenme oranı $\in \{0{,}03;\ 0{,}1\}$; yaprak sayısı $\in \{15, 31\}$ & 4 \\
+        CatBoost & Öğrenme oranı $\in \{0{,}03;\ 0{,}1\}$; derinlik $\in \{4, 6\}$ & 4 \\
+        \hline
+        Toplam & & 23 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+23 model ve hiperparametre kurulumu dört farklı $k$ değeriyle birleştirildiğinde her senaryo için 92 aday kurulum, altı senaryo için toplam 552 aday kurulum elde edilmektedir.
+Her aday üç çapraz doğrulama katmanında eğitildiğinden ana hatta toplam 1.656 model eğitimi gerçekleştirilmektedir.
+
+
+\section{Zaman Serisi Çapraz Doğrulaması ile Model Seçimi}
+\label{sec:cv}
+
+\subsection{Genişleyen Pencereli Katmanlar}
+
+Rastgele katmanlara dayalı klasik $k$ katlı çapraz doğrulama, zaman sırasını bozduğu için gelecekteki gözlemlerin geçmişi tahmin etmede kullanılmasına yol açmaktadır.
+Bu nedenle model seçiminde genişleyen pencereli zaman serisi çapraz doğrulaması kullanılmıştır \autocite{bergmeir2012}.
+Eğitim kümesi zaman sırasına göre dört eşit parçaya bölünmekte; birinci katmanda ilk parça ile eğitilip ikinci parça ile doğrulanmakta, sonraki katmanlarda eğitim penceresi bir parça genişletilmektedir (\autoref{fig:cv}).
+Arındırma ilkesinin çapraz doğrulamada da korunması için her katmanda eğitim ve doğrulama kısımları arasında $h$ saatlik bir boşluk bırakılmıştır; böylece hiçbir eğitim satırının hedefi doğrulama dönemine düşmemektedir.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[x=1.05cm, y=0.75cm, font=\small]
+        % katman 3
+        \fill[gray!45] (0, 0) rectangle (7.3, 0.5);
+        \fill[white]   (7.3, 0) rectangle (7.5, 0.5);
+        \fill[gray!10] (7.5, 0) rectangle (10, 0.5);
+        \draw (0, 0) rectangle (10, 0.5);
+        \node[left] at (0, 0.25) {Katman 3};
+        % katman 2
+        \fill[gray!45] (0, 1) rectangle (4.8, 1.5);
+        \fill[gray!10] (5.0, 1) rectangle (7.5, 1.5);
+        \draw (0, 1) rectangle (7.5, 1.5);
+        \node[left] at (0, 1.25) {Katman 2};
+        % katman 1
+        \fill[gray!45] (0, 2) rectangle (2.3, 2.5);
+        \fill[gray!10] (2.5, 2) rectangle (5.0, 2.5);
+        \draw (0, 2) rectangle (5.0, 2.5);
+        \node[left] at (0, 2.25) {Katman 1};
+        % gösterim
+        \fill[gray!45] (0, -1.2) rectangle (0.5, -0.8);
+        \node[right] at (0.55, -1.0) {Eğitim};
+        \fill[gray!10] (2.6, -1.2) rectangle (3.1, -0.8);
+        \draw (2.6, -1.2) rectangle (3.1, -0.8);
+        \node[right] at (3.15, -1.0) {Doğrulama};
+        \node[right] at (5.4, -1.0) {Beyaz aralık: $h$ saatlik boşluk};
+        \draw[->, >=stealth] (0, -0.4) -- (10.3, -0.4) node[right] {zaman};
+    \end{tikzpicture}
+    \caption{Genişleyen pencereli zaman serisi çapraz doğrulamasının şematik gösterimi.}
+    \label{fig:cv}
+\end{figure}
+
+Katmanların dönemleri ve örnek sayıları 24 saatlik ufuk için \autoref{tab:katman}'da verilmektedir.
+72 saatlik ufukta boşluk 72 saat olduğundan eğitim kısımları sırasıyla 2.598, 5.268 ve 7.938 örnek, doğrulama kısımları ise 2.670'er örnek içermektedir.
+Katmanların doğrulama dönemleri, eğitim dönemindeki kapasite değişikliklerinden birini ya da sınırını içermektedir; dolayısıyla çapraz doğrulama hatası, modellerin genişletme sonrası basamak düşüşlerine karşı dayanıklılığını da kısmen yansıtmaktadır.
+
+\begin{table}[htbp]
+    \centering
+    \caption{24 saatlik ufukta çapraz doğrulama katmanları.}
+    \label{tab:katman}
+    \begin{tabular}{lllrr}
+        \hline
+        Katman & Eğitim dönemi & Doğrulama dönemi & Eğitim & Doğrulama \\
+        \hline
+        1 & 08.01.2025 -- 28.04.2025 & 29.04.2025 -- 19.08.2025 & 2.658 & 2.682 \\
+        2 & 08.01.2025 -- 18.08.2025 & 19.08.2025 -- 09.12.2025 & 5.340 & 2.682 \\
+        3 & 08.01.2025 -- 08.12.2025 & 09.12.2025 -- 30.03.2026 & 8.022 & 2.682 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Seçim Ölçütü}
+
+Her aday kurulum $c$ (model, hiperparametreler ve $k$) için çapraz doğrulama hatası, üç katmandaki kök ortalama kare hatanın ortalaması olarak,
+\begin{equation}
+    \mathrm{CV}(c) = \frac{1}{3} \sum_{q=1}^{3} \mathrm{RMSE}_q(c)
+    \label{eq:cvrmse}
+\end{equation}
+hesaplanmaktadır; burada $\mathrm{RMSE}_q(c)$, $c$ kurulumunun $q$. katmanın doğrulama kısmındaki hatasıdır.
+Her senaryo için çapraz doğrulama hatası en düşük olan kurulum seçilmekte, seçilen kurulum tüm eğitim kümesi ile yeniden eğitilmekte ve test kümesinde bir kez değerlendirilmektedir.
+Ayrıca her modelin kendi içinde en iyi kurulumu da aynı biçimde tüm eğitim kümesiyle eğitilerek test başarımı raporlanmaktadır; ancak bu değerler seçimde kullanılmamakta, yalnızca modellerin karşılaştırılmasına bilgi vermektedir.
+
+Seçimin test başarımına göre değil, çapraz doğrulama hatasına göre yapılması bilinçli bir tercihtir.
+Test kümesinde en iyi sonucu veren modelin seçilmesi, test kümesinin seçim sürecine katılmasına ve raporlanan başarımın iyimser biçimde yanlı olmasına yol açmaktadır \autocite{tashman2000}.
+Bu nedenle bazı senaryolarda test kümesinde daha iyi sonuç veren bir model bulunsa bile, raporlanan model çapraz doğrulama ile seçilen modeldir.
+
+
+\section{Başarım Ölçütleri ve Kıyas Modelleri}
+\label{sec:olcutler}
+
+\subsection{Naif ve Mevsimsel Naif Tahmin}
+
+Bir tahmin modelinin değerli olup olmadığı, ancak basit kıyas modelleriyle karşılaştırıldığında anlaşılabilmektedir \autocite{hyndman2021}.
+Bu çalışmada iki kıyas modeli kullanılmıştır.
+Naif tahmin, kullanımın $h$ saat boyunca değişmeyeceğini varsaymakta;
+\begin{equation}
+    \hat{y}^{\mathrm{naif}}_{t+h} = y_t
+    \label{eq:naif}
+\end{equation}
+mevsimsel naif tahmin ise bir hafta önceki aynı saatin değerini kullanmaktadır;
+\begin{equation}
+    \hat{y}^{\mathrm{mnaif}}_{t+h} = y_{t+h-168}
+    \label{eq:mnaif}
+\end{equation}
+Önceki örnekte (16 Mart 2026 14.00) 24 saatlik naif tahmin yüzde 87,43, mevsimsel naif tahmin ise 10 Mart 2026 14.00'teki değer olan yüzde 82,36'dır; gerçekleşen değer yüzde 90,08'dir.
+Kapasite kullanım serileri güçlü bir süreklilik gösterdiğinden naif tahmin kısa ufuklarda aşılması güç bir kıyas düzeyidir.
+
+\subsection{Nokta Tahmin Ölçütleri}
+
+$y_i$ gerçek değeri, $\hat{y}_i$ tahmin değerini ve $n$ test örneği sayısını göstermek üzere, ortalama mutlak hata ve kök ortalama kare hata sırasıyla,
+\begin{equation}
+    \mathrm{MAE} = \frac{1}{n} \sum_{i=1}^{n} \left| y_i - \hat{y}_i \right|
+    \label{eq:mae}
+\end{equation}
+\begin{equation}
+    \mathrm{RMSE} = \sqrt{\frac{1}{n} \sum_{i=1}^{n} \left( y_i - \hat{y}_i \right)^2}
+    \label{eq:rmse}
+\end{equation}
+olarak tanımlanmaktadır.
+Her iki ölçüt de hedefle aynı birimde, yani yüzde puan olarak ifade edilmektedir.
+RMSE büyük hataları daha fazla cezalandırdığından, kapasite eşiğine yaklaşılan anlardaki büyük hataların önemli olduğu bu problemde birincil ölçüt olarak kullanılmıştır.
+Belirleme katsayısı,
+\begin{equation}
+    R^2 = 1 - \frac{\sum_{i=1}^{n} \left( y_i - \hat{y}_i \right)^2}{\sum_{i=1}^{n} \left( y_i - \bar{y} \right)^2}
+    \label{eq:r2}
+\end{equation}
+modelin test dönemindeki değişkenliğin ne kadarını açıkladığını göstermektedir.
+$R^2$ değerinin sıfırın altında olması, modelin test döneminin ortalamasını sabit tahmin olarak kullanmaktan daha kötü sonuç verdiği anlamına gelmektedir.
+Ortalama mutlak yüzde hata,
+\begin{equation}
+    \mathrm{MAPE} = \frac{100}{n} \sum_{i=1}^{n} \left| \frac{y_i - \hat{y}_i}{y_i} \right|
+    \label{eq:mape}
+\end{equation}
+hatanın gerçek değere oranla büyüklüğünü vermektedir.
+
+Ölçekten bağımsız ve kıyas modeline göreli bir ölçüt olarak ortalama mutlak ölçekli hata (MASE) kullanılmıştır \autocite{hyndman2006};
+\begin{equation}
+    \mathrm{MASE} = \frac{\mathrm{MAE}}{Q}, \qquad
+    Q = \frac{1}{n_{\mathrm{e}}} \sum_{t \in \mathcal{E}} \left| y_{t+h} - y_t \right|
+    \label{eq:mase}
+\end{equation}
+burada $\mathcal{E}$ eğitim kümesindeki satırları, $n_{\mathrm{e}}$ bu satırların sayısını, $Q$ ise naif tahminin eğitim kümesindeki ortalama mutlak hatasını göstermektedir.
+MASE değerinin 1'in altında olması, modelin test dönemindeki hatasının, naif tahminin eğitim dönemindeki tipik hatasından küçük olduğu anlamına gelmektedir.
+Senaryolara göre ölçek değerleri \autoref{tab:mase}'de verilmektedir.
+Ölçek değerleri, 72 saatlik ufukta naif tahmin hatasının 24 saatlik ufka göre yaklaşık iki kat büyük olduğunu ve disk kullanımının diğer iki kaynağa göre çok daha yavaş değiştiğini göstermektedir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Senaryolara göre MASE ölçek değerleri (yüzde puan).}
+    \label{tab:mase}
+    \begin{tabular}{lrr}
+        \hline
+        Kaynak & 24 saat & 72 saat \\
+        \hline
+        vCPU   & 3,34 & 5,58 \\
+        Bellek & 3,25 & 6,53 \\
+        Disk   & 0,64 & 1,20 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Diebold--Mariano Testi}
+
+İki tahmin arasındaki hata farkının rastlantısal olup olmadığı Diebold--Mariano testi ile sınanmıştır \autocite{diebold1995}.
+$e^{(1)}_i$ ve $e^{(2)}_i$ iki tahminin hataları olmak üzere kayıp farkı serisi,
+\begin{equation}
+    d_i = \left(e^{(1)}_i\right)^2 - \left(e^{(2)}_i\right)^2
+    \label{eq:dmd}
+\end{equation}
+olarak tanımlanmakta ve sıfır hipotezi iki tahminin beklenen kaybının eşit olduğu, yani $\mathrm{E}[d_i] = 0$ biçiminde kurulmaktadır.
+$h$ adım sonrası tahminlerin hataları en fazla $h-1$ gecikmeye kadar birbiriyle ilişkili olabildiğinden, test istatistiği uzun dönem varyans kestirimiyle,
+\begin{equation}
+    \mathrm{DM} = \frac{\bar{d}}{\sqrt{\hat{\sigma}^2_{\mathrm{uz}} / n}}, \qquad
+    \hat{\sigma}^2_{\mathrm{uz}} = \hat{\gamma}_0 + 2 \sum_{\kappa=1}^{h-1} \hat{\gamma}_\kappa
+    \label{eq:dm}
+\end{equation}
+hesaplanmaktadır; burada $\bar{d}$ kayıp farklarının ortalamasını, $\hat{\gamma}_\kappa$ ise $d_i$ serisinin $\kappa$. gecikmedeki öz kovaryansını göstermektedir.
+Bu toplam negatif çıkarsa öz kovaryanslar Bartlett ağırlıklarıyla ($1 - \kappa/h$) ağırlıklandırılmaktadır.
+Küçük örneklem ve çok adımlı tahmin için Harvey, Leybourne ve Newbold düzeltmesi uygulanmış \autocite{harvey1997};
+\begin{equation}
+    \mathrm{DM}^{*} = \mathrm{DM} \, \sqrt{\frac{n + 1 - 2h + h(h-1)/n}{n}}
+    \label{eq:hln}
+\end{equation}
+düzeltilmiş istatistik $n-1$ serbestlik dereceli $t$ dağılımı ile karşılaştırılarak iki yönlü $p$ değeri elde edilmiştir.
+DM istatistiğinin negatif olması birinci tahminin daha düşük kayıplı olduğunu göstermektedir.
+Bu çalışmada anlamlılık düzeyi 0,05 olarak alınmıştır.
+
+DM istatistiği ölçekten bağımsız olduğundan, iki tahmin sayısal olarak neredeyse aynı olduğunda bile çok küçük fakat sistematik farkları anlamlı gösterebilmektedir.
+Örneğin Lasso modeli eklenen özelliklerin tümünün katsayısını sıfırladığında, iki tahmin arasında yalnızca optimizasyonun yakınsama toleransından kaynaklanan yüzde 0,00002 düzeyinde farklar kalmaktadır.
+Bu tür durumların yanlış yorumlanmasını önlemek için iki tahmin arasındaki en büyük mutlak fark hedefin standart sapmasının $10^{-4}$ katını aşmıyorsa tahminler özdeş kabul edilmiş, test uygulanmamış ve $\mathrm{DM} = 0$, $p = 1$ olarak raporlanmıştır.
+
+
+\section{Sağlamlık Deneyleri}
+\label{sec:ekdeneyler}
+
+Ana sonuçların tek bir bölmeye ya da tek bir tasarım kararına bağlı olmadığını sınamak için üç ek deney yapılmıştır.
+Her üç deney de ana hatla birebir aynı özellik matrisi, aynı arındırma kuralı ve aynı seçim prosedürü ile yürütülmüştür.
+
+\subsection{Kayan Başlangıç Noktalı Değerlendirme}
+
+Tek bir test dönemi, o döneme özgü olaylardan (örneğin o dönemdeki arızalardan ya da kapasite değişikliklerinden) güçlü biçimde etkilenebilmektedir.
+Bu nedenle test dönemi aylık başlangıç noktalarına bölünerek kayan başlangıç noktalı değerlendirme yapılmıştır \autocite{tashman2000}.
+Her başlangıç noktasında ana hatta seçilen kurulum (model, $k$ ve hiperparametreler) sabit tutulmuş; eğitim kümesi başlangıç noktasına kadar genişletilmiş, arındırılmış, özellik sıralaması yeniden hesaplanmış ve model yeniden eğitilmiştir (\autoref{tab:kayan}).
+Her ay için değerlendirme penceresine bir kapasite genişletmesinin düşüp düşmediği ayrıca kaydedilmiştir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Kayan başlangıç noktalı değerlendirmenin dönemleri.}
+    \label{tab:kayan}
+    \begin{tabular}{lll}
+        \hline
+        Başlangıç & Eğitim dönemi & Değerlendirme dönemi \\
+        \hline
+        01.04.2026 & Ocak 2025 -- Mart 2026 & Nisan 2026 \\
+        01.05.2026 & Ocak 2025 -- Nisan 2026 & Mayıs 2026 \\
+        01.06.2026 & Ocak 2025 -- Mayıs 2026 & Haziran 2026 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Log Özelliklerinin Katkısı: Ablasyon Deneyi}
+
+Log sayımlarından türetilen özelliklerin kapasite tahminine katkı sağlayıp sağlamadığını sınamak için iki özellik uzayı karşılaştırılmıştır.
+Temel uzay yalnızca metrik ve zaman özelliklerini (157 özellik), hibrit uzay ise bunlara ek olarak log özelliklerini (263 özellik) içermektedir.
+Her iki uzayda özellik seçimi, model seçimi ve hiperparametre seçimi ana hatla aynı çapraz doğrulama prosedürüyle bağımsız olarak yapılmıştır.
+Seçilen iki kurulumun test tahminleri Diebold--Mariano testi ile karşılaştırılmıştır.
+Karar ölçütü ana hatta olduğu gibi çapraz doğrulama hatasıdır; test sonuçları yalnızca raporlama amacıyla kullanılmaktadır.
+
+\subsection{Filtre Yöntemlerinin Karşılaştırılması}
+
+Ana hatta kullanılan Pearson filtresinin seçimi, doğrusal olmayan ilişkileri de yakalayan karşılıklı bilgi filtresiyle karşılaştırılmıştır.
+Karşılıklı bilgi filtresi ile tüm çapraz doğrulama prosedürü yeniden çalıştırılmış ve iki yöntem her senaryoda seçilen kurulumun çapraz doğrulama hatası üzerinden karşılaştırılmıştır.
+Bu deneyde de test kümesi yöntem seçiminde kullanılmamıştır.
+
+
+\section{SHAP ile Model Açıklanabilirliği}
+\label{sec:shap}
+
+Kapasite planlamasında bir tahminin hangi bilgilere dayandığının bilinmesi, tahmine duyulan güven ve alınacak önlemin belirlenmesi açısından önemlidir.
+Bu nedenle her senaryoda seçilen modelin kararları SHAP (SHapley Additive exPlanations) yöntemiyle açıklanmıştır \autocite{lundberg2017}.
+SHAP, oyun kuramındaki Shapley değerlerine dayanarak bir tahmini, her özelliğin katkılarının toplamı olarak ifade etmektedir;
+\begin{equation}
+    \hat{y}_i = \phi_0 + \sum_{j=1}^{k} \phi_{ij}
+    \label{eq:shapadd}
+\end{equation}
+burada $\phi_0$ arka plan verisindeki ortalama tahmini, $\phi_{ij}$ ise $j$. özelliğin $i$. örnekteki tahmine katkısını göstermektedir.
+$j$. özelliğin Shapley değeri, özelliğin tüm olası özellik alt kümelerine eklendiğinde tahminde yarattığı değişimin ağırlıklı ortalamasıdır;
+\begin{equation}
+    \phi_{ij} = \sum_{S \subseteq F \setminus \{j\}} \frac{|S|! \, (|F| - |S| - 1)!}{|F|!} \left[ f_{S \cup \{j\}}(\mathbf{x}_i) - f_S(\mathbf{x}_i) \right]
+    \label{eq:shapley}
+\end{equation}
+burada $F$ modelin kullandığı özellik kümesini, $f_S$ ise yalnızca $S$ alt kümesindeki özelliklerin bilindiği durumdaki model çıktısını göstermektedir.
+
+Bu toplamın doğrudan hesaplanması özellik sayısıyla üstel olarak büyüdüğünden, model türüne özgü kesin ve hızlı hesaplama yöntemleri kullanılmıştır.
+Ağaç tabanlı modeller için TreeSHAP algoritması kullanılmıştır \autocite{lundberg2020}.
+Doğrusal modellerde özellikler arası bağımsızlık varsayımı altında $j$. özelliğin katkısı,
+\begin{equation}
+    \phi_{ij} = \beta_j \left( \tilde{x}_{ij} - \mathrm{E}[\tilde{x}_j] \right)
+    \label{eq:linshap}
+\end{equation}
+biçiminde kapalı olarak hesaplanmaktadır.
+Doğrusal modeller standartlaştırılmış girdilerle eğitildiğinden açıklama da standartlaştırılmış girdiler üzerinde yapılmıştır; standartlaştırma doğrusal bir dönüşüm olduğundan katkılar özgün özelliklere birebir karşılık gelmektedir.
+
+Arka plan verisi olarak eğitim kümesinden rastgele seçilen 200 örnek, açıklanan örnekler olarak ise test kümesinden rastgele seçilen 500 örnek kullanılmıştır; seçimler sabit tohumla yapıldığından tekrarlanabilirdir.
+Bir özelliğin genel önemi, açıklanan örneklerdeki mutlak SHAP değerlerinin ortalaması olarak,
+\begin{equation}
+    I_j = \frac{1}{N} \sum_{i=1}^{N} \left| \phi_{ij} \right|
+    \label{eq:shapimp}
+\end{equation}
+hesaplanmıştır.
+Ayrıca özelliklerin metrik, log ve zaman kategorilerine göre toplam önem payları raporlanmıştır.
+
+
+\section{Eşiğe Kalan Sürenin Kestirimi}
+\label{sec:esik}
+
+24 ve 72 saatlik modeller kısa vadeli operasyonel kararlar için tasarlanmıştır; kapasite satın alma gibi kararlar ise haftalar ya da aylar sonrasına ilişkin bir kestirim gerektirmektedir.
+Kısa ufuklu modellerin kendi tahminleriyle yinelemeli olarak aylar sonrasına uzatılması hem hataların birikmesine hem de diğer tüm özelliklerin son değerlerinde dondurulmasına yol açmaktadır.
+Bu nedenle uzun vadeli kapasite eşiğine kalan süre, açık ve denetlenebilir bir trend modeliyle ayrıca kestirilmiştir.
+
+Her kaynak için son kapasite genişletmesinden sonraki en fazla 30 günlük dönemin günlük ortalama kullanımları alınmaktadır.
+Genişletmeden önceki günler, kullanım düzeyini yapay olarak yüksek gösterdiğinden pencereye dahil edilmemektedir.
+Pencerede 14 günden az gözlem varsa güvenilir bir trend kestirilemeyeceği raporlanmaktadır.
+Günlük ortalamalara Theil--Sen eğim kestiricisi uydurulmuştur \autocite{sen1968};
+\begin{equation}
+    \hat{b} = \operatorname{medyan}\left\{ \frac{u_j - u_i}{j - i} : 1 \le i < j \le m \right\}
+    \label{eq:theilsen}
+\end{equation}
+burada $u_i$, pencerenin $i$. günündeki ortalama kullanımı, $m$ ise penceredeki gün sayısını göstermektedir.
+Theil--Sen kestiricisi tüm nokta çiftlerinin eğimlerinin medyanını aldığından, en küçük kareler yöntemine göre aykırı günlere çok daha dayanıklıdır.
+Eşiğe kalan gün sayısı,
+\begin{equation}
+    D = \frac{\theta - \hat{u}_m}{\hat{b}}, \qquad \hat{b} > 0
+    \label{eq:esikgun}
+\end{equation}
+olarak hesaplanmaktadır; burada $\theta$ kaynağın kritik eşiği (vCPU için yüzde 90, bellek için yüzde 88, disk için yüzde 85), $\hat{u}_m$ ise trend doğrusunun pencere sonundaki değeridir.
+Başlangıç düzeyi olarak son saatlik ölçüm yerine trend doğrusunun değeri kullanılmıştır; çünkü son saatlik ölçüm gün içi döngüden etkilenmektedir.
+Eğim sıfır ya da negatif ise kullanımın kararlı olduğu ve eşiğe ulaşılmayacağı raporlanmaktadır.
+
+Kestirimin belirsizliği hareketli blok bootstrap yöntemiyle hesaplanmıştır \autocite{kunsch1989}.
+Trend doğrusundan kalıntılar 7 günlük bloklar halinde yerine koyarak yeniden örneklenmekte, trend doğrusuna eklenmekte ve eğim yeniden kestirilmektedir.
+Blok yapısı, ardışık günlerin kalıntıları arasındaki ilişkiyi ve haftalık döngüyü korumaktadır.
+Bu işlem 1.000 kez tekrarlanmış ve elde edilen eşik sürelerinin yüzde 5 ve yüzde 95'lik dilimleri yüzde 90 güven aralığı olarak raporlanmıştır.
+
+
+\section{Yazılım Ortamı ve Tekrarlanabilirlik}
+\label{sec:yazilim}
+
+Tüm deneyler Python 3.10 ile gerçekleştirilmiştir.
+Kullanılan temel kütüphaneler ve sürümleri \autoref{tab:yazilim}'de verilmektedir.
+Doğrusal modeller, rastgele orman, ölçekleme, çapraz doğrulama bölmeleri ve karşılıklı bilgi kestirimi için scikit-learn kütüphanesi kullanılmıştır \autocite{pedregosa2011}.
+Deneyler 8 sanal işlemci çekirdeği ve 32 GB belleğe sahip, Intel Xeon (Ice Lake) işlemcili bir sanal makinede yürütülmüştür.
+Çapraz doğrulama ızgarasındaki adaylar birbirinden bağımsız olduğundan paralel olarak çalıştırılmıştır.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Kullanılan yazılım kütüphaneleri ve sürümleri.}
+    \label{tab:yazilim}
+    \begin{tabular}{lll}
+        \hline
+        Kütüphane & Sürüm & Kullanım amacı \\
+        \hline
+        NumPy        & 2.2.6  & Sayısal hesaplama \\
+        pandas       & 2.3.3  & Veri işleme ve özellik türetme \\
+        SciPy        & 1.15.3 & Theil--Sen kestiricisi, $t$ dağılımı \\
+        scikit-learn & 1.7.2  & Doğrusal modeller, rastgele orman, çapraz doğrulama \\
+        XGBoost      & 3.2.0  & Gradyan artırmalı ağaçlar \\
+        LightGBM     & 4.7.0  & Gradyan artırmalı ağaçlar \\
+        CatBoost     & 1.2.10 & Gradyan artırmalı ağaçlar \\
+        SHAP         & 0.49.1 & Model açıklanabilirliği \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Tekrarlanabilirlik için şu önlemler alınmıştır:
+\begin{maddelendir}
+    \item Tüm modeller, alt örneklemeler ve bootstrap işlemleri sabit rastgelelik tohumu (42) ile çalıştırılmaktadır.
+    \item Kullanılan tüm kütüphanelerin tam sürümleri bir kilit dosyasında kayıt altına alınmıştır.
+    \item Dışa aktarılan veri dosyaları sabitlenmiş olup ana hat ve ek deneyler bu dosyalar üzerinde tek bir komutla baştan sona yeniden çalıştırılabilmektedir.
+    \item Çapraz doğrulama ızgarasındaki tüm adayların katman bazında hataları, seçilen kurulumlar ve test sonuçları dosyalara yazılmaktadır; böylece bu tezdeki tüm tablo ve şekiller bu dosyalardan yeniden üretilebilmektedir.
+\end{maddelendir}

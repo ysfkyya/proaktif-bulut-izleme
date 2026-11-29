@@ -1,0 +1,95 @@
+\chapter{GİRİŞ}
+\label{ch:giris}
+
+\section{Tezin Konusu ve Önemi}
+
+Kurumsal ve akademik yapılarda giderek yaygınlaşan özel bulut altyapıları, büyük miktarda işlem, bellek ve depolama kaynağı barındırmaktadır.
+Bu altyapıların sağlıklı biçimde işletilmesi; kaynak kullanımının takip edilmesini, arıza öncesi sinyallerin erkenden fark edilmesini ve operasyon ekiplerinin zamanında müdahale edebilmesini gerektirmektedir.
+OpenStack \autocite{openstack2024}, açık kaynaklı mimarisi ve modüler bileşenleriyle (Nova, Neutron, Cinder, Keystone) özel bulut kurulumlarında tercih edilen önde gelen platformlardan biridir.
+
+Geleneksel izleme yaklaşımları, metrik eşik değerlerini anlık olarak kontrol eden reaktif sistemlere dayanmaktadır.
+Bu yaklaşım, yalnızca bir kaynak eşiği aştıktan sonra alarm üretmekte; operasyonel müdahale için yeterli zaman tanımamaktadır.
+Oysa log verileri ve performans metrikleri birlikte değerlendirildiğinde, arıza veya kapasite aşımına ilişkin örüntüler genellikle saatler, hatta günler öncesinden gözlemlenebilmektedir.
+Bu gerçeklik, log ve metrik korelasyonuna dayalı proaktif izleme yaklaşımlarını araştırmacılar ve uygulayıcılar için kritik bir alan haline getirmiştir \autocite{notaro2021}.
+
+Yapay zekâ destekli BT operasyonları (AIOps) alanındaki çalışmalar, büyük ölçekli sistem log ve metriklerinden anlamlı örüntüler çıkarmak için makine öğrenmesi yöntemlerinin kullanılabileceğini göstermektedir \autocite{dang2019}.
+Bununla birlikte, mevcut çalışmaların büyük çoğunluğu log analizi ya da metrik bazlı kapasite tahminini ayrı ayrı ele almakta; bu iki veri kaynağını tek bir karar destek çerçevesinde birleştiren uygulamalı çalışmalar ise sınırlı kalmaktadır.
+
+
+\section{Problem Tanımı}
+
+Özel bulut altyapılarında kaynak yönetimi birbirine bağlı birden fazla zorluk barındırmaktadır:
+
+\begin{maddelendir}[label=\arabic*.]
+    \item \textbf{Reaktif izleme sınırlaması:}
+    Mevcut sistemler kaynak kullanımı eşiği aştığında alarm üretir; ancak o noktada operatörün müdahale süresi kısıtlanmıştır.
+    Örneğin bellek kullanımı \%88 eşiğine yaklaştığında artık yeni sanal makine taleplerini karşılamak güçleşmektedir.
+
+    \item \textbf{Log–metrik kopukluğu:}
+    Log sistemleri (OpenSearch/Elasticsearch) ve metrik sistemleri (Prometheus/Thanos) ayrı araçlarla yönetilmekte, iki kaynak arasındaki ilişki çoğunlukla manuel incelemeye bırakılmaktadır.
+    Bu kopukluk, \textit{slow\_response} ve \textit{memory\_pressure} gibi erken uyarı loglarının kapasite verileriyle ilişkilendirilmesini güçleştirmektedir.
+
+    \item \textbf{Dönemsel yük artışları:}
+    Staj dönemleri, sınav dönemleri ve eğitim kampanyaları gibi dönemsel olaylar kaynaklar üzerinde ani ve öngörülemeyen baskı yaratmaktadır.
+    Bu baskılar, statik eşik tabanlı sistemler tarafından önceden saptanamamaktadır.
+
+    \item \textbf{Açıklanabilirlik eksikliği:}
+    Tahmin modelleri genellikle "kara kutu" olarak çalışmakta; hangi sinyalin kapasiteyi ne ölçüde etkilediği operatörlere aktarılamamaktadır.
+    Bu durum model çıktılarına güveni zayıflatmaktadır.
+\end{maddelendir}
+
+
+\section{Tezin Amacı ve Kapsamı}
+
+Bu tezin amacı, OpenStack tabanlı özel bulut altyapısı için log ve metrik korelasyonuna dayalı, yapay zekâ destekli proaktif bir sağlık ve kapasite yönetim sistemi (Bulut İzleme ve Öneri Sistemi) geliştirmek ve deneysel olarak değerlendirmektir.
+
+Sistem, Safir Bulut platformundan toplanan Ocak 2025 -- Haziran 2026 (18 ay, 13.104 saatlik nokta) dönemine ait OpenStack metrik ve log verisi üzerinde altı adımlı bir pipeline çerçevesinde çalışmaktadır:
+
+\begin{maddelendir}[label=\textbf{Adım \arabic*.}]
+    \item \textbf{Veri Yükleme:} Prometheus/Thanos kaynaklı saatlik metrikler ile OpenSearch kaynaklı log özellik tablosu okunur.
+
+    \item \textbf{Log İşleme Hattı:} Dört aşamalı log analizi yürütülür: (i) ayrıştırma ve tip sınıflandırması, (ii) zamansal agregasyon ve z-skor hesabı, (iii) anomali tespiti, (iv) ön-arıza örüntü çıkarımı.
+
+    \item \textbf{Özellik Mühendisliği:} Metrik ve log sayımlarından 272 özellik üretilir (hareketli ortalama/std, gecikme, değişim hızı, zaman özellikleri, erken uyarı bileşik sinyali).
+
+    \item \textbf{Kapasite Tahmini:} Yedi farklı regresyon algoritması (LR, RF, GBT, XGB, LGBM, CatBoost, MLP) üç kaynak (vCPU, Bellek, Disk) için iki tahmin ufkunda (24 saat, 72 saat) eğitilerek toplam 42 model değerlendirilir.
+
+    \item \textbf{SHAP Analizi:} Her model için özellik önem sıralaması TreeExplainer/LinearExplainer yöntemiyle hesaplanır; hangi metrik ya da log tipinin tahmine en çok katkıda bulunduğu yorumlanır.
+
+    \item \textbf{Proaktif Öneri Üretimi:} Kural tabanlı öneri motoru ve iki büyük dil modeli (Claude Sonnet, GPT-4o) birleştirilerek operasyon ekibine önceliklendirilmiş, aksiyona dönüştürülebilir öneriler üretilir.
+\end{maddelendir}
+
+Çalışma kapsamı dışında bırakılanlar: gerçek zamanlı akış işleme (streaming), OpenStack altyapısının kurulumu ve yapılandırması, veri üretim süreçlerinin iyileştirilmesi.
+
+
+\section{Tezin Katkıları}
+
+Bu çalışmanın başlıca özgün katkıları şunlardır:
+
+\begin{maddelendir}[label=\arabic*.]
+    \item \textbf{Log--metrik korelasyonuna dayalı kapasite tahmini:}
+    Literatürdeki çalışmaların büyük bölümü metrik ya da log verisini ayrı ele alırken, bu çalışmada her ikisi ortak bir özellik uzayında birleştirilerek kapasite tahminine katkısı ölçülmüştür.
+    SHAP analizleri, \textit{resource\_exhausted} ve \textit{scheduler\_degradation} gibi log sayılarının kapasite tahmininde metrik özellikleriyle rekabet edebilir düzeyde etkili olduğunu ortaya koymaktadır.
+
+    \item \textbf{Dört aşamalı log işleme pipeline'ı:}
+    Ham log sayımlarından ön-arıza örüntülerine uzanan sistematik bir analiz hattı tasarlanmıştır.
+    Bu hat, \textit{slow\_response} loglarının arızadan ortalama 68 saat önce anormal artış gösterdiği gibi içgörüler üretmektedir.
+
+    \item \textbf{Açıklanabilir kapasite tahmin sistemi:}
+    SHAP değerleri her tahmin için hesaplanmakta ve en etkili özellikler operatöre aktarılmaktadır.
+    Bu yaklaşım, kara kutu model çıktılarını yorumlanabilir aksiyonlara dönüştürmektedir \autocite{lundberg2017, lundberg2020}.
+
+    \item \textbf{Zenginleştirilmiş bağlamla LLM destekli öneri motoru:}
+    Metrik durumu, log anomali sinyalleri, SHAP özellik önem sıralaması ve cascade riski birleştirilerek oluşturulan yapılandırılmış bağlam, Claude Sonnet ve GPT-4o modellerine iletilmektedir.
+    Sistem, servis bazında önceliklendirilmiş ve uygulanabilir aksiyonlar üretmektedir \autocite{brown2020, openai2023}.
+\end{maddelendir}
+
+
+\section{Tez Organizasyonu}
+
+Tez altı ana bölümden oluşmaktadır.
+Birinci bölümde (Giriş) çalışmanın konusu, problemi, amacı ve katkıları özetlenmiştir.
+İkinci bölümde (Genel Bilgiler) AIOps, bulut kapasite yönetimi, log analizi, açıklanabilir yapay zekâ ve büyük dil modelleri konularındaki ilgili literatür incelenmektedir.
+Üçüncü bölümde (Malzeme ve Yöntem) Bulut İzleme ve Öneri Sisteminin mimarisi, kullanılan veri kümesi, özellik mühendisliği, model eğitimi ve öneri motoru ayrıntılandırılmaktadır.
+Dördüncü bölümde (Bulgular) 42 modelin karşılaştırmalı sonuçları, SHAP analizleri ve öneri motoru çıktıları sunulmaktadır.
+Beşinci bölümde (Sonuçlar ve Öneriler) elde edilen bulgular değerlendirilmekte, çalışmanın sınırlılıkları tartışılmakta ve gelecek çalışma önerileri sunulmaktadır.

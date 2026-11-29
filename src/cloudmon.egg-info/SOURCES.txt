@@ -1,0 +1,7 @@
+pyproject.toml
+src/cloudmon/__init__.py
+src/cloudmon/config.py
+src/cloudmon.egg-info/PKG-INFO
+src/cloudmon.egg-info/SOURCES.txt
+src/cloudmon.egg-info/dependency_links.txt
+src/cloudmon.egg-info/top_level.txt

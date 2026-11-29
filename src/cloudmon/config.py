@@ -1,0 +1,52 @@
+"""Projenin tek yapılandırma kaynağı.
+
+Tüm eşikler, dönem sınırları ve yollar buradan okunur; kodun başka hiçbir
+yerinde sabit sayı yazılmaz. Her değerin gerekçesi DURUM.md karar günlüğündedir.
+"""
+from pathlib import Path
+
+# --- Yollar ---------------------------------------------------------------
+ROOT = Path(__file__).resolve().parents[2]
+DATA_RAW = ROOT / "safir-data"          # ham veri (değiştirilmez, git dışı)
+DATA_INTERIM = ROOT / "data" / "interim"
+DATA_PROCESSED = ROOT / "data" / "processed"
+RESULTS = ROOT / "results"
+TABLES = RESULTS / "tables"
+FIGURES = RESULTS / "figures"
+LLM_DIR = RESULTS / "llm"
+THESIS_GEN = ROOT / "kou-fbe-latex-tez" / "uretilen"  # otomatik .tex parçaları
+
+METRICS_CSV = DATA_RAW / "metrics.csv"
+RAW_LOGS_CSV = DATA_RAW / "raw_logs.csv.gz"
+EVENTS_CSV = DATA_RAW / "events.csv"
+# Yalnız çapraz kontrol için (model girdisi DEĞİL):
+CHECK_LOG_FEATURES_CSV = DATA_RAW / "log_features.csv"
+CHECK_INCIDENTS_CSV = DATA_RAW / "incidents.csv"
+
+# --- Tekrarlanabilirlik ---------------------------------------------------
+SEED = 42
+
+# --- Veri dönemi ve kronolojik bölme (yönergeler §7) ----------------------
+DATA_START = "2025-01-01 00:00:00"
+DATA_END = "2026-06-30 23:00:00"
+TRAIN_START, TRAIN_END = "2025-01-01", "2025-12-31 23:00:00"
+VAL_START, VAL_END = "2026-01-01", "2026-03-31 23:00:00"
+TEST_START, TEST_END = "2026-04-01", "2026-06-30 23:00:00"
+
+# --- Kapasite eşikleri (yüzde) --------------------------------------------
+# Yalnız EĞİTİM dönemindeki olay kayıtlarından türetildi (karar: 2026-11-29):
+#   bellek: kapasite tükenmesi kaynaklı VM oluşturma hataları %80,5–85,5'te
+#   vCPU  : aynı olaylarda vCPU %88–91
+#   disk  : Ceph genişletme siparişleri küme %75 doluyken verildi
+THRESHOLDS = {
+    "vcpu": 85.0,
+    "memory": 80.0,
+    "disk": 75.0,
+}
+
+# Kaynak -> (kullanılan miktar, kurulu kapasite, yüzde) sütunları
+RESOURCES = {
+    "vcpu": ("vcpu_used", "vcpu_total", "vcpu_usage_percent"),
+    "memory": ("memory_used_gb", "memory_total_gb", "memory_usage_percent"),
+    "disk": ("disk_used_tb", "disk_total_tb", "disk_usage_percent"),
+}
