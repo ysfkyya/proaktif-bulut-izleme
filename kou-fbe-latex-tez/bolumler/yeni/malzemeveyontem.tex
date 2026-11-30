@@ -30,10 +30,7 @@ Veri üç tablodan oluşmaktadır:
 Model kurulmadan önce verinin tutarlılığı sistematik olarak denetlenmiştir.
 Metrik tablosunda eksik saat sayısı \EksikSaat{}, tekrar eden zaman damgası sayısı \TekrarZaman{}'dır ve hiçbir sütunda eksik değer bulunmamaktadır.
 Kullanım yüzdeleri, kullanılan miktarın kurulu kapasiteye oranıyla en çok 0,01 yüzde puan farkla örtüşmektedir.
-Dosyalarda saat dilimi bilgisi bulunmamaktadır.
-Avrupa'da yaz saatine geçiş ve dönüş günlerinde satır sayısı 24'tür; zaman ekseninde yaz saati kaynaklı boşluk ya da tekrar yoktur.
-API yükünün saat \ApiTepeSaat{}:00'de en yüksek, \ApiDipSaat{}:00'te en düşük düzeyde olması iş saatleri örüntüsüne uymaktadır.
-Bu nedenle zaman damgaları sabit ofsetli Türkiye saati (UTC+3) olarak kabul edilmiştir.
+Zaman damgaları Türkiye saatidir (UTC+3).
 
 Metriklerin ölçeği geniş bir aralıkta değişmektedir.
 Saatlik API istek sayısının en büyük değeri en küçük değerinin \ApiIstekKat{} katı, API gecikmesinin en büyük değeri en küçüğünün \GecikmeKat{} katı, hata oranının en büyük değeri ise en küçüğünün \HataOraniKat{} katıdır.
@@ -71,7 +68,36 @@ Bunların tamamı hesaplama sunucusu arızası kayıtlarıyla eşleştiği için
 
 Olay kayıtlarındaki \ArizaBozulma{} arıza ve bozulma, arıza öngörüsünün hedef olaylarıdır.
 Bunlardan yalnızca \OnculVar{} tanesinde arızanın ilk belirtisinin zamanı (öncül başlangıç) kayıtlıdır; \BakimCakisan{} arıza bir bakım penceresiyle çakışmaktadır.
-Olayların zaman içindeki dağılımı \autoref{fig:olaylar}'de, dönemlere göre sayıları \autoref{tab:olay-donem}'de verilmektedir.
+Olayların zaman içindeki dağılımı \autoref{fig:olaylar}'de, dönemlere göre sayıları \autoref{tab:olay-donem}'te verilmektedir.
+
+Olay kayıtlarında her olayın türü, önem derecesi, başlangıç ve bitiş zamanı, etkilenen servis ve sunucular ile kök neden açıklaması bulunmaktadır.
+Arıza ve bozulma kayıtlarında geçen türlerin tamamı \autoref{tab:olay-turleri}'de açıklamalarıyla birlikte verilmektedir.
+Arıza (incident), bir servisin kullanıcıları doğrudan etkileyecek biçimde durduğu ya da hata verdiği olaydır; örneğin bir hesaplama sunucusunun çökmesi ya da mesaj kuyruğunun bölünmesi.
+Bozulma (degradation), servisin çalışmayı sürdürdüğü ancak başarımının düştüğü ya da belirli bir istemci veya proje için hata ürettiği olaydır; örneğin bir istemcinin API'ye aşırı istek göndermesi ya da tek bir sunucudaki sanallaştırma servisinin kilitlenmesi.
+Bakım kayıtları, sunucuların sırayla yeniden başlatıldığı planlı işletim sistemi güncellemeleri ve sürüm yükseltmeleridir.
+Değişiklik kayıtları ise kapasite siparişleri, genişletmeler, sökümler ve yapılandırma değişiklikleridir.
+Bakım ve değişiklikler planlı işler olduğundan öngörülecek olaylar değildir; yalnızca bu dönemlerde loglarda görülen olağan dışı artışların arıza sanılmaması için bağlam bilgisi olarak kullanılır.
+
+Arıza öngörüsünde (ikinci bileşen) amaç, olayın türünü tahmin etmek değil, herhangi bir arıza ya da bozulmanın başlamak üzere olduğunu önceden haber vermektir.
+Model her saat için ``önümüzdeki 24 saat içinde bir arıza ya da bozulma başlayacak mı?'' sorusuna bir olasılık üretir; olasılık eşiği aşınca uyarı verilir.
+Bir olayın başlangıcından önceki 24 saat içinde en az bir uyarı verilmişse, o olay önceden yakalanmış sayılır.
+Tür bazında sınıflandırma yapılmamasının nedeni, türlerin çoğunda eğitim döneminde yalnızca birkaç örnek bulunmasıdır.
+Bununla birlikte sonuçlar tür bazında da raporlanacak, böylece hangi tür olayların loglarda önceden iz bıraktığı gösterilecektir.
+Kapasite tükenmesi olayları da hedef kümeye dahildir; bu olaylar birinci bileşenin konusuyla örtüştüğü için, onlar çıkarılarak elde edilen sonuçlar da ayrıca verilecektir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Arıza ve bozulma kayıtlarının tüm türleri ve dönemlere göre sayıları.}
+    \label{tab:olay-turleri}
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{7.4cm}rrr}
+        \hline
+        Tür & Açıklama & Eğitim & Doğr. & Test \\
+        \hline
+        \tabloinput{uretilen/tablo_olay_turleri.tex}
+        \hline
+    \end{tabular}
+\end{table}
 
 \begin{figure}[htbp]
     \centering
@@ -79,16 +105,6 @@ Olayların zaman içindeki dağılımı \autoref{fig:olaylar}'de, dönemlere gö
     \caption{Olay kayıtlarının türlerine göre zaman çizelgesi.}
     \label{fig:olaylar}
 \end{figure}
-
-\section{Dönemler ve Eşikler}
-\label{sec:donem-esik}
-
-Veri, zaman sırası korunarak üç döneme ayrılmıştır.
-Eğitim dönemi 2025 yılının tamamını (Ocak--Aralık 2025), doğrulama dönemi Ocak--Mart 2026'yı, test dönemi Nisan--Haziran 2026'yı kapsamaktadır.
-Modeller eğitim döneminde eğitilir.
-Model, özellik sayısı, özellik seçim yöntemi ve hiperparametreler doğrulama döneminde seçilir.
-Test dönemi yalnızca seçim dondurulduktan sonra, bir kez raporlanır.
-Bu tezde şimdiye kadar test dönemine hiç bakılmamıştır.
 
 \begin{table}[htbp]
     \centering
@@ -103,6 +119,17 @@ Bu tezde şimdiye kadar test dönemine hiç bakılmamıştır.
     \end{tabular}
 \end{table}
 
+\section{Dönemler ve Eşikler}
+\label{sec:donem-esik}
+
+Veri, zaman sırası korunarak üç döneme ayrılmıştır.
+Eğitim dönemi 2025 yılının tamamını (Ocak--Aralık 2025), doğrulama dönemi Ocak--Mart 2026'yı, test dönemi Nisan--Haziran 2026'yı kapsamaktadır.
+Modeller eğitim döneminde eğitilir.
+Model, özellik sayısı, özellik seçim yöntemi ve hiperparametreler doğrulama döneminde seçilir.
+Test dönemi yalnızca seçim dondurulduktan sonra, bir kez raporlanır.
+Bu tezde şimdiye kadar test dönemine hiç bakılmamıştır.
+
+
 Kapasite tükenmesi eşikleri vCPU için yüzde \EsikVcpu{}, bellek için yüzde \EsikBellek{}, disk için yüzde \EsikDisk{} olarak belirlenmiştir.
 Eşikler yalnızca eğitim dönemindeki olay kayıtlarından türetilmiştir.
 Eğitim döneminde sanal makine oluşturma hataları bellek kullanımı yüzde 80,5--85,5, vCPU kullanımı yüzde 88--91 aralığındayken başlamıştır.
@@ -112,16 +139,28 @@ Eşikler, operatörün harekete geçtiği ya da kullanıcıların hata almaya ba
 Kapasite tükenmesi gün içindeki tepe anlarında yaşandığı için eşik aşımı günlük en yüksek kullanım üzerinden tanımlanmıştır.
 Veri denetimi bu seçimi desteklemektedir: vCPU kullanımı günlük ortalamada eşiğe hiç ulaşmamakta, eşiği yalnızca gün içi tepelerde aşmaktadır.
 Eşik aşımlarının dönemlere dağılımı \autoref{tab:esik-asim}'te verilmektedir.
-Kapasite genişletmelerinin ardından test döneminde bellek ve disk eşiğe hiç ulaşmamış, vCPU ise eşiği yalnızca bir gün aşmıştır.
-Bu nedenle eşiğe kalan sürenin değerlendirilmesi sabit test dönemiyle sınırlı tutulmayacak, tüm zaman çizgisi üzerinde kayan başlangıçlı geriye dönük testle de yapılacaktır.
+Tabloda ``saat'' sütunu kullanımın eşiğin üzerinde olduğu saatlerin sayısını, ``gün (en yüksek)'' sütunu günlük en yüksek kullanımın eşiği aştığı günlerin sayısını, ``gün (ortalama)'' sütunu ise günlük ortalama kullanımın eşiği aştığı günlerin sayısını vermektedir.
+Son sütun, kaynağın o dönemde ulaştığı en yüksek saatlik kullanım yüzdesidir.
+vCPU satırlarında ortalama sütununun sıfır olması, vCPU kullanımının eşiği yalnızca gün içinde birkaç saat aştığını, gün boyu ortalamasının ise hiçbir gün eşiğe ulaşmadığını göstermektedir.
+Eşik aşımının günlük en yüksek kullanım üzerinden tanımlanmasının nedeni budur; ortalama kullanılsaydı vCPU için hiç aşım olmayacaktı.
+Test döneminde bellek ve diskteki sıfırlar ise kapasite genişletmelerinin sonucudur: Ocak 2026'daki bellek ve Mart 2026'daki disk genişletmelerinden sonra bellek kullanımı en çok yüzde \TestMaksBellek{}'a, disk kullanımı en çok yüzde \TestMaksDisk{}'ye çıkmış, eşiğe ulaşmamıştır.
+vCPU ise test döneminde eşiği yalnızca bir gün aşmıştır.
+
+Bu durum, eşiğe kalan süre tahmininin yalnızca test döneminde değerlendirilmesini olanaksız kılmaktadır; çünkü test döneminde aşılacak bir eşik neredeyse yoktur.
+Bu nedenle değerlendirme ayrıca kayan başlangıçlı geriye dönük testle (rolling-origin backtest) yapılacaktır \parencite{tashman2000}.
+Bu yöntemde zaman çizgisi üzerinde ardışık başlangıç günleri seçilir.
+Her başlangıç gününde model yalnızca o güne kadarki veriyle eğitilir, eşiğe kaç gün kaldığını tahmin eder ve tahmin, verideki gerçek aşım günüyle karşılaştırılır.
+Ardından başlangıç bir adım ileri kaydırılır ve işlem yinelenir.
+Böylece model her zaman yalnızca geçmişi görerek, gerçek kullanımdaki gibi sınanır ve eşik aşımlarının çoğunun bulunduğu 2025 yılı ile 2026'nın ilk çeyreği de değerlendirmeye katılmış olur.
 
 \begin{table}[htbp]
     \centering
-    \caption{Eşik aşımlarının dönemlere göre dağılımı (gün sütunları günlük en yüksek ve günlük ortalama kullanıma göre).}
+    \caption{Eşik aşımlarının dönemlere göre dağılımı.}
     \label{tab:esik-asim}
     \begin{tabular}{llrrrr}
         \hline
-        Kaynak (eşik) & Dönem & Saat & Gün (en yüksek) & Gün (ortalama) & En yüksek \% \\
+        & & Eşik üstü & \multicolumn{2}{c}{Eşik üstü gün} & En yüksek \\
+        Kaynak (eşik) & Dönem & saat & günlük en yüksek & günlük ortalama & kullanım (\%) \\
         \hline
         \tabloinput{uretilen/tablo_esik_asimlari.tex}
         \hline
@@ -187,14 +226,14 @@ Bu nedenle seçim, aşağıda anlatılan her eğitim katmanında yalnızca o kat
     \centering
     \begin{tikzpicture}[
         kutu/.style={draw, rectangle, rounded corners=2pt, align=center,
-                     minimum width=3.3cm, minimum height=1.1cm, font=\small},
+                     text width=3.5cm, minimum height=1.4cm, inner sep=4pt, font=\small},
         ok/.style={->, >=stealth, thick}]
         \node[kutu] (h)  at (0, 0)     {Aday havuz\\yalnız metrik: \OnElemeBaslangicMetrik{}\\metrik + log: \OnElemeBaslangicMetrikLog{}};
-        \node[kutu] (e1) at (4.4, 0)   {Eksik ve sabit\\özelliklerin elenmesi};
-        \node[kutu] (e2) at (8.8, 0)   {Korelasyon elemesi\\$|r| > \KorelasyonEsik{}$};
-        \node[kutu] (s)  at (8.8, -2.3) {Önem sıralaması\\Pearson, karşılıklı bilgi,\\Lasso, ağaç önemi};
-        \node[kutu] (k)  at (4.4, -2.3) {İlk $k$ özellik\\$k \in \{25, 50, 100, \mathrm{tümü}\}$};
-        \node[kutu] (m)  at (0, -2.3)  {Model eğitimi ve\\doğrulama};
+        \node[kutu] (e1) at (4.7, 0)   {Eksik ve sabit\\özelliklerin elenmesi};
+        \node[kutu] (e2) at (9.4, 0)   {Korelasyon elemesi\\$|r| > \KorelasyonEsik{}$};
+        \node[kutu] (s)  at (9.4, -2.5) {Önem sıralaması\\Pearson, karşılıklı bilgi,\\Lasso, ağaç önemi};
+        \node[kutu] (k)  at (4.7, -2.5) {İlk $k$ özellik\\$k$ = 25, 50, 100 ya da tümü};
+        \node[kutu] (m)  at (0, -2.5)  {Model eğitimi ve\\doğrulama};
         \draw[ok] (h) -- (e1);
         \draw[ok] (e1) -- (e2);
         \draw[ok] (e2) -- (s);

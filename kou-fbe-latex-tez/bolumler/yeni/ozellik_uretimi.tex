@@ -27,18 +27,25 @@ Bu dört düzey arasındaki ilişki \autoref{fig:ozellik-akis}'te gösterilmekte
     \centering
     \begin{tikzpicture}[
         kutu/.style={draw, rectangle, rounded corners=2pt, align=center,
-                     minimum width=3.0cm, minimum height=1.25cm, font=\small},
-        ok/.style={->, >=stealth, thick}]
-        \node[kutu] (ham)  at (0, 0)    {Ham değişkenler\\\HamMetrikSutun{} metrik sütunu\\\LogSatir{} log satırı};
-        \node[kutu] (tem)  at (4.2, 0)  {Temel seriler\\(gün ya da saat\\başına toplama)};
-        \node[kutu] (tur)  at (8.4, 0)  {Türetilmiş özellikler\\günlük \OzellikGunluk{}\\saatlik \OzellikSaatlik{}};
-        \node[kutu] (sec)  at (8.4, -2.4) {Seçilmiş özellikler\\$k \in \{25, 50, 100, \mathrm{tümü}\}$};
-        \node[kutu] (drn)  at (0, -2.4) {Drain ile\\log şablonu çıkarımı};
-        \draw[ok] (ham) -- (tem);
-        \draw[ok] (tem) -- node[above, font=\footnotesize] {dönüşüm} (tur);
-        \draw[ok] (tur) -- node[right, font=\footnotesize] {özellik seçimi} (sec);
-        \draw[ok] (ham) -- (drn);
-        \draw[ok] (drn) -| (tem);
+                     text width=3.4cm, minimum height=1.3cm, inner sep=4pt, font=\small},
+        ok/.style={->, >=stealth, thick},
+        etiket/.style={font=\footnotesize, align=center}]
+        % 1. sütun: ham değişkenler
+        \node[kutu] (met) at (0, 0)    {\textbf{Metrik tablosu}\\\HamMetrikSutun{} sütun, \MetrikSatir{} saat};
+        \node[kutu] (log) at (0, -2.2) {\textbf{Ham loglar}\\\LogSatir{} satır};
+        % 2. sütun: Drain
+        \node[kutu] (drn) at (4.7, -2.2) {\textbf{Drain}\\log iletilerinden şablon çıkarımı};
+        % 3. sütun: temel seriler ve türetilmiş özellikler
+        \node[kutu, minimum height=3.5cm] (tem) at (9.4, -1.1)
+            {\textbf{Temel seriler}\\[2pt]gün ya da saat başına\\en yüksek, ortalama\\ve sayım};
+        \node[kutu] (tur) at (9.4, -5.2) {\textbf{Türetilmiş özellikler}\\günlük \OzellikGunluk{}, saatlik \OzellikSaatlik{}};
+        \node[kutu] (sec) at (2.35, -5.2) {\textbf{Seçilmiş özellikler}\\$k$ = 25, 50, 100 ya da tümü};
+        % oklar
+        \draw[ok] (met.east) -- (met.east -| tem.west);
+        \draw[ok] (log) -- (drn);
+        \draw[ok] (drn.east) -- (drn.east -| tem.west);
+        \draw[ok] (tem) -- node[etiket, left] {dönüşüm\\(gecikme, fark,\\kayan istatistik)} (tur);
+        \draw[ok] (tur) -- node[etiket, above] {özellik seçimi} (sec);
     \end{tikzpicture}
     \caption{Ham değişkenlerden seçilmiş özelliklere uzanan özellik üretim akışı.}
     \label{fig:ozellik-akis}
@@ -91,7 +98,7 @@ Ayrıştırma üç adımda yapılmıştır.
 İlk adımda her satırın başındaki zaman damgası, süreç numarası, önem seviyesi, logger adı ve istek bağlamı ayıklanarak yalnızca ileti metni bırakılmıştır.
 İkinci adımda değişken parçalar sabit simgelerle değiştirilmiştir: sanal makine ve birim kimlikleri UUID, 32 haneli proje ve kullanıcı kimlikleri HEX, IP adresleri IP, sunucu adları HOST ve sayılar NUM simgesine dönüştürülmüştür.
 Üçüncü adımda maskelenmiş iletiler Drain algoritmasına verilmiş (benzerlik eşiği \DrainBenzerlik{}, ağaç derinliği \DrainDerinlik{}) ve ileti kümeleri oluşturulmuştur; kümeler içinde konumdan konuma değişen sözcükler de değişken olarak işaretlenmiştir.
-Bir ham log satırının bu adımlardan geçerek şablona dönüşmesi \autoref{tab:drain-ornek}'te örneklenmektedir.
+Bir ham log satırının bu adımlardan geçerek şablona dönüşmesi \autoref{tab:drain-ornek}'da örneklenmektedir.
 
 \begin{table}[htbp]
     \centering
@@ -117,7 +124,7 @@ Bu satırların büyük bölümü sertifika kaynaklı kimlik doğrulama hatalar�
 Şablonların anlamlı olup olmadığı, veri kaynağının sağladığı hazır kategori etiketiyle karşılaştırılarak sınanmıştır.
 Eğitim döneminde her şablonun satırlarının en sık görülen kategoriye düşme oranı, satır sayısıyla ağırlıklandırıldığında yüzde \KategoriSafligi{} bulunmuştur.
 Bu sonuç, Drain'in herhangi bir etiket kullanmadan iletileri anlamlı türlere ayırabildiğini göstermektedir.
-En sık görülen on şablon \autoref{tab:sik-sablonlar}'da verilmektedir.
+En sık görülen on şablon \autoref{tab:sik-sablonlar}'de verilmektedir.
 
 \begin{table}[htbp]
     \centering
@@ -215,7 +222,7 @@ Metrik serilerinde 1 yerine ölçeğin en az medyanın yüzde biri olması koşu
 Bu dönüşümün temel gerekçesi, veri denetiminde API istek sayısının birkaç kat, hata oranının ise binlerce kat aralıkta değiştiğinin görülmesidir; böyle bir ortamda sabit mutlak eşikler anlamsızdır ve olağan dışılık ancak serinin kendi geçmişine göre tanımlanabilir.
 Günlük log serilerinde $w = 28$ gün, saatlik serilerde $w = 168$ saat (bir hafta) kullanılmıştır.
 
-Dönüşümlerin hangi temel serilere uygulandığı \autoref{tab:donusumler}'de özetlenmektedir.
+Dönüşümlerin hangi temel serilere uygulandığı \autoref{tab:donusumler}'te özetlenmektedir.
 Şablon serilerine yalnızca üç dönüşüm uygulanmıştır; bir şablonun oranı, farkı ve standart sapması çoğunlukla değerinin kendisiyle aynı bilgiyi taşıdığından bu dönüşümler havuzu gereksiz yere büyütecekti.
 
 \begin{table}[htbp]
@@ -234,7 +241,7 @@ Dönüşümlerin hangi temel serilere uygulandığı \autoref{tab:donusumler}'de
     \end{tabular}
 \end{table}
 
-Tek bir ham değişkenin kaç özelliğe dönüştüğü, günlük kullanılan bellek miktarı örneğiyle \autoref{tab:bellek-ornek}'te gösterilmektedir.
+Tek bir ham değişkenin kaç özelliğe dönüştüğü, günlük kullanılan bellek miktarı örneğiyle \autoref{tab:bellek-ornek}'da gösterilmektedir.
 Bu tek ham değişkenden günlük en yüksek ve günlük ortalama olmak üzere iki temel seri, her birinden on iki dönüşüm uygulanarak toplam \BellekOrnekOzellik{} özellik türetilmiştir.
 
 \begin{table}[htbp]

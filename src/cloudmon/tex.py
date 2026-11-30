@@ -127,6 +127,63 @@ def asama1() -> None:
     print(f"tamam: {out}/asama1.tex + 3 tablo")
 
 
+# Arıza ve bozulma türlerinin Türkçe adı ve kısa açıklaması (events.csv
+# description/root_cause alanlarının özeti; sayılar veriden hesaplanır).
+OLAY_TURU_ACIKLAMA = {
+    "capacity_exhaustion": ("Kapasite tükenmesi",
+                            "Hesaplama kapasitesi dolduğu için yeni sanal makineler oluşturulamaz."),
+    "ceph_slow_ops": ("Ceph yavaş işlemleri",
+                      "Arızalanan disk nedeniyle depolama kümesinde birim işlemleri yavaşlar ya da başarısız olur."),
+    "compute_host_failure": ("Hesaplama sunucusu arızası",
+                             "Bir hesaplama sunucusu çöker; üzerindeki sanal makineler başka sunuculara taşınır."),
+    "galera_pool_exhaustion": ("Veritabanı bağlantı havuzu tükenmesi",
+                               "Uzun süren veritabanı işlemleri kilit tutar; servislerin bağlantı havuzları dolar."),
+    "keystone_cache_failure": ("Kimlik doğrulama önbelleği arızası",
+                               "Önbellek sunucusu kilitlenir; kimlik doğrulama servisi aşırı yüklenir."),
+    "l3_ha_failover": ("Ağ yönlendirici yük devri",
+                       "Ağ sunucusu dış bağlantısını kaybeder; sanal yönlendiriciler yedek sunucuya geçer."),
+    "neutron_ovs_agent_failure": ("Sanal ağ ajanı arızası",
+                                  "Bir sunucudaki sanal anahtar yanıt vermez; port bağlama işlemleri başarısız olur."),
+    "post_upgrade_rpc_regression": ("Sürüm yükseltme sonrası gerileme",
+                                    "Yükseltme sonrası sürüm uyumsuzluğu nedeniyle makine oluşturma istekleri zaman aşımına uğrar."),
+    "rabbitmq_partition": ("Mesaj kuyruğu bölünmesi",
+                           "Mesaj kuyruğu kümesi bölünür; servisler arası çağrılar zaman aşımına uğrar."),
+    "tls_cert_expiry": ("Sertifika süresinin dolması",
+                        "İç sertifikanın süresi dolar; tüm servislerde kimlik doğrulama başarısız olur."),
+    "api_flood": ("API istek seli",
+                  "Hatalı çalışan bir istemci API'ye aşırı sayıda istek gönderir; gecikme ve hata oranı artar."),
+    "ceph_rebalance": ("Ceph yeniden dengeleme",
+                       "Depolama genişletmesinden sonra veriler yeni disklere dağıtılırken başarım düşer."),
+    "libvirt_hang": ("Sanallaştırma katmanı kilitlenmesi",
+                     "Bir sunucudaki sanallaştırma servisi kilitlenir; o sunucudaki makine işlemleri yanıt vermez."),
+    "stale_app_credential": ("Süresi dolmuş uygulama kimliği",
+                             "Bir otomasyon istemcisi süresi dolmuş kimlikle tekrar tekrar yetkisiz istek gönderir."),
+    "subnet_ip_exhaustion": ("Alt ağ IP tükenmesi",
+                             "Bir projenin alt ağındaki IP adresleri biter; yeni port oluşturulamaz."),
+}
+
+
+def olay_turleri(out, hdr: str) -> None:
+    """Arıza ve bozulma türleri: Türkçe ad, açıklama, dönemlere göre sayı."""
+    e = pd.read_csv(C.EVENTS_CSV, parse_dates=["start"])
+    e = e[e.kind.isin(["incident", "degradation"])].copy()
+    e["donem"] = None
+    for p, (a, b) in C.PERIODS.items():
+        e.loc[(e.start >= pd.Timestamp(a)) & (e.start < pd.Timestamp(b).normalize() + pd.Timedelta(days=1)), "donem"] = p
+    eksik = set(e.event_type) - set(OLAY_TURU_ACIKLAMA)
+    if eksik:
+        raise ValueError(f"açıklaması olmayan olay türü: {eksik}")
+    rows = []
+    for kind, baslik in [("incident", "Arıza"), ("degradation", "Bozulma")]:
+        rows.append(f"\\multicolumn{{5}}{{l}}{{\\textit{{{baslik} ({kind})}}}} \\\\")
+        d = e[e.kind == kind]
+        for et, n in d.event_type.value_counts().sort_index(key=lambda s: s.map(lambda x: OLAY_TURU_ACIKLAMA[x][0])).items():
+            ad, acik = OLAY_TURU_ACIKLAMA[et]
+            c = d[d.event_type == et].donem.value_counts()
+            rows.append(f"{ad} & {acik} & {c.get('egitim', 0)} & {c.get('dogrulama', 0)} & {c.get('test', 0)} \\\\")
+    (out / "tablo_olay_turleri.tex").write_text(hdr + "\n".join(rows) + "\n", encoding="utf-8")
+
+
 def asama0() -> None:
     """Veri denetimi (Aşama 0) makroları ve tabloları."""
     A = json.loads((C.RESULTS / "denetim_ozet.json").read_text(encoding="utf-8"))
@@ -171,6 +228,11 @@ def asama0() -> None:
             rows.append(f"{ad[r]} (\\%{num(e.esik)}) & {dn[dname]} & {num(e.saat_asim)} & {num(e.gun_maks_asim)} & "
                         f"{num(e.gun_ort_asim)} & {num(e.maks_yuzde, 1)} \\\\")
     (out / "tablo_esik_asimlari.tex").write_text(hdr + "\n".join(rows) + "\n", encoding="utf-8")
+    tm = E[E.donem == "test"].set_index("kaynak").maks_yuzde
+    m2 = {"TestMaksVcpu": num(tm["vcpu"], 1), "TestMaksBellek": num(tm["memory"], 1),
+          "TestMaksDisk": num(tm["disk"], 1)}
+    with open(out / "asama0.tex", "a", encoding="utf-8") as f:
+        f.write("\n".join(f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in m2.items()) + "\n")
     # kalıcı kapasite değişiklikleri
     K = pd.read_csv(C.TABLES / "denetim_kapasite_basamaklari.csv")
     K = K[K.tur.isin(["artış", "kalıcı düşüş"])]
@@ -187,6 +249,7 @@ def asama0() -> None:
     rows = [f"{tn[t.kind]} & {t.egitim} & {t.dogrulama} & {t.test} \\\\"
             for _, t in T.set_index("kind").loc[list(tn)].reset_index().iterrows()]
     (out / "tablo_olay_donem.tex").write_text(hdr + "\n".join(rows) + "\n", encoding="utf-8")
+    olay_turleri(out, hdr)
     import shutil
     for f in ["denetim_kullanim_yuzde.png", "denetim_mutlak_kapasite.png", "denetim_olay_zaman_cizelgesi.png",
               "denetim_api_hata.png", "asama1_yeni_sablon.png"]:
