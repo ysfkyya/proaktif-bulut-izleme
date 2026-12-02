@@ -197,21 +197,85 @@ Bu sayede ağaç tabanlı modeller ufku bir girdi olarak alıp tüm ufukları te
 \subsection{Başarı Ölçütü}
 \label{sec:mase}
 
-Farklı kaynakların ve ufukların hatalarını karşılaştırılabilir kılmak için ölçeklendirilmiş ortalama mutlak hata (MASE) kullanılmıştır \parencite{hyndman2006}.
-$h$ ufkundaki MASE, modelin mutlak hatalarının ortalamasının, eğitim döneminde aynı ufukta ``hiçbir şey değişmeyecek'' diyen naif tahminin ($\hat{U}_{d+h} = U_d$) ortalama mutlak hatasına bölünmesiyle hesaplanır:
+\textbf{Neden birimden bağımsız bir ölçüt gerekir?}
+Kapasite modelleri üç kaynak için kurulmaktadır ve bu kaynakların birimleri farklıdır: vCPU adet, bellek GB, disk TB cinsinden ölçülür.
+Modeller ayrıca 1 günden 30 güne kadar farklı ufuklarda değerlendirilmektedir.
+Model ailesi seçiminde üç kaynağın sonuçlarının ortalaması alınacağından, hem birimden hem de ufkun doğal zorluğundan bağımsız bir ölçüte ihtiyaç vardır.
+
+Yaygın ölçütler bu gereksinimi karşılamamaktadır \parencite{hyndman2006}.
+Ortalama mutlak hata (MAE) ve hata kareleri ortalamasının karekökü (RMSE) kaynağın kendi birimindedir.
+Bellekte 500 GB'lık bir hata ile diskte 0,5 TB'lık bir hata doğrudan karşılaştırılamaz; bu değerlerin ortalaması da anlamlı değildir.
+Ortalama mutlak yüzde hata (MAPE) birimden bağımsızdır, ancak hatayı gerçekleşen değerin kendisine böler.
+Kullanım düzeyi yükseldikçe aynı mutlak hata daha küçük bir yüzde olarak görünür.
+Bu çalışmada kullanım dönemden döneme belirgin biçimde arttığından, MAPE aynı başarıyı dönemlere göre farklı gösterecektir.
+Hatanın kullanım yüzdesi üzerinden hesaplanması da uygun değildir; çünkü kapasite genişletildiğinde aynı miktardaki hata farklı bir yüzdeye karşılık gelir.
+
+\textbf{Tanım.}
+Bu nedenle ölçeklendirilmiş ortalama mutlak hata (MASE) kullanılmıştır \parencite{hyndman2006}.
+MASE, modelin hatasını basit bir karşılaştırma tahmininin hatasına oranlar.
+Karşılaştırma tahmini olarak ``hiçbir şey değişmeyecek'' diyen naif tahmin ($\hat{U}_{d+h} = U_d$) alınmıştır.
+$h$ ufkundaki MASE, modelin mutlak hatalarının ortalamasının, bu naif tahminin eğitim dönemindeki aynı ufuktaki ortalama mutlak hatasına bölünmesiyle hesaplanır:
 \begin{equation}
     \mathrm{MASE}_h = \frac{\frac{1}{|D|}\sum_{d \in D} \left| \hat{U}_{d+h} - U_{d+h} \right|}
                           {\frac{1}{|E_h|}\sum_{d \in E_h} \left| U_{d+h} - U_d \right|}
     \label{eq:mase}
 \end{equation}
 Burada $D$ değerlendirilen başlangıç günlerini, $E_h$ ise eğitim dönemindeki başlangıç günlerini göstermektedir.
-MASE değerinin 1'den küçük olması, modelin eğitim dönemindeki naif tahminden daha küçük hata yaptığı anlamına gelir.
+Pay ve payda aynı birimde olduğundan birim sadeleşir ve MASE birimsiz bir orana dönüşür.
 
-Kapasite modellerinin seçiminde kullanılacak birincil doğrulama ölçütü, deneylerden önce belirlenmiştir.
+\textbf{Paydanın seçimi.}
+Paydada iki tercih yapılmıştır.
+Birincisi, payda yalnızca eğitim döneminden hesaplanmıştır.
+Böylece değerlendirilen dönemin verisi ölçeğe girmez ve aynı kaynak ile ufukta bütün modellerin hatası aynı sayıya bölünür.
+Bu durumda bir kaynak ve ufuk içinde modellerin MASE sıralaması, MAE sıralamasıyla birebir aynıdır; MASE yalnızca bu sıralamayı kaynaklar ve ufuklar arasında karşılaştırılabilir kılar.
+İkincisi, her ufuk kendi naif hatasıyla ölçeklenmiştir.
+MASE'nin özgün tanımında ölçek olarak bir adımlık naif hata önerilmektedir \parencite{hyndman2006}.
+Ancak farklı ufukların doğal zorluğu farklıdır ve bu zorluk her zaman ufukla birlikte artmaz.
+Paydanın değerleri \autoref{tab:mase-payda}'de verilmektedir.
+vCPU'da naif tahminin 1 günlük ufuktaki hatası (\OlcekHbirVcpu{} vCPU) 7 günlük ufuktakinden (\OlcekHyediVcpu{} vCPU) büyüktür.
+Bunun nedeni, 7 gün sonrasının haftanın aynı gününe denk gelmesi, ertesi günün ise çoğu zaman farklı bir haftalık konumda olmasıdır.
+Tek bir ölçek kullanılsaydı, ufukların ortalamasında doğası gereği zor olan ufuklar ağır basacaktı.
+Her ufkun kendi ölçeğiyle bölünmesi, dört ufkun ortalamaya eşit ağırlıkla katılmasını sağlar.
+
+\begin{table}[htbp]
+    \centering
+    \caption{MASE paydası: eğitim döneminde naif tahminin ufuk başına ortalama mutlak hatası (kaynağın kendi biriminde).}
+    \label{tab:mase-payda}
+    \begin{tabular}{llrrrr}
+        \hline
+        Kaynak & Birim & $h=1$ & $h=7$ & $h=14$ & $h=30$ \\
+        \hline
+        vCPU & adet & \OlcekHbirVcpu{} & \OlcekHyediVcpu{} & \OlcekHondortVcpu{} & \OlcekHotuzVcpu{} \\
+        Bellek & GB & \OlcekHbirBellek{} & \OlcekHyediBellek{} & \OlcekHondortBellek{} & \OlcekHotuzBellek{} \\
+        Disk & TB & \OlcekHbirDisk{} & \OlcekHyediDisk{} & \OlcekHondortDisk{} & \OlcekHotuzDisk{} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\textbf{Yorum.}
+MASE küçüldükçe tahmin iyileşir.
+MASE değeri 1 ise model, eğitim dönemindeki naif tahmin kadar hata yapmaktadır.
+1'den küçük değerler daha az, büyük değerler daha fazla hata anlamına gelir.
+Değer bir oran olduğundan doğrudan yüzde olarak okunabilir.
+Örneğin bellekte 1 günlük ufukta MASE değerinin 0,5 olması, modelin ortalama hatasının, naif tahminin eğitimdeki hatasının (\OlcekHbirBellek{} GB) yarısı kadar olduğu anlamına gelir.
+İki modelin karşılaştırılması da oransal yapılır: MASE değeri 0,6 olan bir model, 0,8 olan bir modelden yüzde 25 daha az hata yapmaktadır.
+
+Yorumda dikkat edilmesi gereken bir nokta vardır.
+Payda eğitim döneminden geldiği için, değerlendirilen dönem eğitimden daha zorsa naif tahminin kendisi de 1'den büyük bir MASE değeri alır.
+Bu çalışmada doğrulama dönemi kapasite değişiklikleri nedeniyle eğitimden daha zordur ve naif tahminin doğrulama MASE değeri vCPU için \NaifMaseVcpu{}, bellek için \NaifMaseBellek{}, disk için \NaifMaseDisk{}'dir.
+Bu nedenle 1 değeri mutlak bir başarı sınırı olarak değil, ortak bir ölçek birimi olarak kullanılmıştır.
+Modellerin başarısı her zaman aynı dönemde, aynı başlangıç günlerinde hesaplanan taban çizgilerinin MASE değerleriyle karşılaştırılarak değerlendirilmiştir.
+
+\textbf{Birincil doğrulama ölçütü.}
+Kapasite modellerinin seçiminde kullanılacak birincil doğrulama ölçütü deneylerden önce belirlenmiştir.
 Bu ölçüt, $h \in \{1, 7, 14, 30\}$ ufuklarındaki MASE değerlerinin ortalamasıdır.
+Bu ufuklar sırasıyla ertesi günü, haftalık döngüde aynı günü, iki haftalık dönemi ve aylık planlama ufkunu temsil etmektedir.
+90 günlük ufuk bu ölçüte alınmamıştır, çünkü doğrulama dönemi 90 gün uzunluğundadır ve hedef günü doğrulama içinde kalan hiçbir başlangıç günü yoktur.
 Doğrulamada her başlangıç günü $d$ için yalnızca hedef günü ($d+h$) de doğrulama dönemi içinde kalan ufuklar değerlendirilir; böylece test dönemine ait hiçbir değer kullanılmaz.
-Eşiğe kalan sürenin doğrudan hatası birincil ölçüt olarak seçilmemiştir.
+
+Eşiğe kalan sürenin hatası birincil ölçüt olarak seçilmemiştir.
 Bunun nedeni, doğrulama döneminde az sayıda eşik aşımı bulunması ve bu hatanın az sayıda aşım üzerinden hesaplandığında kararsız olmasıdır.
+Eşiğe kalan süre gün cinsinden ölçüldüğünden kaynaklar arasında zaten karşılaştırılabilirdir; bu nedenle onun değerlendirilmesinde MASE yerine gün cinsinden hata kullanılacaktır.
 
 \section{Özellik Seçimi}
 \label{sec:secim}
@@ -287,6 +351,15 @@ Ağaç modellerinde ise her ufuk için ayrı model kurmak hesaplama açısından
 Bu nedenle ağaç modellerinde her eğitim satırı bir (başlangıç günü, ufuk) çifti olarak kurulmuş ve ufuk modele yapısal bir girdi olarak verilmiştir.
 Ufuk, $k$ özellik sayısına dahil edilmez.
 Her başlangıç günü için 1--90 gün arasından sabit tohumla 15 ufuk örneklenmiştir; böylece eğitim verisi 90 katına çıkmadan bütün ufuklar kapsanmıştır.
+
+Bütün modellere, seçilen özelliklere ek olarak 16 yapısal takvim girdisi verilmiştir.
+Bunlar başlangıç günü $d$ ile hedef gün $d+h$ için ayrı ayrı haftanın günü (7 ikili gösterge) ve resmî tatil göstergesidir (1 ikili gösterge).
+Hedef olan değişim hızı $(U_{d+h} - U_d)/h$ iki günün kullanım düzeyine bağlıdır.
+Günlük en yüksek kullanım hafta içi ve hafta sonu arasında belirgin biçimde farklılaştığından, bu hız iki günün haftanın hangi gününe denk geldiğine de bağlıdır.
+Örneğin bir pazar gününden ertesi pazartesiye beklenen değişim, bir pazartesiden ertesi salıya beklenen değişimden farklıdır.
+Gelecekteki bir günün takvim bilgisi tahmin anında kesin olarak bilinir; bu nedenle bu girdiler geleceğe ait bir ölçüm sızdırmaz \parencite{hyndman2021}.
+Takvim girdileri bütün modellere aynı biçimde verilmiş ve ufuk gibi $k$ özellik sayısına dahil edilmemiştir.
+Bu girdilerin eklenme gerekçesi ve etkisi \autoref{sec:b-takvim}'de ayrıca ele alınmaktadır.
 
 \subsection{Eğitim İçi Çapraz Doğrulama ve Hiperparametre Arama}
 \label{sec:cv}

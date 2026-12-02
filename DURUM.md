@@ -4,15 +4,15 @@
 > Yetkili görev tanımı: `yönergeler.md`. Resmî konu: `Tez Konusu Bildirimi Formu.docx`.
 
 ## Şu anki durum
-- **Aşama:** Aşama 2 (Bileşen 1: özellik seçimi + model × k) — deneyler, taban çizgileri ve sonuç raporu TAMAM; tez taslağı PDF olarak derlendi (`kou-fbe-latex-tez/tez.pdf`, 49 sayfa). Arka planda koşu yok.
-- **Önemli bulgu (Aşama 2):** Doğrulamada ETS (özelliksiz) üç kaynakta da tüm özellikli modellerden iyi (vCPU 0,675 / bellek 0,655 / disk 0,534 vs en iyi model 0,925 / 0,800 / 0,562). Basit trend yöntemleri (S1'in ana karşılaştırması) ise belirgin biçimde geride. Teşhis: modellere HEDEF GÜNÜN (d+h) takvimi verilmiyor (yalnız d'nin takvimi; haftanın günü 0–6 sayısal) → h=1 ve h=30'da açık fark, h=7/14'te modeller ETS'ye yakın/üstün. İkinci etken: ETS her başlangıçta yeniden kestiriliyor, modeller doğrulamada güncellenmiyor (Aşama 3 kayan testte ortadan kalkar).
-- **Onay bekleyen karar:** Hedef günün takvim özelliklerini (haftanın günü one-hot, hafta sonu, resmî tatil; "ufuk" gibi yapısal girdi, k'ya sayılmaz) ekleyip Aşama 2'yi aynı protokolle yeniden koşmak (öneri: EVET; ~4–5 saat arka planda). Ayrıca tek model ailesi önerisi: Lasso (kaynak başına en iyi MASE ortalaması en küçük).
-- **Tez okuma turu (2026-11-30):** kullanıcının ilk 5 notu işlendi (UTC+3, olay türleri, kayan başlangıçlı test, eşik tablosu, Şekil 3.3/3.4); PDF yeniden derlendi, 0 ek hatası. Commit edilmedi (onay bekliyor).
-- **Sıradaki adım:** Kullanıcı tezi okumayı sürdürür, sorularını sorar → karar → (gerekirse) Aşama 2 yeniden koşu → Aşama 3 (TTT, S1/S2, SHAP; RSF/Cox).
+- **Aşama:** Aşama 2 TAMAM (v2 sonuçlarıyla; 2026-12-02). **Aşama 3 BEKLEMEDE**: kullanıcı buraya kadarki kısımları (kod + tez) ayrıntılı inceleyecek; dönüşünde önce inceleme notları işlenir.
+- **v2 sonucu (doğrulama MASE, en iyi kombinasyon / ETS):** vCPU 0,767 (Ridge) / 0,675; bellek 0,655 (CatBoost) / 0,655; disk 0,532 (Ridge) / 0,534. v1→v2: eşleşen 480 deneyin %86'sında iyileşme; medyan vCPU 1,263→0,946, bellek 1,078→0,816, disk 0,795→0,856 (disk kötüleşti: haftalık döngü yok, hafta sonu sapması %0,1; ağaç modelleri ek girdilere aşırı uydu). vCPU'da ETS farkı h7/h14'te (h1 ve h30'da eşit) → yeniden kestirim varsayımı Aşama 3'te sınanacak.
+- **Nihai model ailesi: Ridge** (önceden belirlenen kural: kaynak başına en iyi MASE ortalaması; Ridge 0,659, Lasso 0,668).
+- **Aşama 3 tasarım önerisi (kullanıcıya sunuldu, ONAY BEKLİYOR):** kayan başlangıç 15.07.2025–veri sonu, her gün yeniden eğitim (seçim dahil), Aşama 2 ayarları sabit, ufuk başına Ridge 1–90, ilk kesişim = TTT; ortak kayan konformal aralık (%80/%95) + trend için blok bootstrap; başlangıçta eşik zaten aşılmışsa TTT değerlendirmesinden çıkar; sansürsüz başlangıç vCPU 236 / bellek 98 / disk 98 ama bağımsız aşım olayı az (bellek 2025-12/2026-01, disk 2025-07, 2026-01) → olay olay tablo + sınırlılık. Açık soru: diğer 4 aile TTT ek tablosu olarak (ağaçlar haftalık yeniden eğitim) hesaplansın mı? Önceki kısa özet — Ridge ile kayan başlangıçlı (her başlangıçta yeniden eğitim) kullanım/TTT tahmini; S1 karşılaştırması en iyi trend (doğrusal/Theil–Sen) ile, ETS ek taban çizgisi; S2 ablasyonu (yalnız metrik vs metrik+log, aynı protokol); SHAP; RSF/Cox tamamlayıcı.
+- **Tez:** Başarı Ölçütü (MASE) alt bölümü genişletildi: neden MAE/RMSE/MAPE değil, payda seçimi (yalnız eğitim, ufuk başına; MASE paydası tablosu), yorum, doğrulamada naifin >1 olması, h ∈ {1,7,14,30} gerekçesi. PDF 56 sayfa. v1/v2 anlatımı Bulgular §4.5–4.5.1'e, takvim girdileri Malzeme ve Yöntem §3.7.1'e eklendi; PDF 54 sayfa, 0 ek hatası. Commit yapıldı (2026-12-02, push kullanıcıda).
 
 ## Arka plan koşuları (kullanıcı "devam edelim" deyince ÖNCE buraya bak)
 - Durum komutu: `make durum` (= `.venv/bin/python -m cloudmon.durum`) — biten/toplam, kalan süre, hata sayısı.
-- Aşama 2 deneyleri: `nohup setsid .venv/bin/python -m cloudmon.asama2 deney --isler 8` (2026-11-29 11:3x başlatıldı); çıktı `logs/asama2_deney.out`, kayıt `logs/asama2.log`, biten iş işaretleri `logs/asama2/*.done`, sonuçlar `results/asama2/runs/*.json`. Yarıda kalırsa aynı komut kaldığı yerden devam eder.
+- Aşama 2 deneyleri v2: `nohup setsid .venv/bin/python -m cloudmon.asama2 deney --isler 8` (2026-11-30 ~10:50 başlatıldı; v1 2026-11-29'da); çıktı `logs/asama2_deney.out`, kayıt `logs/asama2.log`, biten iş işaretleri `logs/asama2/*.done`, sonuçlar `results/asama2/runs/*.json`. Yarıda kalırsa aynı komut kaldığı yerden devam eder.
 - Taban çizgileri: 18/18 TAMAM (düzeltme sonrası SARIMA: vCPU 0,771 / bellek 1,525 / disk 0,702, başarısız kestirim 2/2/0) (2026-11-29, `nohup nice -n 10 .venv/bin/python -m cloudmon.taban > logs/taban.log`; eski dosyalar `results/asama2/taban_eski/`) → iş başına `results/asama2/taban/*.json` (18 iş, kaldığı yerden devam), birleşik `results/asama2/taban.json`. ETS/SARIMA her başlangıçta yeniden kestirildiği için ~1,5 saat. İlk koşu 89 dk sonra SARIMA/ETS "LU decomposition error" ile çökmüş, hiçbir sonuç yazılmamıştı.
 - Seçim önbelleği tamam: `results/asama2/secim/*.json` (24 dosya).
 
@@ -37,7 +37,7 @@ Kullanıcının tez tasarımı üç bileşenden oluşur; "Aşama" numaraları y�
 | 0 | Veri denetimi | tanımlayıcı tablolar, genel bakış şekilleri, denetim raporu | tamam |
 | H0/H1 | Hipotezlerin deneyden ÖNCE yazılması (S1–S4) | bu dosyada "Hipotezler" | tamam (onaylandı) |
 | 1 | Log ayrıştırma (Drain+regex) ve özellik üretimi | saatlik özellik matrisi, eşleşmeme oranı | tamam (onay bekliyor) |
-| 2 | Özellik seçimi + model × k karşılaştırması | CSV/JSON, tablo, grafik | çalışıyor (arka plan) |
+| 2 | Özellik seçimi + model × k karşılaştırması | CSV/JSON, tablo, grafik | tamam (v2; aile Ridge) |
 | 3 | ANA: Eşiğe kalan süre (TTT) [S1, S2] | TTT sonuçları, ablasyon, SHAP | — |
 | 3b | (isteğe bağlı) 24 saatlik kısa vadeli tahmin | — | karar bekliyor |
 | 4 | Log anomalisi ve arıza öngörüsü [S3] | olay düzeyi P/R/F1, öncül süre | — |
@@ -179,7 +179,14 @@ soru için aşağıdadır; sonuç ne çıkarsa çıksın "evet / hayır / kısme
 | 2026-11-30 | Kayan başlangıçlı geriye dönük test tezde tanımlandı (tashman2000); Tablo eşik aşımları için sütun açıklaması ve sıfırların nedeni yazıldı; test dönemi en yüksek kullanım makroları `TestMaks*` | Kullanıcı anlaşılmadığını belirtti |
 | 2026-11-30 | Şekil 3.3 ve 3.4 yeniden çizildi (sabit `text width`, etiketler kutu dışı); `\mathrm{tümü}` → metin ("tm" olarak bozuluyordu) | Kutularda taşma |
 | 2026-11-30 | **S3: olay sürerken geçen saatler (start–end arası) eğitim ve değerlendirmeden çıkarılır**; tezde gerekçesiyle yazılacak | Bu saatlerde loglar zaten hata dolu: negatif etiketlenirse model karışır, pozitif etiketlenirse öngörü yerine devam eden arızayı tanımayı öğrenir. Kullanıcı onayladı |
+| 2026-11-30 | **Aşama 2 v2: yapısal takvim girdileri** — başlangıç ve hedef günün haftanın günü (one-hot 7+7) + resmî tatil (2); k'ya sayılmaz, tüm modellere aynı (`C.HEDEF_TAKVIM`, `asama2.takvim_yapisal`); seçim önbelleği ve taban çizgileri değişmedi; v1 silinmedi (`runs_v1`) | Hedef oran (U[d+h]−U[d])/h iki günün haftalık konumuna bağlı; v1'de yalnız d'nin takvimi (0–6 sayısal) vardı → doğrusal model haftalık etkiyi temsil edemiyordu. Takvim önceden bilinir → sızıntı yok. Kullanıcı onayladı. |
 
+| 2026-12-02 | **Nihai model ailesi Ridge** (Lasso önerisi geri çekildi) | Önceden belirlenen kural (kaynak başına en iyi doğrulama MASE ortalaması) v2'de Ridge 0,659 < Lasso 0,668 verdi; fark küçük ama kurala sonuç görüldükten sonra dokunulmaz. Not: CV ile seçilen kombinasyonda Lasso daha kararlı (0,552/0,733/0,817 vs Ridge 0,560/0,742/1,022) — tezde duyarlılık notu olarak kullanılabilir |
+| 2026-12-02 | Bulgular'da v1 (takvimsiz) ve v2 ayrı ayrı raporlanır; v1/v2 tablosu ve makroları `rapor_asama2.v1_karsilastir` ile otomatik (`tablo_asama2_v1_v2.tex`, `results/tables/asama2_v1_v2.csv`); haftalık döngü genliği `haftalik_dongu` (yalnız eğitim verisi) | Değişiklik doğrulama bulgusuna dayanarak yapıldı → şeffaflık için iki koşu da yazılır, doğrulama sonuçlarının iyimser olabileceği belirtilir; test her iki koşuda da görülmedi |
+| 2026-12-02 | ETS ile "aynı düzey" model üstünlüğü olarak yorumlanmaz | En iyi model 480 kombinasyondan doğrulamada seçildi (iyimser), ETS tek ve önceden sabit |
+
+| 2026-12-02 | Birincil ölçüt ufukları {1,7,14,30} gerekçesi tezde: ertesi gün, haftalık döngüde aynı gün, iki hafta, aylık planlama; 90 alınmadı çünkü doğrulama 90 gün → hedefi doğrulamada kalan başlangıç yok | Kullanıcı MASE'nin neden seçildiğini ve nasıl yorumlandığını sordu; gerekçe karar günlüğünde yoktu, tezde açıkça yazıldı |
+| 2026-12-02 | MASE paydası (eğitimde naif MAE, ufuk başına) tezde tablo olarak (`Olcek*` makroları, `rapor_asama2`) | vCPU'da h1 naif hatası h7'den büyük (haftalık döngü) → ufuk başına ölçeğin gerekçesi somut örnekle |
 ## Tamamlanan işler
 - 2026-11-29: Mevcut tez klasörü ve ham veri incelendi; eski "sentetik" anlatımı `malzemeveyontem.tex`'ten çıkarıldı (eski metin sıfırdan yazımda yeniden ele alınacak).
 - 2026-11-29: `yönergeler.md` ve Tez Konusu Bildirimi Formu okundu; adım planı çıkarıldı.
@@ -191,6 +198,7 @@ soru için aşağıdadır; sonuç ne çıkarsa çıksın "evet / hayır / kısme
 
 - 2026-11-29 (Aşama 2, devam ediyor): `src/cloudmon/{secim,asama2,taban,durum}.py`; seçim önbelleği tamam (ön eleme sonrası havuz: yalnız metrik ≈ 164–170, metrik+log ≈ 406–422; korelasyon elemesi ≈ 130–300 özellik). Deneme koşusu (bellek, metrik+log, pearson, k=25): Ridge 0,98, Lasso 1,04, LightGBM 1,22, CatBoost 1,25, XGBoost 1,35 MASE; naif tahmin doğrulamada bellek ≈ 1,39.
 
+- 2026-12-02 (Aşama 2 kapanış): v2 480/480 (0 hata, 104 dk); `rapor_asama2` v1/v2 karşılaştırması + haftalık döngü makroları; tez Malzeme ve Yöntem (takvim girdileri) ve Bulgular (v2 sonuçları, §4.5.1 ilk koşu bulgusu, ara değerlendirme) güncellendi; v2 ile çelişen cümleler düzeltildi (doğrusal>ağaç, seçim yöntemi medyanı, log havuzu, Lasso k).
 - 2026-11-29 (Aşama 2 raporu + tez taslağı): `src/cloudmon/rapor_asama2.py`, `tex.py` (asama0), `scripts/ek_denetimi.py`, Makefile (`make tez`); tez bölümleri `kou-fbe-latex-tez/bolumler/yeni/{giris,genelbilgiler,malzemeveyontem,bulgular,sonuclar,ozet,abstract,kisaltmalar,simgeler}.tex`; `tez.tex` yeni bölümlere bağlandı; PDF 49 sayfa, 0 ek hatası.
 
 ## Veriden doğrulanmış olgular (safir-data/)

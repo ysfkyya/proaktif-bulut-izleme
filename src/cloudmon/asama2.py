@@ -82,6 +82,38 @@ def data():
     return X, D, U
 
 
+CAL_COLS = ([f"bas_hg_{i}" for i in range(7)] + ["bas_tatil"]
+            + [f"hdf_hg_{i}" for i in range(7)] + ["hdf_tatil"]) if C.HEDEF_TAKVIM else []
+
+
+@lru_cache(maxsize=1)
+def _tatiller() -> frozenset:
+    import holidays
+    idx = data()[0].index
+    return frozenset(holidays.Turkey(years=range(idx.year.min(), idx.year.max() + 2)))
+
+
+def takvim_yapisal(d: pd.DatetimeIndex, h) -> np.ndarray:
+    """Yapısal takvim girdileri (CAL_COLS sırasıyla): başlangıç günü d ve hedef günü d + h.
+    Takvim önceden bilinir; geleceğe ait ölçüm içermez (sızıntı yok)."""
+    if not CAL_COLS:
+        return np.empty((len(d), 0))
+    d = pd.DatetimeIndex(d)
+    t = d + pd.to_timedelta(np.broadcast_to(np.asarray(h), (len(d),)), unit="D")
+    tat = _tatiller()
+    def blok(x):
+        oh = np.eye(7)[x.dayofweek]
+        return np.column_stack([oh, [float(z.date() in tat) for z in x]])
+    return np.hstack([blok(d), blok(t)])
+
+
+def with_cal(Xf: pd.DataFrame, h) -> pd.DataFrame:
+    if not CAL_COLS:
+        return Xf
+    cal = pd.DataFrame(takvim_yapisal(Xf.index, h), index=Xf.index, columns=CAL_COLS)
+    return pd.concat([Xf, cal], axis=1)
+
+
 def pool_cols(pool: str) -> list[str]:
     X, D, _ = data()
     return list(D.loc[D["grup"].isin(C.POOLS[pool]), "ozellik"])
@@ -187,10 +219,11 @@ def _tree_rows(feats: tuple, last_target: pd.Timestamp, r: str) -> tuple[pd.Data
         rng = np.random.default_rng(C.SEED + d.toordinal())
         hs = np.sort(rng.choice(np.arange(1, hmax + 1), size=min(C.TREE_H_PER_ORIGIN, hmax),
                                 replace=False))
-        parts.append(np.column_stack([np.repeat(X.loc[[d], feats].to_numpy(), len(hs), axis=0), hs]))
+        parts.append(np.column_stack([np.repeat(X.loc[[d], feats].to_numpy(), len(hs), axis=0), hs,
+                                      takvim_yapisal(pd.DatetimeIndex([d] * len(hs)), hs)]))
         Ur = U[r]
         ys.append((Ur.loc[d + pd.to_timedelta(hs, unit="D")].to_numpy() - Ur.loc[d]) / hs)
-    return (pd.DataFrame(np.vstack(parts), columns=feats + ["ufuk"]), pd.Series(np.concatenate(ys)))
+    return (pd.DataFrame(np.vstack(parts), columns=feats + ["ufuk"] + CAL_COLS), pd.Series(np.concatenate(ys)))
 
 
 def fit_predict(model: str, params: dict, feats: list[str], r: str, fold: dict) -> dict:
@@ -206,12 +239,12 @@ def fit_predict(model: str, params: dict, feats: list[str], r: str, fold: dict) 
             y = rate(r, h).loc[o]
             mu, sd = y.mean(), y.std() or 1.0
             t = time.time()
-            m = make_model(model, params).fit(X.loc[o, feats], (y - mu) / sd)
+            m = make_model(model, params).fit(with_cal(X.loc[o, feats], h), (y - mu) / sd)
             t_fit += time.time() - t
             ov = origins(fold["deg_bas"], fold["deg_son_hedef"], h)
             ov = ov[ov <= fold["deg_son"]]
             t = time.time()
-            pr = m.predict(X.loc[ov, feats]) * sd + mu
+            pr = m.predict(with_cal(X.loc[ov, feats], h)) * sd + mu
             t_pred += time.time() - t
             err = np.abs(pr * h - (U.loc[ov + h * DAY].to_numpy() - U.loc[ov].to_numpy()))
             out["mase"][h] = float(err.mean() / mase_scale(r, h))
@@ -228,6 +261,7 @@ def fit_predict(model: str, params: dict, feats: list[str], r: str, fold: dict) 
             ov = ov[ov <= fold["deg_son"]]
             Xv = X.loc[ov, feats].copy()
             Xv["ufuk"] = float(h)
+            Xv = with_cal(Xv, h)
             t = time.time()
             pr = m.predict(Xv)
             t_pred += time.time() - t
@@ -257,7 +291,7 @@ def experiment_task(r: str, pool: str, model: str, method: str, k) -> None:
     F = folds()
     n_pool = pool_size_after_prefilter(r, pool)
     res = {"kimlik": rid, "kaynak": r, "havuz": pool, "model": model, "yontem": method, "k": k,
-           "havuz_on_eleme_sonrasi": n_pool}
+           "havuz_on_eleme_sonrasi": n_pool, "yapisal_girdiler": ["ufuk"] * (model not in LINEAR) + CAL_COLS}
     if k != "tumu" and k >= n_pool:
         res["durum"] = "tumu_ile_ayni"          # aynı özellik kümesi → yinelenen deney çalıştırılmaz
     else:

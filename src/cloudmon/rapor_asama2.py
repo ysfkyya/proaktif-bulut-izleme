@@ -23,6 +23,7 @@ from cloudmon import config as C  # noqa: E402
 from cloudmon.tex import macros, num  # noqa: E402
 
 RUNS = C.STAGE2_DIR / "runs"
+RUNS_V1 = C.STAGE2_DIR / "runs_v1"  # hedef günün takvimi OLMADAN ilk koşu (karşılaştırma için saklanır)
 TABAN = C.STAGE2_DIR / "taban"
 SEL = C.STAGE2_DIR / "secim"
 FIG_THESIS = C.ROOT / "kou-fbe-latex-tez" / "resimler"
@@ -38,9 +39,9 @@ K_AD = {"25": "25", "50": "50", "100": "100", "tumu": "Tümü"}
 
 
 # ---------------------------------------------------------------- yükleme
-def load_runs() -> pd.DataFrame:
+def load_runs(dizin=RUNS) -> pd.DataFrame:
     rows = []
-    for f in sorted(RUNS.glob("*.json")):
+    for f in sorted(dizin.glob("*.json")):
         j = json.loads(f.read_text(encoding="utf-8"))
         row = {k: j.get(k) for k in ["kimlik", "kaynak", "havuz", "model", "yontem", "durum",
                                      "havuz_on_eleme_sonrasi", "k_gercek", "cv_skor", "dogrulama_skor",
@@ -109,6 +110,48 @@ def analyse(d: pd.DataFrame, t: pd.DataFrame) -> dict:
     return dict(hcols=hcols, best_r=best_r, best_rm=best_rm, fam=fam, family=family, best_t=best_t,
                 best_trend=best_trend, mk=mk, fk=fk, pool=pool, pool_med=pool_med, meth=meth, kmed=kmed,
                 k_best_count=k_best_count, stab=stab, logshare=logshare, cvcorr=cvcorr, lin=lin, tree=tree)
+
+
+def haftalik_dongu() -> dict:
+    """Eğitim döneminde günlük maks. kullanımın hafta sonu sapması (%): 7 günlük merkezli
+    ortalamaya göre cumartesi+pazar ortalaması. Takvim girdilerinin hangi kaynakta işe
+    yarayacağını açıklamak için (yalnız eğitim verisi)."""
+    from cloudmon.audit import load_metrics
+    mi = load_metrics().set_index("timestamp")
+    a, b = C.PERIODS["egitim"]
+    out = {}
+    for r, (u, _, _) in C.RESOURCES.items():
+        s = mi[u].resample("D").max().loc[a:b]
+        dev = (s / s.rolling(7, center=True).mean() - 1) * 100
+        out[r] = float(dev[dev.index.dayofweek >= 5].mean())
+    return out
+
+
+def v1_karsilastir(d: pd.DataFrame, t: pd.DataFrame) -> pd.DataFrame | None:
+    """v1 (hedef gün takvimi yok) ile v2 (takvim yapısal girdi) koşularının kaynak başına özeti."""
+    if not RUNS_V1.exists():
+        return None
+    v1 = load_runs(RUNS_V1)
+    key = ["kaynak", "havuz", "model", "yontem", "k"]
+    m = v1.merge(d, on=key, suffixes=("_v1", "_v2"))
+    if len(m) != len(d):
+        raise RuntimeError("v1 ve v2 deney kümeleri eşleşmiyor")
+    rows = []
+    for r in C.RESOURCES:
+        g, a, b = m[m.kaynak == r], v1[v1.kaynak == r], d[d.kaynak == r]
+        ba, bb = a.loc[a.dogrulama_skor.idxmin()], b.loc[b.dogrulama_skor.idxmin()]
+        ets = t[(t.kaynak == r) & (t.yontem == "ets")].iloc[0]
+        rows.append({"kaynak": r, "v1_en_iyi": ba.dogrulama_skor, "v1_en_iyi_model": ba.model,
+                     "v2_en_iyi": bb.dogrulama_skor, "v2_en_iyi_model": bb.model,
+                     "v1_medyan": a.dogrulama_skor.median(), "v2_medyan": b.dogrulama_skor.median(),
+                     "v2_daha_iyi_oran": float((g.dogrulama_skor_v2 < g.dogrulama_skor_v1).mean()),
+                     "ets": ets.dogrulama_skor,
+                     **{f"v1_h{h}": ba[f"mase_h{h}"] for h in C.H_SELECT},
+                     **{f"v2_h{h}": bb[f"mase_h{h}"] for h in C.H_SELECT},
+                     **{f"ets_h{h}": ets[f"mase_h{h}"] for h in C.H_SELECT}})
+    out = pd.DataFrame(rows).set_index("kaynak")
+    out.attrs["v2_daha_iyi_genel"] = float((m.dogrulama_skor_v2 < m.dogrulama_skor_v1).mean())
+    return out
 
 
 # ---------------------------------------------------------------- şekiller
@@ -238,7 +281,23 @@ def md_report(d, t, P, A, figs) -> str:
                     for r in C.RESOURCES),
           "- İç CV ile doğrulama MASE arasındaki Spearman sıra korelasyonu: " +
           ", ".join(f"{R_AD[r]} {num(v, 2)}" for r, v in A["cvcorr"].items()),
-          "", "## 8. Şekiller", ""] + [f"- `results/figures/{f}`" for f in figs]
+          ""]
+    V = A.get("v1")
+    if V is not None:
+        L += ["## 8. v1 (hedef gün takvimi yok) → v2 (takvim yapısal girdi) karşılaştırması", "",
+              "| Kaynak | v1 en iyi | v2 en iyi | v1 medyan | v2 medyan | v2 daha iyi (eşleşen deney) | ETS |",
+              "|---|---|---|---|---|---|---|"]
+        for r, x in V.iterrows():
+            L.append(f"| {R_AD[r]} | {f3(x.v1_en_iyi)} ({M_AD[x.v1_en_iyi_model]}) | "
+                     f"{f3(x.v2_en_iyi)} ({M_AD[x.v2_en_iyi_model]}) | {f3(x.v1_medyan)} | {f3(x.v2_medyan)} | "
+                     f"%{num(100 * x.v2_daha_iyi_oran, 0)} | {f3(x.ets)} |")
+        L += ["", f"- Tüm eşleşen deneylerde v2'nin daha iyi olduğu oran: %{num(100 * V.attrs['v2_daha_iyi_genel'], 0)}",
+              "- En iyi kombinasyonun ufuk bazında MASE değeri (v1 / v2 / ETS):", ""]
+        for r, x in V.iterrows():
+            L.append(f"  - {R_AD[r]}: " + "; ".join(
+                f"h{h} {f3(x[f'v1_h{h}'])} / {f3(x[f'v2_h{h}'])} / {f3(x[f'ets_h{h}'])}" for h in C.H_SELECT))
+        L.append("")
+    L += ["## 9. Şekiller", ""] + [f"- `results/figures/{f}`" for f in figs]
     return "\n".join(L) + "\n"
 
 
@@ -282,6 +341,31 @@ def tex_parts(d, t, P, A) -> None:
     for k, nm in [("25", "Yirmibes"), ("tumu", "Tumu")]:
         m[f"Kararlilik{nm}"] = num(A["stab"][k].mean(), 2)
         m[f"LogPayi{nm}"] = num(100 * A["logshare"][k].mean(), 0)
+    # seçim yöntemi medyanlarında kaynak başına en iyi yöntem; en iyi kombinasyonlardaki farklı yöntem sayısı
+    for r in C.RESOURCES:
+        y = A["meth"].loc[r].idxmin()
+        m[f"MedyanEnIyiSecim{rn[r]}"] = S_AD[y] if y == "pearson" else S_AD[y].lower()
+    m["EnIyiFarkliSecimSayisi"] = str(A["best_r"]["yontem"].nunique())
+    # MASE paydası: eğitim döneminde aynı ufuktaki naif tahminin MAE'si (kaynağın kendi biriminde)
+    from cloudmon.asama2 import mase_scale
+    for r in C.RESOURCES:
+        for h in C.H_SELECT:
+            ad = {1: "Hbir", 7: "Hyedi", 14: "Hondort", 30: "Hotuz"}[h]
+            m[f"Olcek{ad}{rn[r]}"] = num(mase_scale(r, h), 2 if r == "disk" else 0)
+    for r, v in A["haftalik"].items():
+        m[f"HaftasonuSapma{rn[r]}"] = num(abs(v), 1)
+    V = A.get("v1")
+    if V is not None:
+        m["VbirDahaIyiOranGenel"] = num(100 * V.attrs["v2_daha_iyi_genel"], 0)
+        for r, x in V.iterrows():
+            R = rn[r]
+            m.update({f"VbirEnIyi{R}": f3(x.v1_en_iyi), f"VbirEnIyiModel{R}": M_AD[x.v1_en_iyi_model],
+                      f"VbirMedyan{R}": f3(x.v1_medyan), f"VikiMedyan{R}": f3(x.v2_medyan),
+                      f"VbirHbir{R}": f3(x.v1_h1)})
+            for h in C.H_SELECT:  # LaTeX makro adında rakam olamaz
+                ad = {1: "Hbir", 7: "Hyedi", 14: "Hondort", 30: "Hotuz"}[h]
+                m[f"Ets{ad}{R}"] = f3(x[f"ets_h{h}"])
+                m[f"EnIyi{ad}{R}"] = f3(x[f"v2_h{h}"])
     (out / "asama2.tex").write_text(macros(m), encoding="utf-8")
 
     hdr = "% OTOMATİK ÜRETİLDİ (python -m cloudmon.rapor_asama2) — elle düzenlemeyin.\n"
@@ -331,11 +415,20 @@ def tex_parts(d, t, P, A) -> None:
         rows.append(f"{R_AD[r]} & " + " & ".join(f3(v) for v in A["kmed"].loc[r]) + " & " +
                     " & ".join(f3(A["meth"].loc[r, s]) for s in C.SELECTION_METHODS) + " \\\\")
     (out / "tablo_asama2_egilim.tex").write_text(hdr + "\n".join(rows) + "\n", encoding="utf-8")
+    # v1 → v2 karşılaştırması
+    if V is not None:
+        rows = [f"{R_AD[r]} & {f3(x.v1_en_iyi)} & {f3(x.v2_en_iyi)} & {f3(x.v1_medyan)} & {f3(x.v2_medyan)} & "
+                f"\\%{num(100 * x.v2_daha_iyi_oran, 0)} & {f3(x.ets)} \\\\" for r, x in V.iterrows()]
+        (out / "tablo_asama2_v1_v2.tex").write_text(hdr + "\n".join(rows) + "\n", encoding="utf-8")
 
 
 def main() -> None:
     d, t, P = load_runs(), load_taban(), load_prefilter()
     A = analyse(d, t)
+    A["v1"] = v1_karsilastir(d, t)
+    A["haftalik"] = haftalik_dongu()
+    if A["v1"] is not None:
+        A["v1"].to_csv(C.TABLES / "asama2_v1_v2.csv")
     C.TABLES.mkdir(parents=True, exist_ok=True)
     d.sort_values(["kaynak", "dogrulama_skor"]).to_csv(C.TABLES / "asama2_sonuclar.csv", index=False)
     t.to_csv(C.TABLES / "asama2_taban.csv", index=False)

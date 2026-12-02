@@ -77,3 +77,18 @@ def test_log_basligi_ayiklanir():
     ])
     assert extract_message(raw).tolist() == ["Slow request: GET took 9.5s",
                                              "Failed Got 504: <html> </html>."]
+
+
+def test_hedef_takvim_yapisal():
+    """Yapısal takvim: hedef günün haftanın günü ve tatili doğru (d + h)."""
+    import numpy as np
+    import pandas as pd
+    from cloudmon.asama2 import CAL_COLS, takvim_yapisal
+    d = pd.DatetimeIndex(["2025-04-28"])           # pazartesi; 1 Mayıs 2025 perşembe, resmî tatil
+    v = dict(zip(CAL_COLS, takvim_yapisal(d, 3)[0]))
+    assert v["bas_hg_0"] == 1 and v["bas_tatil"] == 0
+    assert v["hdf_hg_3"] == 1 and v["hdf_tatil"] == 1
+    assert sum(v[f"hdf_hg_{i}"] for i in range(7)) == 1
+    # dizi ufuk
+    m = takvim_yapisal(pd.DatetimeIndex(["2025-04-28"] * 2), np.array([1, 5]))
+    assert m[0, CAL_COLS.index("hdf_hg_1")] == 1 and m[1, CAL_COLS.index("hdf_hg_5")] == 1

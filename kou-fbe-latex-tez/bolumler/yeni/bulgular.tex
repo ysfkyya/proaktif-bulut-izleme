@@ -63,9 +63,10 @@ Aynı sonuçlar \autoref{fig:model-k}'de grafik olarak gösterilmektedir.
     \label{fig:model-k}
 \end{figure}
 
-Üç kaynakta da doğrusal modeller ağaç tabanlı modellerden daha iyi sonuç vermiştir.
+vCPU ve diskte doğrusal modeller ağaç tabanlı modellerden açıkça daha iyi sonuç vermiştir.
+Bellekte ise en iyi sonucu bir ağaç modeli (CatBoost) vermiş, ancak en iyi doğrusal modelle arasındaki fark küçük kalmıştır.
 En iyi doğrusal model ile en iyi ağaç modelinin MASE değerleri vCPU için \DogrusalEnIyiVcpu{} ve \AgacEnIyiVcpu{}, bellek için \DogrusalEnIyiBellek{} ve \AgacEnIyiBellek{}, disk için \DogrusalEnIyiDisk{} ve \AgacEnIyiDisk{}'tır.
-Bu sonucun olası nedeni, kullanımın eğitimden doğrulamaya geçerken eğitimde görülmemiş düzeylere çıkmasıdır.
+Doğrusal modellerin genel üstünlüğünün olası nedeni, kullanımın eğitimden doğrulamaya geçerken eğitimde görülmemiş düzeylere çıkmasıdır.
 Değişim hızı hedefi bu sorunu büyük ölçüde gidermiş olsa da, ağaç modelleri girdi özelliklerinde de (örneğin kullanılan miktarın kendisi) eğitim aralığının dışına çıkıldığında aralığın kenarındaki değerleri kullanmaya devam etmektedir.
 Doğrusal modeller ise bu durumda ilişkiyi aralığın dışına uzatabilmektedir.
 Ayrıca eğitim verisinin bir yıldan kısa (ısınma dönemi sonrasında yaklaşık on bir ay) olması, esnek ağaç modellerinin aşırı öğrenme riskini artırmaktadır.
@@ -114,14 +115,15 @@ Kaynak, havuz, model ve seçim yönteminin oluşturduğu 120 grubun her birinde 
 En iyi sonuç \EnIyiKAdetYirmibes{} grupta $k=25$, \EnIyiKAdetElli{} grupta $k=50$, \EnIyiKAdetYuz{} grupta $k=100$ ve \EnIyiKAdetTumu{} grupta bütün özelliklerle alınmıştır.
 Bu dağılım modele göre değişmektedir.
 Ağaç modelleri çoğunlukla 100 ya da bütün özelliklerle en iyi sonuca ulaşmaktadır, çünkü ağaçlar bölünme noktalarını seçerken kendi içlerinde de özellik seçimi yaparlar.
-Ridge modeli ise çoğu grupta 25 özellikle en iyi sonucu vermektedir; ceza terimi katsayıları küçültse de sıfırlamadığından gereksiz özellikler bu modelin hatasını artırmaktadır.
-Lasso modelinde 100 özellik ile bütün özellik koşullarının sonuçları çoğu zaman aynıdır.
-Bunun nedeni, Lasso cezasının gereksiz özelliklerin katsayılarını zaten sıfıra indirmesidir.
-Buna karşın kaynak başına en iyi doğrusal sonuçlar 25 ya da 50 özellikle alınmıştır (\autoref{tab:model-k}).
+Ridge modeli ise çoğu grupta 25 özellikle en iyi sonucu vermekte, bütün özelliklerle hiçbir grupta en iyi sonuca ulaşmamaktadır; ceza terimi katsayıları küçültse de sıfırlamadığından gereksiz özellikler bu modelin hatasını artırmaktadır.
+Lasso modelinde özellik sayısının etkisi daha küçüktür; özellikle bellek ve diskte bütün $k$ değerlerinin sonuçları birbirine çok yakındır.
+Bunun nedeni, Lasso cezasının gereksiz özelliklerin katsayılarını kendisinin sıfıra indirmesidir.
+Kaynak başına en iyi doğrusal sonuçların hepsi 25 özellikle alınmıştır (\autoref{tab:model-k}).
 
 Seçim yöntemlerinin ve özellik sayılarının bütün modeller üzerinden medyan sonuçları \autoref{tab:egilim}'te verilmektedir.
-Medyan düzeyinde ağaç önemine dayalı sıralama en iyi sonucu vermektedir.
-Ancak kaynak başına en iyi kombinasyonlarda üç farklı yöntem öne çıkmıştır.
+Medyan düzeyinde en iyi seçim yöntemi kaynağa göre değişmektedir: vCPU'da \MedyanEnIyiSecimVcpu{}, bellekte \MedyanEnIyiSecimBellek{}, diskte \MedyanEnIyiSecimDisk{}.
+Kaynak başına en iyi kombinasyonlarda da \EnIyiFarkliSecimSayisi{} farklı yöntem yer almaktadır.
+Yöntemler arasındaki medyan farkları da küçüktür.
 Yani tek bir seçim yöntemi her durumda üstün değildir.
 
 \begin{table}[htbp]
@@ -150,9 +152,9 @@ Bu nedenle tek tek özelliklerin seçilmiş olmasına anlam yüklenirken dikkatl
 
 Metrik ve log havuzunda seçilen özelliklerin içindeki log özelliklerinin payı $k=25$ için ortalama yüzde \LogPayiYirmibes{}, bütün özellikler için yüzde \LogPayiTumu{}'dir.
 Yani seçim yöntemleri log özelliklerini sık sık metriklerin önüne koymaktadır.
-Buna karşın üç kaynağın üçünde de en iyi doğrulama sonucu yalnız metrik havuzuyla alınmıştır.
+Buna karşın vCPU ve bellekte en iyi doğrulama sonucu yalnız metrik havuzuyla alınmıştır; diskte ise metrik ve log havuzu çok küçük bir farkla öndedir.
 Her havuzun en iyi MASE değeri vCPU için \MetrikHavuzEnIyiVcpu{} ve \LogHavuzEnIyiVcpu{}, bellek için \MetrikHavuzEnIyiBellek{} ve \LogHavuzEnIyiBellek{}, disk için \MetrikHavuzEnIyiDisk{} ve \LogHavuzEnIyiDisk{}'tür (sırasıyla yalnız metrik ve metrik ile log).
-Bu ön bulgu, log özelliklerinin eğitim döneminde hedefle ilişkili görünmesine rağmen doğrulama döneminde tahmin başarısına katkı sağlamadığını düşündürmektedir.
+Bu ön bulgu, log özelliklerinin eğitim döneminde hedefle ilişkili görünmesine rağmen doğrulama döneminde tahmin başarısına belirgin bir katkı sağlamadığını düşündürmektedir.
 S2 sorusunun yanıtı, deneylerden önce belirlendiği gibi Aşama 3'te eşiğe kalan süre üzerinden ve istatistiksel testlerle verilecektir.
 
 \section{Taban Çizgileriyle Karşılaştırma}
@@ -184,40 +186,77 @@ Seçilen modeller, S1 hipotezindeki ana karşılaştırma ölçütü olan basit 
 En iyi trend yönteminin MASE değeri vCPU için \EnIyiTrendMaseVcpu{} (\EnIyiTrendVcpu{}), bellek için \EnIyiTrendMaseBellek{} (\EnIyiTrendBellek{}), disk için \EnIyiTrendMaseDisk{} (\EnIyiTrendDisk{}) olmuştur.
 Trend yöntemleri kapasite genişletmelerinin ardından değişen büyüme hızına ve haftalık dalgalanmaya uyum sağlayamamaktadır.
 
-Buna karşın beklenmedik bir bulgu elde edilmiştir.
-Üç kaynakta da en iyi taban çizgisi olan ETS, özellik kullanan bütün modellerden daha küçük hata yapmıştır.
-ETS'nin MASE değeri vCPU için \EtsMaseVcpu{}, bellek için \EtsMaseBellek{}, disk için \EtsMaseDisk{}'tür.
-vCPU'da mevsimsel naif yöntem bile (\MevsimselMaseVcpu{}) en iyi modelden daha iyi sonuç vermiştir.
-Bu sonuç olduğu gibi raporlanmaktadır.
-Olası nedenleri aşağıda incelenmektedir.
+Bu bölümde verilen bütün model sonuçları deneylerin ikinci koşusuna aittir.
+İkinci koşuda modellere hedef günün takvim bilgisi de verilmiştir (\autoref{sec:modeller}).
+Bu girdilerin neden eklendiği ve sonuçları nasıl değiştirdiği \autoref{sec:b-takvim}'de anlatılmaktadır.
 
-\subsection{Bulgunun İncelenmesi}
-\label{sec:b-inceleme}
+Takvim girdilerinden sonra bellekte ve diskte en iyi model ETS ile aynı düzeye gelmiştir.
+En iyi modelin ve ETS'nin MASE değeri bellek için \EnIyiMaseBellek{} ve \EtsMaseBellek{}, disk için \EnIyiMaseDisk{} ve \EtsMaseDisk{}'tür.
+vCPU'da ise en iyi model (\EnIyiMaseVcpu{}) ETS'nin (\EtsMaseVcpu{}) gerisinde kalmaya devam etmektedir.
+Ufuklara bakıldığında (\autoref{fig:ufuk}) bu farkın kaynağı 7 ve 14 günlük ufuklardır.
+vCPU'da en iyi modelin ve ETS'nin MASE değeri 1 günlük ufukta \EnIyiHbirVcpu{} ve \EtsHbirVcpu{}, 30 günlük ufukta \EnIyiHotuzVcpu{} ve \EtsHotuzVcpu{} iken 7 günlük ufukta \EnIyiHyediVcpu{} ve \EtsHyediVcpu{}, 14 günlük ufukta \EnIyiHondortVcpu{} ve \EtsHondortVcpu{}'dir.
 
-Beklenmedik bir sonuçta önce bir hata aranmıştır.
-Taban çizgileri ve modeller aynı başlangıç günlerinde, aynı ufuklarda ve aynı MASE ölçeğiyle değerlendirilmektedir.
-Hesaplamada bir tutarsızlık bulunmamıştır.
-İnceleme iki yapısal farka işaret etmektedir.
-
-\textbf{Hedef günün takvim bilgisi.}
-Günlük en yüksek kullanım belirgin bir haftalık döngü izlemektedir: hafta içi tepeler hafta sonundan yüksektir.
-ETS bu döngüyü mevsimsellik bileşeniyle açıkça modellemektedir.
-Mevsimsel naif yöntem de hedef güne denk gelen haftanın gününü kullanmaktadır.
-Özellik kullanan modellere ise yalnızca tahminin yapıldığı günün ($d$) takvim bilgisi verilmiştir.
-Tahmin edilen günün ($d+h$) haftanın hangi günü olduğu, hafta sonu ya da tatil olup olmadığı modele verilmemiştir.
-Bu eksiklik ufuklara göre hatalarda açıkça görülmektedir (\autoref{fig:ufuk}).
-Bir günlük ufukta hedef gün her zaman başlangıç gününden farklı bir haftanın günüdür.
-Bu ufukta en iyi modelin MASE değeri vCPU için \EnIyiHbirVcpu{}, bellek için \EnIyiHbirBellek{} iken mevsimsel naif yöntemin değerleri \MevsimselHbirVcpu{} ve \MevsimselHbirBellek{}, ETS'nin değerleri ise \EtsHbirVcpu{} ve \EtsHbirBellek{}'dir.
-Hedef günün başlangıç günüyle aynı haftanın gününe denk geldiği 7 ve 14 günlük ufuklarda ise modeller ETS'ye yaklaşmakta, bellek ve diskte bazı ufuklarda ETS'yi geçmektedir.
-Gelecekteki bir günün takvim bilgisi tahmin anında kesin olarak bilinir.
-Bu bilginin modele verilmesi geleceğe ait bir bilginin sızması anlamına gelmez \parencite{hyndman2021}.
-Haftalık döngüyü belirgin olmayan disk kullanımında modelin ETS'ye çok yakın olması da bu açıklamayla tutarlıdır.
-
-\textbf{Yeniden kestirim sıklığı.}
-ETS ve SARIMA, doğrulama döneminin her başlangıç gününde o güne kadarki bütün veriyle, yani doğrulama döneminin geçmiş günlerini de kullanarak yeniden kestirilmektedir.
+Bu karşılaştırmada iki noktaya dikkat edilmelidir.
+Birincisi, en iyi model 480 kombinasyon arasından doğrulama dönemine bakılarak seçilmiştir.
+ETS ise önceden biçimi sabitlenmiş tek bir yöntemdir.
+Bu nedenle en iyi modelin doğrulama hatası iyimser bir tahmindir ve ETS ile aynı düzeyde olması modelin üstün olduğu biçiminde yorumlanmamalıdır.
+İkincisi, ETS ve SARIMA doğrulama döneminin her başlangıç gününde o güne kadarki bütün veriyle, yani doğrulama döneminin geçmiş günlerini de kullanarak yeniden kestirilmektedir.
 Özellik kullanan modeller ise yalnızca eğitim döneminin sonuna kadarki veriyle bir kez eğitilmiş ve doğrulama boyunca güncellenmemiştir.
 Modeller kendi özellikleri aracılığıyla son düzeyleri görmekle birlikte, doğrulama dönemindeki kapasite genişletmesinin ardından değişen büyüme hızına parametre düzeyinde uyum sağlayamamaktadır.
-Bu fark Aşama 3'teki kayan başlangıçlı geriye dönük testte ortadan kalkacaktır, çünkü orada modeller her başlangıçta o güne kadarki bütün veriyle yeniden eğitilecektir.
+vCPU'da kalan farkın orta ufuklarda toplanması bu açıklamayla uyumludur, ancak bu bir varsayımdır.
+Bu fark, modellerin her başlangıçta o güne kadarki bütün veriyle yeniden eğitileceği Aşama 3'teki kayan başlangıçlı geriye dönük testte ortadan kalkacak ve varsayım orada sınanacaktır.
+
+\subsection{İlk Koşunun Bulgusu ve Hedef Günün Takvim Bilgisi}
+\label{sec:b-takvim}
+
+Deneylerin ilk koşusunda modellere yalnızca tahminin yapıldığı günün ($d$) takvim bilgisi, haftanın günü sayısal bir özellik olarak verilmişti.
+Tahmin edilen günün ($d+h$) haftanın hangi günü olduğu ve tatil olup olmadığı modele verilmemişti.
+Bu koşuda beklenmedik bir bulgu elde edilmiştir: üç kaynakta da ETS, özellik kullanan bütün modellerden daha küçük hata yapmıştır.
+İlk koşuda en iyi modelin MASE değeri vCPU için \VbirEnIyiVcpu{}, bellek için \VbirEnIyiBellek{}, disk için \VbirEnIyiDisk{} olmuştur.
+
+Beklenmedik bir sonuçta önce bir hata aranmıştır.
+Taban çizgileri ve modeller aynı başlangıç günlerinde, aynı ufuklarda ve aynı MASE ölçeğiyle değerlendirilmektedir; hesaplamada bir tutarsızlık bulunmamıştır.
+Hataların ufuklara göre dağılımı ise yapısal bir eksikliğe işaret etmiştir.
+Günlük en yüksek kullanım belirgin bir haftalık döngü izlemektedir.
+Eğitim döneminde hafta sonu günlerinin en yüksek kullanımı, 7 günlük merkezli ortalamanın vCPU'da yüzde \HaftasonuSapmaVcpu{}, bellekte yüzde \HaftasonuSapmaBellek{} altındadır; diskte ise fark yüzde \HaftasonuSapmaDisk{} düzeyindedir.
+ETS bu döngüyü mevsimsellik bileşeniyle açıkça modellemektedir; mevsimsel naif yöntem de hedef güne denk gelen haftanın gününü kullanmaktadır.
+Bir günlük ufukta hedef gün her zaman başlangıç gününden farklı bir haftanın günüdür ve takvim eksikliğinin etkisi en çok bu ufukta görülmelidir.
+Nitekim ilk koşuda bu ufukta en iyi modelin MASE değeri vCPU için \VbirHbirVcpu{}, bellek için \VbirHbirBellek{} iken ETS'nin değerleri \EtsHbirVcpu{} ve \EtsHbirBellek{}, mevsimsel naif yöntemin değerleri ise \MevsimselHbirVcpu{} ve \MevsimselHbirBellek{} olmuştur.
+
+Gelecekteki bir günün takvim bilgisi tahmin anında kesin olarak bilinir; bu bilginin modele verilmesi geleceğe ait bir ölçümün sızması anlamına gelmez \parencite{hyndman2021}.
+Bu nedenle hedef günün takvim girdileri (\autoref{sec:modeller}) eklenmiş ve özellik ile model seçimi aynı protokolle yeniden yapılmıştır.
+Seçilen özellik kümeleri, hiperparametre adayları, eğitim içi çapraz doğrulama ve değerlendirme günleri değiştirilmemiştir.
+Taban çizgileri özellik kullanmadığından yeniden koşturulmamıştır.
+İlk koşunun sonuçları silinmemiş, karşılaştırma için saklanmıştır.
+Bu değişiklik doğrulama dönemindeki bir bulguya dayanarak yapıldığı için doğrulama sonuçları bir ölçüde iyimser olabilir.
+Test dönemine ise her iki koşuda da bakılmamıştır.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Hedef günün takvim girdileri olmadan (ilk koşu) ve bu girdilerle (ikinci koşu) doğrulama MASE değerleri. ``İyileşen'': eşleşen 160 deneyden ikinci koşuda hatası azalanların oranı.}
+    \label{tab:v1-v2}
+    \begin{tabular}{lrrrrrr}
+        \hline
+         & \multicolumn{2}{c}{En iyi model} & \multicolumn{2}{c}{Medyan} & & \\
+        Kaynak & İlk & İkinci & İlk & İkinci & İyileşen & ETS \\
+        \hline
+        \tabloinput{uretilen/tablo_asama2_v1_v2.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+Sonuçlar \autoref{tab:v1-v2}'de verilmektedir.
+Takvim girdileri eşleşen 480 deneyin yüzde \VbirDahaIyiOranGenel{}'inde hatayı azaltmıştır.
+İyileşme haftalık döngünün belirgin olduğu vCPU ve bellekte büyüktür.
+Medyan MASE değeri vCPU'da \VbirMedyanVcpu{}'ten \VikiMedyanVcpu{}'e, bellekte \VbirMedyanBellek{}'den \VikiMedyanBellek{}'ya inmiştir.
+Bir günlük ufukta en iyi modelin hatası vCPU'da \VbirHbirVcpu{}'den \EnIyiHbirVcpu{}'e, bellekte \VbirHbirBellek{}'den \EnIyiHbirBellek{}'e düşmüş ve ETS'ye yaklaşmıştır.
+Bu sonuç, ilk koşudaki farkın büyük bölümünün hedef günün takviminin eksikliğinden kaynaklandığını doğrulamaktadır.
+
+Diskte ise en iyi sonuç çok az değişmiş, medyan hata artmıştır (\VbirMedyanDisk{}'ten \VikiMedyanDisk{}'ya).
+Disk kullanımında haftalık döngü yok denecek kadar zayıf olduğundan takvim girdileri bu kaynakta yararlı bir bilgi taşımamaktadır.
+Doğrusal modeller bu girdilere küçük katsayılar vererek etkilenmemiş, hatta hafifçe iyileşmiştir.
+CatBoost ve XGBoost modellerinde ise ek girdiler çoğu deneyde hatayı artırmıştır.
+Bu, küçük eğitim verisinde esnek modellerin bilgi taşımayan girdilere de uyum sağlayabildiğini gösteren bir örnektir.
 
 \section{Eğitim İçi Çapraz Doğrulamanın Doğrulamayla Uyumu}
 \label{sec:b-cv}
@@ -233,10 +272,9 @@ Bunun olası nedeni, disk kullanımının eğitim döneminin büyük bölümünd
 
 Özellik ve model seçimi aşamasının bulguları şöyle özetlenebilir:
 \begin{enumerate}
-    \item Küçük eğitim verisi ve eğitimde görülmemiş kullanım düzeyleri koşullarında doğrusal modeller ağaç tabanlı modellerden daha iyidir. Model ailesi olarak \NihaiAile{} öne çıkmaktadır.
-    \item Daha fazla özellik daha iyi sonuç anlamına gelmemektedir; en iyi doğrusal modeller 25--50 özellikle elde edilmiştir.
-    \item Seçilen modeller basit trend yöntemlerinden belirgin biçimde daha iyidir. Ancak doğrulama döneminde hedef günün haftalık döngüsünü ve yeni veriye uyumu kullanan ETS'nin gerisinde kalmaktadır.
-    \item Log özellikleri sıkça seçilmesine rağmen en iyi sonuçlar yalnız metrik havuzuyla alınmıştır.
+    \item Model ailesi, deneylerden önce belirlenen kurala göre (üç kaynağın en iyi MASE değerlerinin ortalaması) \NihaiAile{} olarak seçilmiştir. Doğrusal modeller vCPU ve diskte ağaç modellerinden açıkça iyidir; bellekte en iyi sonuç CatBoost ile alınmış, ancak fark küçük kalmıştır.
+    \item Daha fazla özellik daha iyi sonuç anlamına gelmemektedir; kaynak başına en iyi doğrusal modeller 25 özellikle elde edilmiştir.
+    \item Seçilen modeller basit trend yöntemlerinden belirgin biçimde daha iyidir.
+    \item Hedef günün takvim bilgisinin modele verilmesi, haftalık döngünün belirgin olduğu vCPU ve bellekte hatayı büyük ölçüde azaltmıştır. Bu girdilerle en iyi model bellek ve diskte ETS ile aynı düzeye gelmiş, vCPU'da 7 ve 14 günlük ufuklarda ETS'nin gerisinde kalmıştır.
+    \item Log özellikleri sıkça seçilmesine rağmen vCPU ve bellekte en iyi sonuçlar yalnız metrik havuzuyla alınmış, diskte iki havuz arasındaki fark çok küçük kalmıştır.
 \end{enumerate}
-
-\textit{Taslak notu: 3. maddedeki bulgu üzerine, hedef günün takvim özelliklerinin modellere eklenip özellik ve model seçiminin aynı protokolle yeniden yapılması önerilmiştir; karar ve sonucu bu bölüme eklenecektir.}

@@ -2,13 +2,13 @@
 \newcommand{\DeneySayisi}{480}
 \newcommand{\NHPO}{20}
 \newcommand{\KorelasyonEsik}{0,95}
-\newcommand{\NihaiAile}{Lasso}
+\newcommand{\NihaiAile}{Ridge}
 \newcommand{\EksikMaksYuzde}{20}
-\newcommand{\EnIyiModelVcpu}{Lasso}
+\newcommand{\EnIyiModelVcpu}{Ridge}
 \newcommand{\EnIyiHavuzVcpu}{yalnız metrik}
-\newcommand{\EnIyiSecimVcpu}{karşılıklı bilgi}
-\newcommand{\EnIyiKVcpu}{50}
-\newcommand{\EnIyiMaseVcpu}{0,925}
+\newcommand{\EnIyiSecimVcpu}{Pearson}
+\newcommand{\EnIyiKVcpu}{25}
+\newcommand{\EnIyiMaseVcpu}{0,767}
 \newcommand{\EnIyiTabanVcpu}{ETS}
 \newcommand{\EnIyiTabanMaseVcpu}{0,675}
 \newcommand{\EnIyiTrendVcpu}{Theil–Sen}
@@ -16,20 +16,20 @@
 \newcommand{\NaifMaseVcpu}{1,247}
 \newcommand{\EtsMaseVcpu}{0,675}
 \newcommand{\MevsimselMaseVcpu}{0,874}
-\newcommand{\MetrikHavuzEnIyiVcpu}{0,925}
-\newcommand{\LogHavuzEnIyiVcpu}{0,952}
-\newcommand{\DogrusalEnIyiVcpu}{0,925}
-\newcommand{\AgacEnIyiVcpu}{1,118}
-\newcommand{\CvKorelasyonVcpu}{0,67}
-\newcommand{\EnIyiHbirVcpu}{0,877}
+\newcommand{\MetrikHavuzEnIyiVcpu}{0,767}
+\newcommand{\LogHavuzEnIyiVcpu}{0,819}
+\newcommand{\DogrusalEnIyiVcpu}{0,767}
+\newcommand{\AgacEnIyiVcpu}{0,791}
+\newcommand{\CvKorelasyonVcpu}{0,52}
+\newcommand{\EnIyiHbirVcpu}{0,476}
 \newcommand{\MevsimselHbirVcpu}{0,622}
 \newcommand{\EtsHbirVcpu}{0,476}
 \newcommand{\SarimaBasarisizVcpu}{2}
-\newcommand{\EnIyiModelBellek}{Lasso}
+\newcommand{\EnIyiModelBellek}{CatBoost}
 \newcommand{\EnIyiHavuzBellek}{yalnız metrik}
-\newcommand{\EnIyiSecimBellek}{lasso katsayısı}
-\newcommand{\EnIyiKBellek}{25}
-\newcommand{\EnIyiMaseBellek}{0,800}
+\newcommand{\EnIyiSecimBellek}{Pearson}
+\newcommand{\EnIyiKBellek}{100}
+\newcommand{\EnIyiMaseBellek}{0,655}
 \newcommand{\EnIyiTabanBellek}{ETS}
 \newcommand{\EnIyiTabanMaseBellek}{0,655}
 \newcommand{\EnIyiTrendBellek}{Theil–Sen}
@@ -37,20 +37,20 @@
 \newcommand{\NaifMaseBellek}{1,386}
 \newcommand{\EtsMaseBellek}{0,655}
 \newcommand{\MevsimselMaseBellek}{1,233}
-\newcommand{\MetrikHavuzEnIyiBellek}{0,800}
-\newcommand{\LogHavuzEnIyiBellek}{0,899}
-\newcommand{\DogrusalEnIyiBellek}{0,800}
-\newcommand{\AgacEnIyiBellek}{0,930}
-\newcommand{\CvKorelasyonBellek}{0,62}
-\newcommand{\EnIyiHbirBellek}{0,860}
+\newcommand{\MetrikHavuzEnIyiBellek}{0,655}
+\newcommand{\LogHavuzEnIyiBellek}{0,678}
+\newcommand{\DogrusalEnIyiBellek}{0,676}
+\newcommand{\AgacEnIyiBellek}{0,655}
+\newcommand{\CvKorelasyonBellek}{0,44}
+\newcommand{\EnIyiHbirBellek}{0,431}
 \newcommand{\MevsimselHbirBellek}{0,716}
 \newcommand{\EtsHbirBellek}{0,378}
 \newcommand{\SarimaBasarisizBellek}{2}
 \newcommand{\EnIyiModelDisk}{Ridge}
-\newcommand{\EnIyiHavuzDisk}{yalnız metrik}
-\newcommand{\EnIyiSecimDisk}{Pearson}
+\newcommand{\EnIyiHavuzDisk}{metrik + log}
+\newcommand{\EnIyiSecimDisk}{lasso katsayısı}
 \newcommand{\EnIyiKDisk}{25}
-\newcommand{\EnIyiMaseDisk}{0,562}
+\newcommand{\EnIyiMaseDisk}{0,532}
 \newcommand{\EnIyiTabanDisk}{ETS}
 \newcommand{\EnIyiTabanMaseDisk}{0,534}
 \newcommand{\EnIyiTrendDisk}{Doğrusal trend}
@@ -58,12 +58,12 @@
 \newcommand{\NaifMaseDisk}{1,297}
 \newcommand{\EtsMaseDisk}{0,534}
 \newcommand{\MevsimselMaseDisk}{2,157}
-\newcommand{\MetrikHavuzEnIyiDisk}{0,562}
-\newcommand{\LogHavuzEnIyiDisk}{0,563}
-\newcommand{\DogrusalEnIyiDisk}{0,562}
-\newcommand{\AgacEnIyiDisk}{0,660}
-\newcommand{\CvKorelasyonDisk}{-0,18}
-\newcommand{\EnIyiHbirDisk}{0,992}
+\newcommand{\MetrikHavuzEnIyiDisk}{0,543}
+\newcommand{\LogHavuzEnIyiDisk}{0,532}
+\newcommand{\DogrusalEnIyiDisk}{0,532}
+\newcommand{\AgacEnIyiDisk}{0,638}
+\newcommand{\CvKorelasyonDisk}{-0,08}
+\newcommand{\EnIyiHbirDisk}{0,875}
 \newcommand{\MevsimselHbirDisk}{4,335}
 \newcommand{\EtsHbirDisk}{0,808}
 \newcommand{\SarimaBasarisizDisk}{0}
@@ -73,12 +73,65 @@
 \newcommand{\OnElemeBaslangicMetrikLog}{712}
 \newcommand{\OnElemeKalanMinMetrikLog}{421}
 \newcommand{\OnElemeKalanMaksMetrikLog}{422}
-\newcommand{\EnIyiKSayi}{25: 25, 50: 18, 100: 37, Tümü: 40}
-\newcommand{\EnIyiKAdetYirmibes}{25}
+\newcommand{\EnIyiKSayi}{25: 34, 50: 18, 100: 33, Tümü: 35}
+\newcommand{\EnIyiKAdetYirmibes}{34}
 \newcommand{\EnIyiKAdetElli}{18}
-\newcommand{\EnIyiKAdetYuz}{37}
-\newcommand{\EnIyiKAdetTumu}{40}
+\newcommand{\EnIyiKAdetYuz}{33}
+\newcommand{\EnIyiKAdetTumu}{35}
 \newcommand{\KararlilikYirmibes}{0,28}
 \newcommand{\LogPayiYirmibes}{30}
 \newcommand{\KararlilikTumu}{0,65}
 \newcommand{\LogPayiTumu}{61}
+\newcommand{\MedyanEnIyiSecimVcpu}{karşılıklı bilgi}
+\newcommand{\MedyanEnIyiSecimBellek}{ağaç önemi}
+\newcommand{\MedyanEnIyiSecimDisk}{Pearson}
+\newcommand{\EnIyiFarkliSecimSayisi}{2}
+\newcommand{\OlcekHbirVcpu}{380}
+\newcommand{\OlcekHyediVcpu}{194}
+\newcommand{\OlcekHondortVcpu}{203}
+\newcommand{\OlcekHotuzVcpu}{662}
+\newcommand{\OlcekHbirBellek}{744}
+\newcommand{\OlcekHyediBellek}{397}
+\newcommand{\OlcekHondortBellek}{602}
+\newcommand{\OlcekHotuzBellek}{1.673}
+\newcommand{\OlcekHbirDisk}{0,98}
+\newcommand{\OlcekHyediDisk}{3,42}
+\newcommand{\OlcekHondortDisk}{6,26}
+\newcommand{\OlcekHotuzDisk}{12,97}
+\newcommand{\HaftasonuSapmaVcpu}{25,1}
+\newcommand{\HaftasonuSapmaBellek}{7,0}
+\newcommand{\HaftasonuSapmaDisk}{0,1}
+\newcommand{\VbirDahaIyiOranGenel}{86}
+\newcommand{\VbirEnIyiVcpu}{0,925}
+\newcommand{\VbirEnIyiModelVcpu}{Lasso}
+\newcommand{\VbirMedyanVcpu}{1,263}
+\newcommand{\VikiMedyanVcpu}{0,946}
+\newcommand{\VbirHbirVcpu}{0,877}
+\newcommand{\EtsHyediVcpu}{0,906}
+\newcommand{\EnIyiHyediVcpu}{1,186}
+\newcommand{\EtsHondortVcpu}{0,922}
+\newcommand{\EnIyiHondortVcpu}{1,012}
+\newcommand{\EtsHotuzVcpu}{0,397}
+\newcommand{\EnIyiHotuzVcpu}{0,393}
+\newcommand{\VbirEnIyiBellek}{0,800}
+\newcommand{\VbirEnIyiModelBellek}{Lasso}
+\newcommand{\VbirMedyanBellek}{1,078}
+\newcommand{\VikiMedyanBellek}{0,816}
+\newcommand{\VbirHbirBellek}{0,860}
+\newcommand{\EtsHyediBellek}{0,939}
+\newcommand{\EnIyiHyediBellek}{0,946}
+\newcommand{\EtsHondortBellek}{0,790}
+\newcommand{\EnIyiHondortBellek}{0,730}
+\newcommand{\EtsHotuzBellek}{0,512}
+\newcommand{\EnIyiHotuzBellek}{0,513}
+\newcommand{\VbirEnIyiDisk}{0,562}
+\newcommand{\VbirEnIyiModelDisk}{Ridge}
+\newcommand{\VbirMedyanDisk}{0,795}
+\newcommand{\VikiMedyanDisk}{0,856}
+\newcommand{\VbirHbirDisk}{0,992}
+\newcommand{\EtsHyediDisk}{0,607}
+\newcommand{\EnIyiHyediDisk}{0,582}
+\newcommand{\EtsHondortDisk}{0,460}
+\newcommand{\EnIyiHondortDisk}{0,413}
+\newcommand{\EtsHotuzDisk}{0,262}
+\newcommand{\EnIyiHotuzDisk}{0,257}

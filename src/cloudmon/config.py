@@ -109,6 +109,10 @@ POOLS = {"metrik": ["metrik", "kapasite", "takvim"],
          "metrik_log": ["metrik", "kapasite", "takvim", "log"]}
 N_HPO = 20                        # her kombinasyon için aynı arama bütçesi
 TREE_H_PER_ORIGIN = 15            # ağaç modelleri: her başlangıç için örneklenen ufuk sayısı
+# Yapısal takvim girdileri (k'ya sayılmaz; "ufuk" gibi): başlangıç ve HEDEF gününün
+# haftanın günü (one-hot) + resmî tatil. Hedef oran (U[d+h]−U[d])/h iki günün haftalık
+# konumuna bağlıdır; ilk koşuda (v1) yalnız d'nin takvimi vardı → ETS'nin gerisinde kalındı.
+HEDEF_TAKVIM = True
 # Eğitim içi zaman serisi CV: doğrulama blokları (başlangıç günleri); eğitim kısmı
 # hedef günü bloğun başından önce biten satırlardır (arındırma).
 INNER_FOLDS = [("2025-07-20", "2025-09-02"), ("2025-09-03", "2025-10-17"),
