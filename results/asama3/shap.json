@@ -1,0 +1,1781 @@
+{
+ "vcpu": {
+  "metrik": {
+   "kaynak": "vcpu",
+   "havuz": "metrik",
+   "n_baslangic": 350,
+   "ufuklar": {
+    "1": {
+     "grup_payi": {
+      "kapasite": 0.02,
+      "metrik": 0.5884,
+      "takvim": 0.0127,
+      "takvim_yapisal": 0.3789
+     },
+     "ilk10": [
+      {
+       "ozellik": "m_vcpu_used_max__deger",
+       "ort_mutlak_shap": 117.30768924033323,
+       "grup": "metrik",
+       "secilme_orani": 0.8428571428571429
+      },
+      {
+       "ozellik": "m_vcpu_used_max__egim7",
+       "ort_mutlak_shap": 81.00146276838593,
+       "grup": "metrik",
+       "secilme_orani": 0.9514285714285714
+      },
+      {
+       "ozellik": "bas_hg_4",
+       "ort_mutlak_shap": 74.57493502808425,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_5",
+       "ort_mutlak_shap": 74.57493502808425,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_vcpu_usage_percent_max__deger",
+       "ort_mutlak_shap": 70.45914558623458,
+       "grup": "metrik",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_api_requests_per_hour_max__deger",
+       "ort_mutlak_shap": 66.30066579139465,
+       "grup": "metrik",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_tatil",
+       "ort_mutlak_shap": 58.201116730891364,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_6",
+       "ort_mutlak_shap": 50.23507518163992,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_0",
+       "ort_mutlak_shap": 50.23507518163992,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_in_mbps_max__deger",
+       "ort_mutlak_shap": 39.28958732335645,
+       "grup": "metrik",
+       "secilme_orani": 0.5885714285714285
+      }
+     ]
+    },
+    "7": {
+     "grup_payi": {
+      "kapasite": 0.0179,
+      "metrik": 0.7163,
+      "takvim": 0.0216,
+      "takvim_yapisal": 0.2441
+     },
+     "ilk10": [
+      {
+       "ozellik": "m_vcpu_used_max__deger",
+       "ort_mutlak_shap": 29.072357837958428,
+       "grup": "metrik",
+       "secilme_orani": 0.8428571428571429
+      },
+      {
+       "ozellik": "m_vcpu_usage_percent_max__deger",
+       "ort_mutlak_shap": 15.601812592292408,
+       "grup": "metrik",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_memory_usage_percent_max__deger",
+       "ort_mutlak_shap": 7.948509903952325,
+       "grup": "metrik",
+       "secilme_orani": 0.8714285714285714
+      },
+      {
+       "ozellik": "hdf_tatil",
+       "ort_mutlak_shap": 7.097175845837476,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_5",
+       "ort_mutlak_shap": 5.236628367415349,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_5",
+       "ort_mutlak_shap": 5.236628367415349,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_vcpu_used_mean__deger",
+       "ort_mutlak_shap": 4.599663559507686,
+       "grup": "metrik",
+       "secilme_orani": 0.15714285714285714
+      },
+      {
+       "ozellik": "m_vcpu_used_max__gecikme28",
+       "ort_mutlak_shap": 4.357876573423913,
+       "grup": "metrik",
+       "secilme_orani": 0.38285714285714284
+      },
+      {
+       "ozellik": "m_api_requests_per_hour_mean__gecikme7",
+       "ort_mutlak_shap": 4.35756454868811,
+       "grup": "metrik",
+       "secilme_orani": 0.8114285714285714
+      },
+      {
+       "ozellik": "m_vm_count_max__deger",
+       "ort_mutlak_shap": 3.961614064096967,
+       "grup": "metrik",
+       "secilme_orani": 0.6714285714285714
+      }
+     ]
+    },
+    "30": {
+     "grup_payi": {
+      "kapasite": 0.0276,
+      "metrik": 0.6433,
+      "takvim": 0.0136,
+      "takvim_yapisal": 0.3155
+     },
+     "ilk10": [
+      {
+       "ozellik": "m_vcpu_used_max__deger",
+       "ort_mutlak_shap": 6.822193980258131,
+       "grup": "metrik",
+       "secilme_orani": 0.8428571428571429
+      },
+      {
+       "ozellik": "m_vcpu_used_max__egim7",
+       "ort_mutlak_shap": 4.324893770599946,
+       "grup": "metrik",
+       "secilme_orani": 0.9514285714285714
+      },
+      {
+       "ozellik": "m_vcpu_usage_percent_max__deger",
+       "ort_mutlak_shap": 2.5681227370498623,
+       "grup": "metrik",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_5",
+       "ort_mutlak_shap": 2.3765516481990123,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_3",
+       "ort_mutlak_shap": 2.3765516481990123,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_vm_count_max__deger",
+       "ort_mutlak_shap": 2.2934573446736657,
+       "grup": "metrik",
+       "secilme_orani": 0.6714285714285714
+      },
+      {
+       "ozellik": "m_memory_usage_percent_max__deger",
+       "ort_mutlak_shap": 2.2493416314723214,
+       "grup": "metrik",
+       "secilme_orani": 0.8714285714285714
+      },
+      {
+       "ozellik": "m_api_requests_per_hour_max__deger",
+       "ort_mutlak_shap": 2.0412187463055838,
+       "grup": "metrik",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_6",
+       "ort_mutlak_shap": 1.9927066810574543,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_4",
+       "ort_mutlak_shap": 1.9927066810574543,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      }
+     ]
+    },
+    "90": {
+     "grup_payi": {
+      "kapasite": 0.0203,
+      "metrik": 0.6432,
+      "takvim": 0.0128,
+      "takvim_yapisal": 0.3238
+     },
+     "ilk10": [
+      {
+       "ozellik": "m_vcpu_used_max__deger",
+       "ort_mutlak_shap": 2.430708794848527,
+       "grup": "metrik",
+       "secilme_orani": 0.8428571428571429
+      },
+      {
+       "ozellik": "hdf_hg_6",
+       "ort_mutlak_shap": 0.9772372669664436,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_0",
+       "ort_mutlak_shap": 0.9772372669664436,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_vcpu_usage_percent_max__deger",
+       "ort_mutlak_shap": 0.9340926842764671,
+       "grup": "metrik",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_vm_count_max__deger",
+       "ort_mutlak_shap": 0.6942111678494802,
+       "grup": "metrik",
+       "secilme_orani": 0.6714285714285714
+      },
+      {
+       "ozellik": "bas_hg_5",
+       "ort_mutlak_shap": 0.6797786207923552,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_4",
+       "ort_mutlak_shap": 0.6797786207923552,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_tatil",
+       "ort_mutlak_shap": 0.5308124161853102,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_api_requests_per_hour_max__deger",
+       "ort_mutlak_shap": 0.4722517107112936,
+       "grup": "metrik",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__egim7",
+       "ort_mutlak_shap": 0.4243229336592231,
+       "grup": "metrik",
+       "secilme_orani": 0.44
+      }
+     ]
+    }
+   },
+   "secilme": {
+    "farkli_ozellik": 79,
+    "her_zaman_secilen": 4,
+    "yarisindan_fazla": 20,
+    "log_ozellik_secilme_payi": 0.0
+   }
+  },
+  "metrik_log": {
+   "kaynak": "vcpu",
+   "havuz": "metrik_log",
+   "n_baslangic": 350,
+   "ufuklar": {
+    "1": {
+     "grup_payi": {
+      "kapasite": 0.0182,
+      "log": 0.0797,
+      "metrik": 0.5623,
+      "takvim": 0.012,
+      "takvim_yapisal": 0.3279
+     },
+     "ilk10": [
+      {
+       "ozellik": "m_vcpu_used_max__deger",
+       "ort_mutlak_shap": 138.20708900140957,
+       "grup": "metrik",
+       "secilme_orani": 0.8428571428571429
+      },
+      {
+       "ozellik": "hdf_hg_5",
+       "ort_mutlak_shap": 76.85553896577525,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_4",
+       "ort_mutlak_shap": 76.85553896577525,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_vcpu_usage_percent_max__deger",
+       "ort_mutlak_shap": 62.3944123891628,
+       "grup": "metrik",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_api_requests_per_hour_max__deger",
+       "ort_mutlak_shap": 61.03463250813274,
+       "grup": "metrik",
+       "secilme_orani": 0.7257142857142858
+      },
+      {
+       "ozellik": "hdf_tatil",
+       "ort_mutlak_shap": 55.971775243569574,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_in_mbps_max__deger",
+       "ort_mutlak_shap": 49.48773668266231,
+       "grup": "metrik",
+       "secilme_orani": 0.5885714285714285
+      },
+      {
+       "ozellik": "hdf_hg_0",
+       "ort_mutlak_shap": 47.447578824374474,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_6",
+       "ort_mutlak_shap": 47.447578824374474,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__egim7",
+       "ort_mutlak_shap": 42.92626088546446,
+       "grup": "metrik",
+       "secilme_orani": 0.9
+      }
+     ]
+    },
+    "7": {
+     "grup_payi": {
+      "kapasite": 0.0279,
+      "log": 0.1357,
+      "metrik": 0.6443,
+      "takvim": 0.0374,
+      "takvim_yapisal": 0.1547
+     },
+     "ilk10": [
+      {
+       "ozellik": "m_vcpu_used_max__deger",
+       "ort_mutlak_shap": 27.166352218993858,
+       "grup": "metrik",
+       "secilme_orani": 0.8428571428571429
+      },
+      {
+       "ozellik": "m_vcpu_usage_percent_max__deger",
+       "ort_mutlak_shap": 13.250827907753438,
+       "grup": "metrik",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_vcpu_used_max__gecikme28",
+       "ort_mutlak_shap": 7.0223234677761255,
+       "grup": "metrik",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_tatil",
+       "ort_mutlak_shap": 6.7877360486965825,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_memory_usage_percent_max__gecikme7",
+       "ort_mutlak_shap": 5.016368614760715,
+       "grup": "metrik",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "t_haftanin_gunu",
+       "ort_mutlak_shap": 4.496026576058672,
+       "grup": "takvim",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_api_requests_per_hour_mean__gecikme14",
+       "ort_mutlak_shap": 4.0766530202542,
+       "grup": "metrik",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "c_vcpu__esige_pay",
+       "ort_mutlak_shap": 3.9742306260861344,
+       "grup": "kapasite",
+       "secilme_orani": 0.30857142857142855
+      },
+      {
+       "ozellik": "m_network_in_mbps_max__deger",
+       "ort_mutlak_shap": 3.9304696097328438,
+       "grup": "metrik",
+       "secilme_orani": 0.5885714285714285
+      },
+      {
+       "ozellik": "m_memory_usage_percent_max__gecikme14",
+       "ort_mutlak_shap": 3.8833851239043984,
+       "grup": "metrik",
+       "secilme_orani": 0.9885714285714285
+      }
+     ]
+    },
+    "30": {
+     "grup_payi": {
+      "kapasite": 0.0226,
+      "log": 0.1028,
+      "metrik": 0.5874,
+      "takvim": 0.0218,
+      "takvim_yapisal": 0.2654
+     },
+     "ilk10": [
+      {
+       "ozellik": "m_vcpu_used_max__deger",
+       "ort_mutlak_shap": 6.784929875059427,
+       "grup": "metrik",
+       "secilme_orani": 0.8428571428571429
+      },
+      {
+       "ozellik": "hdf_hg_5",
+       "ort_mutlak_shap": 2.4218327492455693,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_3",
+       "ort_mutlak_shap": 2.4218327492455693,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_4",
+       "ort_mutlak_shap": 2.227554296375875,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_6",
+       "ort_mutlak_shap": 2.227554296375875,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_vcpu_usage_percent_max__deger",
+       "ort_mutlak_shap": 2.093558288019112,
+       "grup": "metrik",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_in_mbps_max__gecikme7",
+       "ort_mutlak_shap": 1.8589095054085774,
+       "grup": "metrik",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_api_requests_per_hour_mean__ort7",
+       "ort_mutlak_shap": 1.8319106818451854,
+       "grup": "metrik",
+       "secilme_orani": 0.7285714285714285
+      },
+      {
+       "ozellik": "hdf_tatil",
+       "ort_mutlak_shap": 1.7370600896805977,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_in_mbps_max__deger",
+       "ort_mutlak_shap": 1.6203346840859418,
+       "grup": "metrik",
+       "secilme_orani": 0.5885714285714285
+      }
+     ]
+    },
+    "90": {
+     "grup_payi": {
+      "kapasite": 0.0223,
+      "log": 0.1175,
+      "metrik": 0.5821,
+      "takvim": 0.0173,
+      "takvim_yapisal": 0.2608
+     },
+     "ilk10": [
+      {
+       "ozellik": "m_vcpu_used_max__deger",
+       "ort_mutlak_shap": 2.1452450228871753,
+       "grup": "metrik",
+       "secilme_orani": 0.8428571428571429
+      },
+      {
+       "ozellik": "m_vcpu_usage_percent_max__deger",
+       "ort_mutlak_shap": 0.8843789276558209,
+       "grup": "metrik",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_0",
+       "ort_mutlak_shap": 0.8716027576956514,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_6",
+       "ort_mutlak_shap": 0.8716027576956514,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_5",
+       "ort_mutlak_shap": 0.5725651710035979,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_4",
+       "ort_mutlak_shap": 0.5725651710035979,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_tatil",
+       "ort_mutlak_shap": 0.5088660338178246,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_6",
+       "ort_mutlak_shap": 0.4769929303128941,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_5",
+       "ort_mutlak_shap": 0.4769929303128941,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_vm_count_max__gecikme28",
+       "ort_mutlak_shap": 0.47301245131279673,
+       "grup": "metrik",
+       "secilme_orani": 0.36
+      }
+     ]
+    }
+   },
+   "secilme": {
+    "farkli_ozellik": 169,
+    "her_zaman_secilen": 8,
+    "yarisindan_fazla": 39,
+    "log_ozellik_secilme_payi": 0.3036
+   }
+  },
+  "secilen_havuz": "metrik"
+ },
+ "memory": {
+  "metrik": {
+   "kaynak": "memory",
+   "havuz": "metrik",
+   "n_baslangic": 350,
+   "ufuklar": {
+    "1": {
+     "grup_payi": {
+      "kapasite": 0.0101,
+      "metrik": 0.5049,
+      "takvim": 0.0074,
+      "takvim_yapisal": 0.4775
+     },
+     "ilk10": [
+      {
+       "ozellik": "hdf_hg_5",
+       "ort_mutlak_shap": 164.1887928933031,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_4",
+       "ort_mutlak_shap": 164.1887928933031,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_6",
+       "ort_mutlak_shap": 132.29711852092305,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_0",
+       "ort_mutlak_shap": 132.29711852092305,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_tatil",
+       "ort_mutlak_shap": 101.42888019547064,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_in_mbps_max__deger",
+       "ort_mutlak_shap": 90.18341607673015,
+       "grup": "metrik",
+       "secilme_orani": 0.56
+      },
+      {
+       "ozellik": "bas_tatil",
+       "ort_mutlak_shap": 64.67276991369016,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__gecikme28",
+       "ort_mutlak_shap": 62.25337575869072,
+       "grup": "metrik",
+       "secilme_orani": 0.5171428571428571
+      },
+      {
+       "ozellik": "m_vcpu_usage_percent_max__deger",
+       "ort_mutlak_shap": 59.8230119166152,
+       "grup": "metrik",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_in_mbps_max__egim7",
+       "ort_mutlak_shap": 55.81613032699006,
+       "grup": "metrik",
+       "secilme_orani": 0.38
+      }
+     ]
+    },
+    "7": {
+     "grup_payi": {
+      "kapasite": 0.0109,
+      "metrik": 0.7204,
+      "takvim": 0.0165,
+      "takvim_yapisal": 0.2522
+     },
+     "ilk10": [
+      {
+       "ozellik": "hdf_tatil",
+       "ort_mutlak_shap": 13.685317190309512,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_tatil",
+       "ort_mutlak_shap": 10.578213341963895,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_in_mbps_max__deger",
+       "ort_mutlak_shap": 9.829505006982775,
+       "grup": "metrik",
+       "secilme_orani": 0.56
+      },
+      {
+       "ozellik": "m_vcpu_usage_percent_max__deger",
+       "ort_mutlak_shap": 5.602530932665085,
+       "grup": "metrik",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme14",
+       "ort_mutlak_shap": 5.25160388605903,
+       "grup": "metrik",
+       "secilme_orani": 0.4742857142857143
+      },
+      {
+       "ozellik": "m_api_requests_per_hour_mean__ort30",
+       "ort_mutlak_shap": 5.168848553243506,
+       "grup": "metrik",
+       "secilme_orani": 0.4942857142857143
+      },
+      {
+       "ozellik": "m_api_requests_per_hour_max__deger",
+       "ort_mutlak_shap": 5.154708048298235,
+       "grup": "metrik",
+       "secilme_orani": 0.5057142857142857
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__gecikme14",
+       "ort_mutlak_shap": 4.933285964519339,
+       "grup": "metrik",
+       "secilme_orani": 0.5342857142857143
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__ort7",
+       "ort_mutlak_shap": 4.749221917569327,
+       "grup": "metrik",
+       "secilme_orani": 0.24857142857142858
+      },
+      {
+       "ozellik": "m_vm_count_mean__std30",
+       "ort_mutlak_shap": 4.629978906714006,
+       "grup": "metrik",
+       "secilme_orani": 0.5028571428571429
+      }
+     ]
+    },
+    "30": {
+     "grup_payi": {
+      "kapasite": 0.0079,
+      "metrik": 0.6122,
+      "takvim": 0.0044,
+      "takvim_yapisal": 0.3755
+     },
+     "ilk10": [
+      {
+       "ozellik": "hdf_hg_6",
+       "ort_mutlak_shap": 5.1828201690786875,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_4",
+       "ort_mutlak_shap": 5.1828201690786875,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_in_mbps_max__deger",
+       "ort_mutlak_shap": 5.151093012280488,
+       "grup": "metrik",
+       "secilme_orani": 0.56
+      },
+      {
+       "ozellik": "bas_hg_3",
+       "ort_mutlak_shap": 5.0998355081185975,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_5",
+       "ort_mutlak_shap": 5.0998355081185975,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_5",
+       "ort_mutlak_shap": 4.518009360865626,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_0",
+       "ort_mutlak_shap": 4.518009360865626,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_tatil",
+       "ort_mutlak_shap": 3.2836421235569975,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_api_requests_per_hour_mean__ort30",
+       "ort_mutlak_shap": 3.043710811211973,
+       "grup": "metrik",
+       "secilme_orani": 0.4942857142857143
+      },
+      {
+       "ozellik": "bas_hg_6",
+       "ort_mutlak_shap": 2.9373885487402873,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      }
+     ]
+    },
+    "90": {
+     "grup_payi": {
+      "kapasite": 0.0707,
+      "metrik": 0.7236,
+      "takvim": 0.0064,
+      "takvim_yapisal": 0.1993
+     },
+     "ilk10": [
+      {
+       "ozellik": "c_disk__kapasite",
+       "ort_mutlak_shap": 3.4445647100848205,
+       "grup": "kapasite",
+       "secilme_orani": 0.3057142857142857
+      },
+      {
+       "ozellik": "m_network_in_mbps_max__std30",
+       "ort_mutlak_shap": 2.8899145317818458,
+       "grup": "metrik",
+       "secilme_orani": 0.32
+      },
+      {
+       "ozellik": "m_network_in_mbps_mean__std30",
+       "ort_mutlak_shap": 2.827993723576661,
+       "grup": "metrik",
+       "secilme_orani": 0.4714285714285714
+      },
+      {
+       "ozellik": "m_vm_count_max__gecikme1",
+       "ort_mutlak_shap": 2.628785224685035,
+       "grup": "metrik",
+       "secilme_orani": 0.5257142857142857
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__ort30",
+       "ort_mutlak_shap": 2.2135812634532783,
+       "grup": "metrik",
+       "secilme_orani": 0.4257142857142857
+      },
+      {
+       "ozellik": "bas_hg_0",
+       "ort_mutlak_shap": 1.9124637561656719,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_6",
+       "ort_mutlak_shap": 1.9124637561656719,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_vcpu_used_mean__std30",
+       "ort_mutlak_shap": 1.6071109286685406,
+       "grup": "metrik",
+       "secilme_orani": 0.5428571428571428
+      },
+      {
+       "ozellik": "bas_hg_5",
+       "ort_mutlak_shap": 1.5972129489156435,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_4",
+       "ort_mutlak_shap": 1.5972129489156435,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      }
+     ]
+    }
+   },
+   "secilme": {
+    "farkli_ozellik": 125,
+    "her_zaman_secilen": 1,
+    "yarisindan_fazla": 11,
+    "log_ozellik_secilme_payi": 0.0
+   }
+  },
+  "metrik_log": {
+   "kaynak": "memory",
+   "havuz": "metrik_log",
+   "n_baslangic": 350,
+   "ufuklar": {
+    "1": {
+     "grup_payi": {
+      "kapasite": 0.0129,
+      "log": 0.1381,
+      "metrik": 0.4336,
+      "takvim": 0.0052,
+      "takvim_yapisal": 0.4103
+     },
+     "ilk10": [
+      {
+       "ozellik": "bas_hg_4",
+       "ort_mutlak_shap": 138.37246689853635,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_5",
+       "ort_mutlak_shap": 138.37246689853635,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_0",
+       "ort_mutlak_shap": 101.54565402527999,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_6",
+       "ort_mutlak_shap": 101.54565402527999,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_tatil",
+       "ort_mutlak_shap": 85.82258048522553,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_in_mbps_max__deger",
+       "ort_mutlak_shap": 65.63376977104672,
+       "grup": "metrik",
+       "secilme_orani": 0.6028571428571429
+      },
+      {
+       "ozellik": "m_network_in_mbps_max__egim7",
+       "ort_mutlak_shap": 59.66012533463427,
+       "grup": "metrik",
+       "secilme_orani": 0.44285714285714284
+      },
+      {
+       "ozellik": "hdf_hg_6",
+       "ort_mutlak_shap": 57.63895675325709,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_5",
+       "ort_mutlak_shap": 57.63895675325709,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__gecikme28",
+       "ort_mutlak_shap": 51.23689095176183,
+       "grup": "metrik",
+       "secilme_orani": 0.5314285714285715
+      }
+     ]
+    },
+    "7": {
+     "grup_payi": {
+      "kapasite": 0.0171,
+      "log": 0.1999,
+      "metrik": 0.5479,
+      "takvim": 0.0142,
+      "takvim_yapisal": 0.2209
+     },
+     "ilk10": [
+      {
+       "ozellik": "hdf_tatil",
+       "ort_mutlak_shap": 11.913938540516108,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_tatil",
+       "ort_mutlak_shap": 8.804126767595037,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_in_mbps_max__deger",
+       "ort_mutlak_shap": 6.467494439914474,
+       "grup": "metrik",
+       "secilme_orani": 0.6028571428571429
+      },
+      {
+       "ozellik": "m_api_requests_per_hour_mean__gecikme14",
+       "ort_mutlak_shap": 4.894972579033208,
+       "grup": "metrik",
+       "secilme_orani": 0.74
+      },
+      {
+       "ozellik": "m_vcpu_usage_percent_max__deger",
+       "ort_mutlak_shap": 3.624688859983373,
+       "grup": "metrik",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme14",
+       "ort_mutlak_shap": 3.6023988295910665,
+       "grup": "metrik",
+       "secilme_orani": 0.47714285714285715
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__gecikme14",
+       "ort_mutlak_shap": 3.128075087594527,
+       "grup": "metrik",
+       "secilme_orani": 0.5485714285714286
+      },
+      {
+       "ozellik": "m_vm_count_mean__std30",
+       "ort_mutlak_shap": 3.0827439463294066,
+       "grup": "metrik",
+       "secilme_orani": 0.5
+      },
+      {
+       "ozellik": "m_api_requests_per_hour_max__deger",
+       "ort_mutlak_shap": 2.9643591824246744,
+       "grup": "metrik",
+       "secilme_orani": 0.5057142857142857
+      },
+      {
+       "ozellik": "l_sablon6__ort7",
+       "ort_mutlak_shap": 2.8609503869044244,
+       "grup": "log",
+       "secilme_orani": 0.32
+      }
+     ]
+    },
+    "30": {
+     "grup_payi": {
+      "kapasite": 0.0142,
+      "log": 0.1818,
+      "metrik": 0.5173,
+      "takvim": 0.0027,
+      "takvim_yapisal": 0.284
+     },
+     "ilk10": [
+      {
+       "ozellik": "bas_hg_3",
+       "ort_mutlak_shap": 4.221268138614658,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_5",
+       "ort_mutlak_shap": 4.221268138614658,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_6",
+       "ort_mutlak_shap": 4.1044193008983765,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_4",
+       "ort_mutlak_shap": 4.1044193008983765,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_in_mbps_max__deger",
+       "ort_mutlak_shap": 3.7723835008622784,
+       "grup": "metrik",
+       "secilme_orani": 0.6028571428571429
+      },
+      {
+       "ozellik": "hdf_hg_0",
+       "ort_mutlak_shap": 3.246126322617218,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_5",
+       "ort_mutlak_shap": 3.246126322617218,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_tatil",
+       "ort_mutlak_shap": 2.768992979704844,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_in_mbps_max__egim7",
+       "ort_mutlak_shap": 2.3744127352170534,
+       "grup": "metrik",
+       "secilme_orani": 0.44285714285714284
+      },
+      {
+       "ozellik": "m_api_requests_per_hour_mean__ort30",
+       "ort_mutlak_shap": 2.0617039738821035,
+       "grup": "metrik",
+       "secilme_orani": 0.5
+      }
+     ]
+    },
+    "90": {
+     "grup_payi": {
+      "kapasite": 0.0508,
+      "log": 0.2413,
+      "metrik": 0.5284,
+      "takvim": 0.0052,
+      "takvim_yapisal": 0.1743
+     },
+     "ilk10": [
+      {
+       "ozellik": "l_host_api__ort7",
+       "ort_mutlak_shap": 2.5496889604408337,
+       "grup": "log",
+       "secilme_orani": 0.4742857142857143
+      },
+      {
+       "ozellik": "c_disk__kapasite",
+       "ort_mutlak_shap": 2.223845929642934,
+       "grup": "kapasite",
+       "secilme_orani": 0.31142857142857144
+      },
+      {
+       "ozellik": "l_host_api__oran",
+       "ort_mutlak_shap": 1.9757002484109762,
+       "grup": "log",
+       "secilme_orani": 0.4742857142857143
+      },
+      {
+       "ozellik": "m_vm_count_max__gecikme1",
+       "ort_mutlak_shap": 1.92475726334625,
+       "grup": "metrik",
+       "secilme_orani": 0.43142857142857144
+      },
+      {
+       "ozellik": "m_network_in_mbps_mean__std30",
+       "ort_mutlak_shap": 1.6286140774138287,
+       "grup": "metrik",
+       "secilme_orani": 0.4828571428571429
+      },
+      {
+       "ozellik": "hdf_hg_6",
+       "ort_mutlak_shap": 1.6219085959933548,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_0",
+       "ort_mutlak_shap": 1.6219085959933548,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_in_mbps_max__std30",
+       "ort_mutlak_shap": 1.5157932808174823,
+       "grup": "metrik",
+       "secilme_orani": 0.33714285714285713
+      },
+      {
+       "ozellik": "hdf_hg_4",
+       "ort_mutlak_shap": 1.2477257766614633,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_5",
+       "ort_mutlak_shap": 1.2477257766614633,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      }
+     ]
+    }
+   },
+   "secilme": {
+    "farkli_ozellik": 201,
+    "her_zaman_secilen": 1,
+    "yarisindan_fazla": 27,
+    "log_ozellik_secilme_payi": 0.4294857142857143
+   }
+  },
+  "secilen_havuz": "metrik"
+ },
+ "disk": {
+  "metrik": {
+   "kaynak": "disk",
+   "havuz": "metrik",
+   "n_baslangic": 350,
+   "ufuklar": {
+    "1": {
+     "grup_payi": {
+      "kapasite": 0.0082,
+      "metrik": 0.543,
+      "takvim": 0.0043,
+      "takvim_yapisal": 0.4445
+     },
+     "ilk10": [
+      {
+       "ozellik": "hdf_hg_6",
+       "ort_mutlak_shap": 0.10023563527503518,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_5",
+       "ort_mutlak_shap": 0.10023563527503518,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme28",
+       "ort_mutlak_shap": 0.04727379025117803,
+       "grup": "metrik",
+       "secilme_orani": 0.9
+      },
+      {
+       "ozellik": "hdf_hg_0",
+       "ort_mutlak_shap": 0.04507811205783149,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_6",
+       "ort_mutlak_shap": 0.04507811205783149,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme7",
+       "ort_mutlak_shap": 0.04457502391926938,
+       "grup": "metrik",
+       "secilme_orani": 0.9542857142857143
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__gecikme28",
+       "ort_mutlak_shap": 0.03646833203748559,
+       "grup": "metrik",
+       "secilme_orani": 0.6171428571428571
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme14",
+       "ort_mutlak_shap": 0.032275439315902855,
+       "grup": "metrik",
+       "secilme_orani": 0.62
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__gecikme14",
+       "ort_mutlak_shap": 0.029679614303480806,
+       "grup": "metrik",
+       "secilme_orani": 0.7142857142857143
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__std30",
+       "ort_mutlak_shap": 0.02851952473954032,
+       "grup": "metrik",
+       "secilme_orani": 0.9714285714285714
+      }
+     ]
+    },
+    "7": {
+     "grup_payi": {
+      "kapasite": 0.0216,
+      "metrik": 0.9087,
+      "takvim": 0.0211,
+      "takvim_yapisal": 0.0487
+     },
+     "ilk10": [
+      {
+       "ozellik": "m_network_out_mbps_max__std30",
+       "ort_mutlak_shap": 0.02543513918640561,
+       "grup": "metrik",
+       "secilme_orani": 0.9714285714285714
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme14",
+       "ort_mutlak_shap": 0.014761800291678163,
+       "grup": "metrik",
+       "secilme_orani": 0.62
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__gecikme14",
+       "ort_mutlak_shap": 0.013229264525553943,
+       "grup": "metrik",
+       "secilme_orani": 0.7142857142857143
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__std30",
+       "ort_mutlak_shap": 0.008677105353301715,
+       "grup": "metrik",
+       "secilme_orani": 0.6228571428571429
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme28",
+       "ort_mutlak_shap": 0.008408665992879313,
+       "grup": "metrik",
+       "secilme_orani": 0.9
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__ort7",
+       "ort_mutlak_shap": 0.008171568036153312,
+       "grup": "metrik",
+       "secilme_orani": 0.4714285714285714
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme7",
+       "ort_mutlak_shap": 0.007798265706867914,
+       "grup": "metrik",
+       "secilme_orani": 0.9542857142857143
+      },
+      {
+       "ozellik": "m_disk_usage_percent_max__egim30",
+       "ort_mutlak_shap": 0.00774014119646443,
+       "grup": "metrik",
+       "secilme_orani": 0.06571428571428571
+      },
+      {
+       "ozellik": "m_api_requests_per_hour_mean__gecikme14",
+       "ort_mutlak_shap": 0.0073442366187807155,
+       "grup": "metrik",
+       "secilme_orani": 0.26
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__std7",
+       "ort_mutlak_shap": 0.006279549152022799,
+       "grup": "metrik",
+       "secilme_orani": 0.4714285714285714
+      }
+     ]
+    },
+    "30": {
+     "grup_payi": {
+      "kapasite": 0.0125,
+      "metrik": 0.8564,
+      "takvim": 0.0228,
+      "takvim_yapisal": 0.1083
+     },
+     "ilk10": [
+      {
+       "ozellik": "m_network_out_mbps_max__std30",
+       "ort_mutlak_shap": 0.012814097542502085,
+       "grup": "metrik",
+       "secilme_orani": 0.9714285714285714
+      },
+      {
+       "ozellik": "m_disk_usage_percent_max__egim30",
+       "ort_mutlak_shap": 0.010629278550794628,
+       "grup": "metrik",
+       "secilme_orani": 0.06571428571428571
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme28",
+       "ort_mutlak_shap": 0.007126670465541098,
+       "grup": "metrik",
+       "secilme_orani": 0.9
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme7",
+       "ort_mutlak_shap": 0.006574715408749317,
+       "grup": "metrik",
+       "secilme_orani": 0.9542857142857143
+      },
+      {
+       "ozellik": "m_api_requests_per_hour_mean__ort30",
+       "ort_mutlak_shap": 0.005554094700365199,
+       "grup": "metrik",
+       "secilme_orani": 0.5514285714285714
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__std30",
+       "ort_mutlak_shap": 0.0050058675362822,
+       "grup": "metrik",
+       "secilme_orani": 0.6228571428571429
+      },
+      {
+       "ozellik": "m_vcpu_used_mean__std30",
+       "ort_mutlak_shap": 0.0049568284273147165,
+       "grup": "metrik",
+       "secilme_orani": 0.5571428571428572
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__ort30",
+       "ort_mutlak_shap": 0.004938535338976543,
+       "grup": "metrik",
+       "secilme_orani": 0.46
+      },
+      {
+       "ozellik": "m_vm_count_mean__egim90",
+       "ort_mutlak_shap": 0.004790829634488686,
+       "grup": "metrik",
+       "secilme_orani": 0.7628571428571429
+      },
+      {
+       "ozellik": "m_network_in_mbps_mean__std30",
+       "ort_mutlak_shap": 0.004727675392722717,
+       "grup": "metrik",
+       "secilme_orani": 0.5028571428571429
+      }
+     ]
+    },
+    "90": {
+     "grup_payi": {
+      "kapasite": 0.0812,
+      "metrik": 0.8674,
+      "takvim": 0.0227,
+      "takvim_yapisal": 0.0287
+     },
+     "ilk10": [
+      {
+       "ozellik": "c_disk__kapasite",
+       "ort_mutlak_shap": 0.01148943688270894,
+       "grup": "kapasite",
+       "secilme_orani": 0.38571428571428573
+      },
+      {
+       "ozellik": "m_network_in_mbps_mean__std30",
+       "ort_mutlak_shap": 0.007776303203044258,
+       "grup": "metrik",
+       "secilme_orani": 0.5028571428571429
+      },
+      {
+       "ozellik": "m_network_in_mbps_max__std30",
+       "ort_mutlak_shap": 0.007374249040706257,
+       "grup": "metrik",
+       "secilme_orani": 0.47714285714285715
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme7",
+       "ort_mutlak_shap": 0.006883744599372514,
+       "grup": "metrik",
+       "secilme_orani": 0.9542857142857143
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__ort30",
+       "ort_mutlak_shap": 0.006800216249783232,
+       "grup": "metrik",
+       "secilme_orani": 0.46
+      },
+      {
+       "ozellik": "m_api_requests_per_hour_mean__ort30",
+       "ort_mutlak_shap": 0.0061356212973233135,
+       "grup": "metrik",
+       "secilme_orani": 0.5514285714285714
+      },
+      {
+       "ozellik": "m_memory_used_gb_mean__ort30",
+       "ort_mutlak_shap": 0.005622901967039684,
+       "grup": "metrik",
+       "secilme_orani": 0.2
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme28",
+       "ort_mutlak_shap": 0.005580311695525656,
+       "grup": "metrik",
+       "secilme_orani": 0.9
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme14",
+       "ort_mutlak_shap": 0.005508023047291512,
+       "grup": "metrik",
+       "secilme_orani": 0.62
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__gecikme14",
+       "ort_mutlak_shap": 0.004864329800162369,
+       "grup": "metrik",
+       "secilme_orani": 0.7142857142857143
+      }
+     ]
+    }
+   },
+   "secilme": {
+    "farkli_ozellik": 168,
+    "her_zaman_secilen": 0,
+    "yarisindan_fazla": 13,
+    "log_ozellik_secilme_payi": 0.0
+   }
+  },
+  "metrik_log": {
+   "kaynak": "disk",
+   "havuz": "metrik_log",
+   "n_baslangic": 350,
+   "ufuklar": {
+    "1": {
+     "grup_payi": {
+      "kapasite": 0.0069,
+      "log": 0.1067,
+      "metrik": 0.3811,
+      "takvim": 0.0032,
+      "takvim_yapisal": 0.502
+     },
+     "ilk10": [
+      {
+       "ozellik": "bas_hg_5",
+       "ort_mutlak_shap": 0.10262529128761815,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_6",
+       "ort_mutlak_shap": 0.10262529128761815,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_0",
+       "ort_mutlak_shap": 0.046774845349119576,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "bas_hg_6",
+       "ort_mutlak_shap": 0.046774845349119576,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme28",
+       "ort_mutlak_shap": 0.035138903051680735,
+       "grup": "metrik",
+       "secilme_orani": 0.62
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme14",
+       "ort_mutlak_shap": 0.03203545509322612,
+       "grup": "metrik",
+       "secilme_orani": 0.5685714285714286
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__std30",
+       "ort_mutlak_shap": 0.02809808576125375,
+       "grup": "metrik",
+       "secilme_orani": 0.92
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__gecikme14",
+       "ort_mutlak_shap": 0.026658867654846763,
+       "grup": "metrik",
+       "secilme_orani": 0.5742857142857143
+      },
+      {
+       "ozellik": "bas_hg_3",
+       "ort_mutlak_shap": 0.022651482108302607,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      },
+      {
+       "ozellik": "hdf_hg_4",
+       "ort_mutlak_shap": 0.022651482108302607,
+       "grup": "takvim_yapisal",
+       "secilme_orani": 1.0
+      }
+     ]
+    },
+    "7": {
+     "grup_payi": {
+      "kapasite": 0.0151,
+      "log": 0.3271,
+      "metrik": 0.6,
+      "takvim": 0.0167,
+      "takvim_yapisal": 0.041
+     },
+     "ilk10": [
+      {
+       "ozellik": "m_network_out_mbps_max__std30",
+       "ort_mutlak_shap": 0.02395347252350186,
+       "grup": "metrik",
+       "secilme_orani": 0.92
+      },
+      {
+       "ozellik": "l_sablon22__ort7",
+       "ort_mutlak_shap": 0.01480420426882897,
+       "grup": "log",
+       "secilme_orani": 0.7685714285714286
+      },
+      {
+       "ozellik": "l_sablon6__ort7",
+       "ort_mutlak_shap": 0.012907748818089735,
+       "grup": "log",
+       "secilme_orani": 0.5514285714285714
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme14",
+       "ort_mutlak_shap": 0.012886290539996936,
+       "grup": "metrik",
+       "secilme_orani": 0.5685714285714286
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__gecikme14",
+       "ort_mutlak_shap": 0.01091893591992371,
+       "grup": "metrik",
+       "secilme_orani": 0.5742857142857143
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__std7",
+       "ort_mutlak_shap": 0.008660729569487031,
+       "grup": "metrik",
+       "secilme_orani": 0.6114285714285714
+      },
+      {
+       "ozellik": "m_api_requests_per_hour_mean__gecikme14",
+       "ort_mutlak_shap": 0.007332431041048771,
+       "grup": "metrik",
+       "secilme_orani": 0.2857142857142857
+      },
+      {
+       "ozellik": "l_sablon54__ort7",
+       "ort_mutlak_shap": 0.006793868476441626,
+       "grup": "log",
+       "secilme_orani": 0.29714285714285715
+      },
+      {
+       "ozellik": "l_sablon27__ort7",
+       "ort_mutlak_shap": 0.006508611386559343,
+       "grup": "log",
+       "secilme_orani": 0.26857142857142857
+      },
+      {
+       "ozellik": "l_sablon38__ort7",
+       "ort_mutlak_shap": 0.006389061209022973,
+       "grup": "log",
+       "secilme_orani": 0.8057142857142857
+      }
+     ]
+    },
+    "30": {
+     "grup_payi": {
+      "kapasite": 0.009,
+      "log": 0.2401,
+      "metrik": 0.6143,
+      "takvim": 0.0184,
+      "takvim_yapisal": 0.1182
+     },
+     "ilk10": [
+      {
+       "ozellik": "m_network_out_mbps_max__std30",
+       "ort_mutlak_shap": 0.01223159631333688,
+       "grup": "metrik",
+       "secilme_orani": 0.92
+      },
+      {
+       "ozellik": "l_sablon27__ort7",
+       "ort_mutlak_shap": 0.006653332300727427,
+       "grup": "log",
+       "secilme_orani": 0.26857142857142857
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__gecikme7",
+       "ort_mutlak_shap": 0.005743460896543288,
+       "grup": "metrik",
+       "secilme_orani": 0.58
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__ort30",
+       "ort_mutlak_shap": 0.0056952769702460875,
+       "grup": "metrik",
+       "secilme_orani": 0.44857142857142857
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme28",
+       "ort_mutlak_shap": 0.00554683946835423,
+       "grup": "metrik",
+       "secilme_orani": 0.62
+      },
+      {
+       "ozellik": "m_network_in_mbps_mean__std30",
+       "ort_mutlak_shap": 0.0051567169753502,
+       "grup": "metrik",
+       "secilme_orani": 0.49142857142857144
+      },
+      {
+       "ozellik": "l_sablon22__ort7",
+       "ort_mutlak_shap": 0.005116442798121084,
+       "grup": "log",
+       "secilme_orani": 0.7685714285714286
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme14",
+       "ort_mutlak_shap": 0.004920997400127657,
+       "grup": "metrik",
+       "secilme_orani": 0.5685714285714286
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__gecikme14",
+       "ort_mutlak_shap": 0.004762721939091715,
+       "grup": "metrik",
+       "secilme_orani": 0.5742857142857143
+      },
+      {
+       "ozellik": "l_host_api__ort7",
+       "ort_mutlak_shap": 0.004466209951869342,
+       "grup": "log",
+       "secilme_orani": 0.26571428571428574
+      }
+     ]
+    },
+    "90": {
+     "grup_payi": {
+      "kapasite": 0.0532,
+      "log": 0.1993,
+      "metrik": 0.7007,
+      "takvim": 0.0203,
+      "takvim_yapisal": 0.0266
+     },
+     "ilk10": [
+      {
+       "ozellik": "l_host_api__ort7",
+       "ort_mutlak_shap": 0.011785341458413,
+       "grup": "log",
+       "secilme_orani": 0.26571428571428574
+      },
+      {
+       "ozellik": "m_network_in_mbps_mean__std30",
+       "ort_mutlak_shap": 0.008221869022310313,
+       "grup": "metrik",
+       "secilme_orani": 0.49142857142857144
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__ort30",
+       "ort_mutlak_shap": 0.007877741677517374,
+       "grup": "metrik",
+       "secilme_orani": 0.44857142857142857
+      },
+      {
+       "ozellik": "m_network_in_mbps_max__std30",
+       "ort_mutlak_shap": 0.007326963112529083,
+       "grup": "metrik",
+       "secilme_orani": 0.3514285714285714
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme14",
+       "ort_mutlak_shap": 0.006344620436308799,
+       "grup": "metrik",
+       "secilme_orani": 0.5685714285714286
+      },
+      {
+       "ozellik": "m_memory_used_gb_mean__ort30",
+       "ort_mutlak_shap": 0.006136526484888228,
+       "grup": "metrik",
+       "secilme_orani": 0.17714285714285713
+      },
+      {
+       "ozellik": "c_disk__kapasite",
+       "ort_mutlak_shap": 0.005516002306070799,
+       "grup": "kapasite",
+       "secilme_orani": 0.2
+      },
+      {
+       "ozellik": "m_memory_used_gb_mean__egim90",
+       "ort_mutlak_shap": 0.005356489936244714,
+       "grup": "metrik",
+       "secilme_orani": 0.18
+      },
+      {
+       "ozellik": "m_network_out_mbps_max__gecikme7",
+       "ort_mutlak_shap": 0.005344378735146743,
+       "grup": "metrik",
+       "secilme_orani": 0.58
+      },
+      {
+       "ozellik": "m_network_out_mbps_mean__gecikme28",
+       "ort_mutlak_shap": 0.0048514024895736,
+       "grup": "metrik",
+       "secilme_orani": 0.62
+      }
+     ]
+    }
+   },
+   "secilme": {
+    "farkli_ozellik": 235,
+    "her_zaman_secilen": 0,
+    "yarisindan_fazla": 12,
+    "log_ozellik_secilme_payi": 0.33908571428571427
+   }
+  },
+  "secilen_havuz": "metrik_log"
+ }
+}

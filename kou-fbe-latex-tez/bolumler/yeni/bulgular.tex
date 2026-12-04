@@ -204,7 +204,7 @@ Bu nedenle en iyi modelin doğrulama hatası iyimser bir tahmindir ve ETS ile ay
 Özellik kullanan modeller ise yalnızca eğitim döneminin sonuna kadarki veriyle bir kez eğitilmiş ve doğrulama boyunca güncellenmemiştir.
 Modeller kendi özellikleri aracılığıyla son düzeyleri görmekle birlikte, doğrulama dönemindeki kapasite genişletmesinin ardından değişen büyüme hızına parametre düzeyinde uyum sağlayamamaktadır.
 vCPU'da kalan farkın orta ufuklarda toplanması bu açıklamayla uyumludur, ancak bu bir varsayımdır.
-Bu fark, modellerin her başlangıçta o güne kadarki bütün veriyle yeniden eğitileceği Aşama 3'teki kayan başlangıçlı geriye dönük testte ortadan kalkacak ve varsayım orada sınanacaktır.
+Bu varsayım, modellerin her başlangıçta o güne kadarki bütün veriyle yeniden eğitildiği kayan başlangıçlı geriye dönük testte sınanmış ve desteklenmemiştir (\autoref{sec:b-ttt-mase}).
 
 \subsection{İlk Koşunun Bulgusu ve Hedef Günün Takvim Bilgisi}
 \label{sec:b-takvim}
@@ -267,7 +267,7 @@ vCPU ve bellekte çapraz doğrulama, doğrulama dönemindeki başarı sıralamas
 Diskte ise öngörmemektedir.
 Bunun olası nedeni, disk kullanımının eğitim döneminin büyük bölümünde neredeyse düz bir çizgiyle artması, doğrulama döneminde ise genişletme sonrasında farklı bir hızla büyümesidir.
 
-\section{Ara Değerlendirme}
+\section{Özellik ve Model Seçiminin Ara Değerlendirmesi}
 \label{sec:b-ara}
 
 Özellik ve model seçimi aşamasının bulguları şöyle özetlenebilir:
@@ -278,3 +278,5 @@ Bunun olası nedeni, disk kullanımının eğitim döneminin büyük bölümünd
     \item Hedef günün takvim bilgisinin modele verilmesi, haftalık döngünün belirgin olduğu vCPU ve bellekte hatayı büyük ölçüde azaltmıştır. Bu girdilerle en iyi model bellek ve diskte ETS ile aynı düzeye gelmiş, vCPU'da 7 ve 14 günlük ufuklarda ETS'nin gerisinde kalmıştır.
     \item Log özellikleri sıkça seçilmesine rağmen vCPU ve bellekte en iyi sonuçlar yalnız metrik havuzuyla alınmış, diskte iki havuz arasındaki fark çok küçük kalmıştır.
 \end{enumerate}
+
+\input{bolumler/yeni/bulgular_ttt.tex}

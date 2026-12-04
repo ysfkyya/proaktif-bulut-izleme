@@ -118,3 +118,20 @@ HEDEF_TAKVIM = True
 INNER_FOLDS = [("2025-07-20", "2025-09-02"), ("2025-09-03", "2025-10-17"),
                ("2025-10-18", "2025-12-01")]
 STAGE2_DIR = RESULTS / "asama2"
+
+# --- Aşama 3: eşiğe kalan süre (TTT), kayan başlangıçlı geriye dönük test --------
+# İlk başlangıç: 90 günlük ufuk modelinin ≥ 60 eğitim satırı olan ilk gün
+# (WARMUP_END + 90 gün + ~60 gün). Son başlangıç: veri sonundan bir gün önce.
+BACKTEST_START = "2025-07-15"
+FINAL_FAMILY = "ridge"            # Aşama 2'de önceden belirlenen kuralla seçilen aile
+EXTRA_FAMILIES = ["lasso", "lgbm", "xgb", "catboost"]   # ek tablo (karar: 2026-12-03)
+TREE_REFIT_DAYS = 7               # ağaç modelleri haftada bir yeniden eğitilir
+BASELINES_S3 = ["naif", "dogrusal_trend", "theil_sen", "ets"]
+COEF_HORIZONS = [1, 7, 30, 90]    # SHAP için katsayıların saklandığı ufuklar
+# Aralıklar
+CONF_LEVELS = [0.80, 0.95]
+CONF_MIN_CAL = 30                 # konformal: ufuk başına en az bu kadar geçmiş hata
+BOOT_B = 500                      # trend için blok bootstrap yineleme sayısı
+BOOT_BLOCK = 7                    # blok uzunluğu (gün; haftalık döngü)
+TTT_NO_CROSS = MAX_HORIZON + 1    # 90 gün içinde kesişim öngörülmezse MAE'de kullanılan değer
+STAGE3_DIR = RESULTS / "asama3"

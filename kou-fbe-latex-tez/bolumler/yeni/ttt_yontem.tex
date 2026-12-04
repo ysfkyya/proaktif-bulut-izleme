@@ -1,0 +1,188 @@
+% =====================================================================
+% MALZEME VE YÖNTEM — Eşiğe kalan süre (TTT) tahmini ve değerlendirmesi (Aşama 3)
+% Sayılar uretilen/asama3.tex makrolarından gelir (python -m cloudmon.rapor_asama3).
+% KOÜ TYK: başlık dışında kalın/italik yok, madde listesi yok, denklem atfı "Denklem (x)".
+% =====================================================================
+
+\section{Eşiğe Kalan Süre Tahmini ve Değerlendirme Protokolü}
+\label{sec:ttt-yontem}
+
+Kapasite tahmininin operasyonel çıktısı, her kaynak için ``kullanım bu gidişle kaç gün sonra eşiğe ulaşır?'' sorusunun yanıtıdır.
+Bu yanıt, verinin son gününden ileriye doğru üretilir ve operatöre ya da öneri katmanına iletilir.
+Ancak gelecek henüz gözlenmediği için böyle bir tahminin doğruluğu doğrudan ölçülemez.
+Bu nedenle aynı tahmin yöntemi geçmişteki çok sayıda güne uygulanmış, her gün yalnızca o güne kadar bilinen veri kullanılmış ve tahminler sonradan gerçekleşen değerlerle karşılaştırılmıştır.
+Bu bölümde önce eşiğe kalan sürenin tanımı, ardından tahminin nasıl üretildiği, belirsizliğin nasıl ifade edildiği ve tahminlerin hangi ölçütlerle ve hangi testlerle değerlendirildiği anlatılmaktadır.
+
+\subsection{Eşiğe Kalan Sürenin Tanımı}
+\label{sec:ttt-tanim}
+
+$C_d$, $d$ günündeki kurulu kapasiteyi, $\theta$ ise kaynağın eşiğini (vCPU için yüzde 85, bellek için yüzde 80, disk için yüzde 75; \autoref{sec:donem-esik}) göstersin.
+Eşik düzeyi, başlangıç günündeki kurulu kapasitenin eşik katı olarak tanımlanmıştır,
+\begin{equation}
+    L_d = \theta\, C_d .
+    \label{eq:esik-duzeyi}
+\end{equation}
+Eşik düzeyinin başlangıç gününde sabitlenmesi bilinçli bir tercihtir.
+Kapasite planlamasında sorulan soru, mevcut kapasite artırılmazsa kaynağın ne zaman tükeneceğidir; ileride yapılacak bir genişletme ise tahmin anında bilinmez.
+
+Bir $d$ başlangıç günü için gerçek eşiğe kalan süre, günlük en yüksek kullanılan miktarın eşik düzeyine ilk ulaştığı ya da onu aştığı gün sayısıdır,
+\begin{equation}
+    T_d = \min \left\{ j \in \{1, \ldots, 90\} : U_{d+j} \geq L_d \right\} .
+    \label{eq:gercek-ttt}
+\end{equation}
+Böyle bir gün yoksa gözlem sansürlüdür; yani eşiğe kalan sürenin gözlenen süreden uzun olduğu bilinmekte, değeri ise bilinmemektedir.
+Sansürlü başlangıçlar iki türdür.
+Doksan gün boyunca gözlenip eşiğe ulaşılmayan başlangıçlarda eşiğe kalan sürenin 90 günden uzun olduğu kesindir.
+Verinin sonuna 90 günden az kalan başlangıçlarda ise yalnızca gözlenen süre içinde eşiğe ulaşılmadığı bilinmektedir.
+Başlangıç gününde kullanım zaten eşik düzeyinin üzerindeyse ($U_d \geq L_d$) ``kalan süre'' tanımsızdır; bu başlangıçlar eşiğe kalan süre değerlendirmesinden çıkarılmıştır.
+Ufkun 90 günle sınırlanmasının nedeni, 18 aylık veride daha uzun ufukların hem model eğitimi hem de değerlendirme için yeterli örnek bırakmamasıdır.
+
+Tahmini eşiğe kalan süre, bir yöntemin ürettiği kullanım yolunun eşik düzeyini ilk kestiği gündür,
+\begin{equation}
+    \hat{T}_d = \min \left\{ h \in \{1, \ldots, 90\} : \hat{U}_{d+h} \geq L_d \right\} .
+    \label{eq:tahmin-ttt}
+\end{equation}
+Yol 90 gün içinde eşiği kesmiyorsa yöntem ``90 gün içinde aşım yok'' demektedir.
+Bu durumda ortalama mutlak hata hesabında tahmin \KesisimYok{} gün olarak alınmıştır.
+Bu değer, kaçırılan bir aşımın gerçek hatasını olduğundan küçük gösterir; bu nedenle kaçırma oranı ayrıca raporlanmıştır.
+Denklem~(\ref{eq:tahmin-ttt}) bütün yöntemlere aynı biçimde uygulanır; yöntemler yalnızca kullanım yolunu, yani $\hat{U}_{d+h}$ değerlerini üretme biçimlerinde ayrılır.
+Bu çalışmada eşiğe kalan süre, doğrudan değil, kullanım tahmini üzerinden dolaylı olarak elde edilmektedir.
+Böylece aynı model hem kullanım tahmini hem de eşiğe kalan süre için değerlendirilebilmektedir.
+
+\subsection{Kayan Başlangıçlı Geriye Dönük Test}
+\label{sec:ttt-kayan}
+
+Test döneminde (Nisan--Haziran 2026) bellek ve disk eşiklerine hiç ulaşılmamış, vCPU eşiğine ise yalnızca bir gün ulaşılmıştır (\autoref{tab:esik-asim}).
+Bu nedenle eşiğe kalan süre tahmini yalnızca sabit test döneminde değerlendirilseydi, bellek ve disk için hiçbir sansürsüz gözlem kalmayacaktı.
+Deneylerden önce belirlendiği gibi eşiğe kalan süre, zaman çizgisinin tamamında kayan başlangıçlı bir geriye dönük testle değerlendirilmiştir \parencite{tashman2000}.
+Başlangıç günleri \BacktestBaslangic{} ile \BacktestSon{} arasındaki her gündür.
+İlk başlangıç günü, 90 günlük ufuk modelinin en az yaklaşık 60 eğitim satırına sahip olduğu ilk gün olarak belirlenmiştir.
+
+Her başlangıç gününde model, yalnızca o güne kadar bilinen veriyle baştan kurulmuştur.
+Özellik seçimi (ön eleme ve önem sıralaması) yeniden yapılmış, ardından her ufuk için ayrı bir Ridge modeli \parencite{hoerl1970} eğitilmiştir.
+Eğitimde yalnızca hedefi başlangıç gününde bilinen satırlar kullanılmıştır; $h$ ufkunun modeli için bu, $o + h \leq d$ koşulunu sağlayan $o$ günleridir.
+Model ailesi, aday havuzu, seçim yöntemi, özellik sayısı ve düzenlileştirme katsayısı Aşama 2'nin doğrulama sonuçlarından alınmış ve geriye dönük test boyunca değiştirilmemiştir.
+Ana sonuç, her kaynak için Aşama 2'de seçilen havuzla (vCPU ve bellek için \SecilenHavuzVcpu{}, disk için \SecilenHavuzDisk{}) elde edilmiştir.
+Diğer havuzla kurulan aynı model, S2 sorusunun karşılaştırması için aynı protokolle çalıştırılmıştır.
+Bu düzen, testin her başlangıçta yalnızca geçmiş bilgiyi kullanmasını sağlar ve gerçek kullanımdaki durumu taklit eder.
+
+Taban çizgileri olarak naif tahmin, doğrusal trend, Theil--Sen trendi ve ETS aynı başlangıç günlerinde çalıştırılmıştır (\autoref{sec:taban}).
+Trend yöntemlerinin pencere uzunlukları Aşama 2'de seçilen değerlerde sabit tutulmuş, ETS her başlangıçta o güne kadarki bütün veriyle yeniden kestirilmiştir.
+Mevsimsel naif tahmin, yalnızca geçen haftayı tekrarladığından eşiğe yaklaşan bir artışı hiçbir zaman öngöremez; bu nedenle eşiğe kalan süre karşılaştırmasına alınmamıştır.
+SARIMA ise doğrulamada bellek için naif tahminden de kötü sonuç verdiğinden ve kestirimi uzun sürdüğünden dışarıda bırakılmıştır.
+Diğer dört model ailesi (Lasso, LightGBM, XGBoost, CatBoost) ek karşılaştırma için aynı protokolle çalıştırılmıştır.
+Ağaç tabanlı modellerin her gün yeniden eğitilmesi hesaplama açısından ağır olduğundan bu modeller \AgacYenidenGun{} günde bir yeniden eğitilmiş, aradaki günlerde son model kullanılmıştır.
+Bu modellerin sonuçları S1 sorusunun yanıtını etkilemez; çünkü S1'de değerlendirilecek tek model ailesi deneylerden önce belirlenmiştir.
+
+\subsection{Tahmin Aralıkları}
+\label{sec:ttt-aralik}
+
+Tek bir sayı olarak verilen eşiğe kalan süre, operatöre tahminin ne kadar kesin olduğunu söylemez.
+Bu nedenle her başlangıç için yüzde 80 ve yüzde 95 düzeyinde bir aralık da üretilmiştir.
+Naif tahmin dışındaki bütün yöntemler için ortak bir yöntem olarak konformal tahmin kullanılmıştır \parencite{vovk2005, angelopoulos2023}.
+Konformal tahmin, modelin geçmişte yaptığı gerçek hataların dağılımından aralık üretir ve modelin iç yapısı hakkında bir varsayım gerektirmez.
+$o$ başlangıcında $h$ ufku için yapılmış tahminin hatası,
+\begin{equation}
+    e_{o,h} = U_{o+h} - \hat{U}^{(o)}_{o+h}
+    \label{eq:konformal-hata}
+\end{equation}
+olarak tanımlanmıştır.
+$d$ başlangıç gününde $h$ ufku için yalnızca $o + h \leq d$ koşulunu sağlayan, yani sonucu $d$ gününde bilinen hatalar kullanılmıştır.
+Bu hataların alt ve üst yüzdelikleri tahmine eklenerek alt ve üst kullanım yolları elde edilmiştir.
+Yüzdelikler, sonlu örnek düzeltmesiyle $\lceil (n+1)(1-\alpha/2) \rceil / n$ ve $\lfloor (n+1)\,\alpha/2 \rfloor / n$ sıralarından alınmıştır; burada $n$ hata sayısı, $1-\alpha$ ise aralık düzeyidir.
+Eşiğe kalan süre aralığının alt sınırı üst yolun eşiği ilk kestiği gün, üst sınırı ise alt yolun eşiği ilk kestiği gündür.
+Her ufukta en az \KonformalMin{} geçmiş hata bulunmadıkça aralık üretilmemiştir.
+Bu koşul, aralıkların yaklaşık Kasım 2025'ten itibaren üretilebilmesi anlamına gelir.
+
+Trend yöntemleri için ayrıca, deneylerden önce belirlendiği gibi, hareketli blok bootstrap ile aralık üretilmiştir \parencite{kunsch1989, efron1993}.
+Trend doğrusunun penceredeki artıkları \BootBlok{} günlük bloklar hâlinde yeniden örneklenmiş, her örnekte trend yeniden kestirilmiş ve geleceğe yine blok artıklar eklenmiştir.
+\BootB{} yinelemede elde edilen eşiğe kalan sürelerin yüzdelikleri aralığı vermektedir.
+Blok uzunluğu, kullanımın haftalık döngüsünü koruyacak şekilde seçilmiştir.
+
+Konformal tahminin kapsama güvencesi, hataların değiştirilebilir (exchangeable) olması varsayımına dayanır.
+Zaman serilerinde ve özellikle kapasite değişiklikleri gibi yapısal kırılmaların bulunduğu verilerde bu varsayım yalnızca yaklaşık olarak geçerlidir \parencite{stankeviciute2021, gibbs2021}.
+Bu nedenle aralıkların gerçekte ne ölçüde kapsadığı varsayılmamış, ölçülmüştür.
+
+\subsection{Değerlendirme Ölçütleri}
+\label{sec:ttt-olcut}
+
+Eşiğe kalan süre tahmininin doğruluğu, sansürsüz başlangıçlarda gün cinsinden ortalama mutlak hata (MAE) ve medyan hata ile ölçülmüştür.
+Hatanın işareti operasyonel açıdan önemlidir.
+Tahminin gerçek süreden uzun olması (geç tahmin) operatöre hazırlık için olduğundan fazla zaman varmış gibi gösterir ve tehlikelidir.
+Kısa olması (erken tahmin) ise gereğinden erken bir uyarıya yol açar.
+Bu nedenle geç ve erken tahmin oranları ayrı ayrı raporlanmıştır.
+Kaçırma oranı, eşiğe 90 gün içinde ulaşılan başlangıçlarda yöntemin aşım öngörmediği başlangıçların payıdır.
+Yanlış alarm oranı ise 90 gün boyunca eşiğe ulaşılmayan başlangıçlarda yöntemin aşım öngördüğü başlangıçların payıdır.
+
+Sansürlü gözlemleri de hesaba katan sıralama başarısı için Harrell'in uyum indeksi (C-indeksi) kullanılmıştır \parencite{harrell1982}.
+$T_i$, $i$ başlangıcının gerçek süresini ya da sansürlüyse gözlenen süresini, $\delta_i$ ise gözlemin sansürsüz olup olmadığını göstersin.
+İndeks,
+\begin{equation}
+    C = \frac{\sum_{i,j} \mathbb{1}[T_i < T_j]\, \delta_i \left( \mathbb{1}[\hat{T}_i < \hat{T}_j] + \tfrac{1}{2}\, \mathbb{1}[\hat{T}_i = \hat{T}_j] \right)}
+             {\sum_{i,j} \mathbb{1}[T_i < T_j]\, \delta_i}
+    \label{eq:c-indeks}
+\end{equation}
+biçiminde hesaplanmıştır.
+Denklem~(\ref{eq:c-indeks}), eşiğe daha erken ulaşan başlangıcın daha kısa bir tahminle sıralanma olasılığıdır.
+Değeri 0,5 olan bir yöntem rastgele bir sıralamadan daha iyi değildir, 1 ise kusursuz sıralamaya karşılık gelir.
+
+Aralıkların güvenilirliği kapsama oranıyla ölçülmüştür.
+Sansürsüz bir başlangıç, gerçek süre aralığın içindeyse kapsanmış sayılmıştır.
+Doksan gün boyunca eşiğe ulaşılmayan bir başlangıç ise aralığın üst sınırı ``90 gün içinde yok'' durumunu içeriyorsa kapsanmış sayılmıştır.
+Verinin sonuna yakın, kısmen gözlenen başlangıçlar kapsama hesabına alınmamıştır.
+İyi kalibre edilmiş bir yüzde 80'lik aralığın kapsama oranı 0,80'e yakın olmalıdır.
+
+Bunlara ek olarak kullanım tahmininin kendisi, 1, 7, 30 ve 90 günlük ufuklarda Denklem~(\ref{eq:mase}) ile tanımlanan MASE ölçütüyle değerlendirilmiştir.
+
+Hipotezlerde önceden tanımlanmamış iki ek analiz de yapılmıştır.
+Bu analizler sonuçlar görüldükten sonra, güvenilirliği operatörün bakış açısından göstermek için eklenmiştir ve araştırma sorularının yanıtını değiştirmez.
+Birincisinde hata, gerçek kalan sürenin 1--7, 8--30, 31--60 ve 61--90 gün dilimlerinde ayrı ayrı hesaplanmıştır.
+İkincisinde tahmin bir uyarı gibi ele alınmış ve ``7, 14 ya da 30 gün içinde eşiğe ulaşılacak'' uyarısının isabet oranı (uyarıların ne kadarının doğru çıktığı) ile yakalama oranı (gerçek aşımların ne kadarının önceden uyarıldığı) hesaplanmıştır.
+
+\subsection{Hipotez Testleri}
+\label{sec:ttt-test}
+
+S1 sorusunda, Aşama 2'de seçilen model ile doğrulamada daha iyi sonuç veren trend yöntemi, aynı sansürsüz başlangıçlardaki mutlak hatalarının farkıyla karşılaştırılmıştır.
+Ardışık başlangıç günlerinin hataları birbirine bağımlı olduğundan, farkın ortalaması için hareketli blok bootstrap kullanılmıştır \parencite{kunsch1989}.
+Takvim günleri üzerinde 30 günlük bloklar 2000 kez yeniden örneklenmiş ve farkın ortalamasının yüzde 95'lik tek yönlü üst sınırı hesaplanmıştır.
+Üst sınır sıfırdan küçükse model trendden anlamlı olarak daha doğrudur.
+Üç kaynakta yapılan testlerin p değerleri Holm yöntemiyle düzeltilmiştir \parencite{holm1979}.
+Güvenilirlik ölçütü, deneylerden önce belirlendiği gibi iki koşuldan oluşur.
+Modelin yüzde 80'lik aralığının kapsama oranının 0,80'den sapması trendin bootstrap aralığınınkinden küçük olmalı ve modelin geç tahmin oranı trendinkinden yüksek olmamalıdır.
+İki aralığın aynı başlangıçlar üzerinden karşılaştırılması için kapsama, her iki aralığın da üretilebildiği ortak başlangıçlarda hesaplanmıştır.
+
+S2 sorusunda aynı model ailesinin yalnız metrik ve metrik ile log havuzlarıyla kurulan iki biçimi karşılaştırılmıştır.
+Kullanım tahmininde 1, 7 ve 30 günlük ufuklarda mutlak hata kaybıyla Diebold--Mariano testi \parencite{diebold1995}, küçük örnek düzeltmesiyle \parencite{harvey1997} tek yönlü olarak uygulanmıştır.
+$d_t$, iki biçimin $t$ başlangıcındaki mutlak hataları arasındaki fark olsun.
+Test istatistiği,
+\begin{equation}
+    S = \sqrt{\frac{n + 1 - 2h + h(h-1)/n}{n}} \; \frac{\bar{d}}{\sqrt{\left( \hat{\gamma}_0 + 2 \sum_{k=1}^{h-1} \hat{\gamma}_k \right) / n}}
+    \label{eq:dm}
+\end{equation}
+olarak hesaplanmış ve $n-1$ serbestlik dereceli $t$ dağılımıyla karşılaştırılmıştır; burada $\hat{\gamma}_k$, $d_t$ serisinin $k$ gecikmeli öz kovaryansıdır.
+Eşiğe kalan süredeki fark için S1'dekiyle aynı blok bootstrap kullanılmıştır.
+Her iki testte de üç kaynağın p değerleri Holm yöntemiyle düzeltilmiştir.
+
+\subsection{Operasyonel İleri Tahmin}
+\label{sec:ttt-ileri}
+
+Geriye dönük testte kullanılan yöntem, verinin son günü olan 30.06.2026'dan ileriye doğru bir kez daha uygulanmıştır.
+Her kaynak için tahmini eşiğe kalan süre, konformal aralığı ve aynı yöntemin geriye dönük testteki başarısı birlikte raporlanmıştır.
+Böylece operatöre yalnızca bir tarih değil, o tarihe ne ölçüde güvenilebileceği de iletilmektedir.
+Ana sonuç Ridge modeliyle verilmiştir.
+Karşılaştırma için geriye dönük testteki diğer bütün yöntemler de aynı ayarlarla son günde yeniden eğitilmiş ya da yeniden kestirilmiş ve aynı aralık kuralıyla son gün tahmini üretmiştir.
+Modelin 90 günlük ufkunun ötesinde kalan durumlar için en iyi trend yönteminin doğrusal uzatması ayrıca verilmiştir.
+Bu uzatma doğrulanmış bir tahmin değildir ve kurulu kapasitenin artırılmayacağı varsayımına dayanır; bu nedenle ayrı olarak işaretlenmiştir.
+
+\subsection{Açıklanabilirlik}
+\label{sec:ttt-shap}
+
+Modelin hangi bilgilere dayandığı SHAP değerleriyle incelenmiştir \parencite{lundberg2017}.
+Özelliklerin standartlaştırıldığı doğrusal bir modelde, özellikler bağımsız kabul edildiğinde $j$ özelliğinin SHAP değeri kapalı biçimde,
+\begin{equation}
+    \phi_j = \beta_j\, z_j
+    \label{eq:shap}
+\end{equation}
+olarak yazılabilir; burada $\beta_j$ standartlaştırılmış katsayı, $z_j$ ise özelliğin standartlaştırılmış değeridir.
+Geriye dönük testin her başlangıcında ve 1, 7, 30 ve 90 günlük ufuklarda katsayılar ve standart değerler saklanmış, Denklem~(\ref{eq:shap}) ile hesaplanan değerlerin mutlak ortalaması özellik ve özellik grubu (metrik, log, kapasite, takvim) düzeyinde özetlenmiştir.
+Bu sayede yeniden eğitim yapılmadan, modelin zaman içinde hangi bilgi türüne ne ölçüde dayandığı izlenebilmiştir.

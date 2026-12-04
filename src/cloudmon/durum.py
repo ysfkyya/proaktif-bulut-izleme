@@ -48,9 +48,34 @@ def taban() -> None:
     print(f"Taban çizgileri: {n}/18 tamam; süreç {'ÇALIŞIYOR' if alive else 'çalışmıyor'}")
 
 
+def asama3() -> None:
+    done_dir = C.ROOT / "logs" / "asama3"
+    done = sorted(done_dir.glob("*.done")) if done_dir.exists() else []
+    alive = subprocess.run(["pgrep", "-f", "cloudmon.asama3"], capture_output=True, text=True).stdout.split()
+    if not done and not alive:
+        return
+    from cloudmon.asama3 import chunks, task_list
+    n_main = len(task_list(False, False))
+    n_ek = len(C.RESOURCES) * len(C.EXTRA_FAMILIES) * len(chunks())
+    n_m = sum(1 for d in done if d.stem.split("__")[1] == C.FINAL_FAMILY or d.stem.startswith("taban"))
+    print(f"Aşama 3 tahmin: ana {n_m}/{n_main}, ek {len(done) - n_m}/{n_ek}; "
+          f"süreç {'ÇALIŞIYOR' if alive else 'çalışmıyor'}")
+    if done and alive:
+        first = min(d.stat().st_mtime for d in done)
+        last = max(d.stat().st_mtime for d in done)
+        rate = (last - first) / max(len(done) - 1, 1)
+        kalan = (n_main - n_m) if n_m < n_main else (n_ek - len(done) + n_m)
+        print(f"  tahmini kalan süre: ~{kalan * rate / 60:.0f} dk (son biten: {datetime.fromtimestamp(last):%H:%M})")
+    log = C.ROOT / "logs" / "asama3.log"
+    if log.exists():
+        errs = [ln for ln in log.read_text(encoding="utf-8").splitlines() if "HATA" in ln]
+        print(f"  hata kaydı: {len(errs)}" + ("" if not errs else "\n   " + "\n   ".join(errs[-5:])))
+
+
 def main() -> None:
     asama2()
     taban()
+    asama3()
 
 
 if __name__ == "__main__":
