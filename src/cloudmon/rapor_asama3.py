@@ -1,6 +1,7 @@
 """Aşama 3 sonuçlarının toplanması: tez tabloları, makroları ve şekli.
 
-Girdi : results/asama3/ttt_sonuclar.json, ttt_baslangic_<kaynak>.csv, ileri_tahmin.json, shap.json
+Girdi : results/asama3/ttt_sonuclar.json, ttt_baslangic_<kaynak>.csv, ileri_tahmin.json, shap.json,
+        sagkalim.json (python -m cloudmon.sagkalim)
 Çıktı : kou-fbe-latex-tez/uretilen/asama3.tex (makrolar) + tablo_asama3_*.tex,
         results/figures/asama3_ttt_zaman.png (tez resimler/ klasörüne de kopyalanır)
 Biçim (KOÜ TYK): tablolarda kalın/italik yok, ondalık virgül, açıklamalar tez metninde.
@@ -26,6 +27,7 @@ S3 = C.STAGE3_DIR
 RN = {"vcpu": "Vcpu", "memory": "Bellek", "disk": "Disk"}
 HDR = "% OTOMATİK ÜRETİLDİ (python -m cloudmon.rapor_asama3) — elle düzenlemeyin.\n"
 NC = C.TTT_NO_CROSS
+SURV_AD = {"cox": "Cox", "rsf": "RSF"}
 
 
 def yontem_ad(k: str) -> str:
@@ -202,6 +204,39 @@ def tables(S: dict, I: dict, SH: dict) -> None:
     write("ek", rows_multirow(blocks) if blocks else "\\multicolumn{8}{c}{Henüz hesaplanmadı} \\\\\n")
 
 
+def sagkalim_tablo(S: dict, G: dict) -> None:
+    """Doğrudan TTT modelleri (Cox, RSF) ile dolaylı ana modelin aynı başlangıçlardaki ölçütleri."""
+    blocks = {}
+    for r in C.RESOURCES:
+        e = S["kaynaklar"][r]["yontemler"][order(S["kaynaklar"][r])[0]]
+        rows = [(yontem_ad(order(S["kaynaklar"][r])[0]), "--", e, e["aralik"]["konformal_80"])]
+        for kind in C.SURV_MODELS:
+            g = G[r][kind]
+            rows.append((SURV_AD[kind], f2(g["yapilandirma"]["c_dogrulama"]), g, g["aralik"]["sagkalim_80"]))
+        blocks[r] = [f"{ad} & {cd} & {f1(x['ttt']['mae_gun'])} & {yuzde(x['ttt']['gec_orani'])} & "
+                     f"{yuzde(x['ttt']['kacirma_orani'])} & {yuzde(x['ttt']['yanlis_alarm_orani'])} & "
+                     f"{f2(x['ttt']['c_index'])} & {f2(a['kapsama'])}" for ad, cd, x, a in rows]
+    write("sagkalim", rows_multirow(blocks))
+
+
+def sagkalim_makro(G: dict) -> dict:
+    m = {"SagkalimMinOlay": str(C.SURV_MIN_EVENTS), "SagkalimAday": str(C.N_HPO)}
+    for r in C.RESOURCES:
+        for kind, K in (("cox", "Cox"), ("rsf", "Rsf")):
+            g, R = G[r][kind], RN[r]
+            t, u = g["ttt"], g["ek_analiz"]["uyari"]["30"]
+            m.update({f"{K}Mae{R}": f1(t["mae_gun"]), f"{K}Yanlis{R}": yuzde(t["yanlis_alarm_orani"]),
+                      f"{K}C{R}": f2(t["c_index"]), f"{K}CDogr{R}": f2(g["yapilandirma"]["c_dogrulama"]),
+                      f"{K}K{R}": str(g["yapilandirma"]["gercek_k"]), f"{K}Isabet{R}": yuzde(u["isabet"]),
+                      f"{K}Yakalama{R}": yuzde(u["yakalama"]), f"{K}Modelsiz{R}": str(g["modelsiz_baslangic"]),
+                      f"{K}Kapsama{R}": f2(g["aralik"]["sagkalim_80"]["kapsama"]),
+                      f"{K}Genislik{R}": num(g["aralik"]["sagkalim_80"]["medyan_genislik_sansursuz"], 0),
+                      f"{K}Ileri{R}": gun(g["ileri"]["medyan"])})
+        m[f"SagkalimOlayDogr{RN[r]}"] = str(G[r]["cox"]["yapilandirma"]["olay_dogrulama"])
+        m[f"SagkalimNDogr{RN[r]}"] = str(G[r]["cox"]["yapilandirma"]["n_dogrulama"])
+    return m
+
+
 def validation_mase(kind: str, name: str, r: str) -> float:
     """Kayan testin tahminlerinin Aşama 2 doğrulama dönemindeki skoru: aynı başlangıçlar
     (hedef ≤ doğrulama sonu), aynı ufuklar (H_SELECT) ve aynı MASE ölçeği. Aşama 2'deki
@@ -338,7 +373,9 @@ def main() -> None:
     SH = json.loads((S3 / "shap.json").read_text(encoding="utf-8"))
     C.THESIS_GEN.mkdir(parents=True, exist_ok=True)
     tables(S, I, SH)
-    (C.THESIS_GEN / "asama3.tex").write_text(macros(macro_dict(S, I, SH)), encoding="utf-8")
+    G = json.loads((S3 / "sagkalim.json").read_text(encoding="utf-8"))
+    sagkalim_tablo(S, G)
+    (C.THESIS_GEN / "asama3.tex").write_text(macros({**macro_dict(S, I, SH), **sagkalim_makro(G)}), encoding="utf-8")
     print("şekil:", figure(S))
     print("tamam: uretilen/asama3.tex + tablo_asama3_*.tex")
 

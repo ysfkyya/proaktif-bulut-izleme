@@ -299,10 +299,52 @@ Disk bu genellemenin dışındadır.
 Diskte ağaç modelleri yanlış alarm oranını düşük tutarak (\EkEnIyiAdDisk{} için \EkEnIyiYanlisDisk{}) daha küçük hata vermiş ve kullanım tahmininde de seçilen modele yakın kalmıştır.
 Bu kaynakta ağaç tabanlı modellerin eşiğe kalan süre için gerçek bir üstünlüğü olabileceği, ancak bağımsız aşım olayı sayısının az olması nedeniyle bunun kesin olarak söylenemeyeceği sonucuna varılmıştır.
 
+\subsection{Sağkalım Modelleriyle Doğrudan Tahmin}
+\label{sec:b-ttt-sagkalim}
+
+Eşiğe kalan süreyi doğrudan modelleyen Cox ve RSF modellerinin sonuçları, seçilen modelle birlikte \autoref{tab:ttt-sagkalim}'de verilmektedir.
+Bu karşılaştırma tamamlayıcıdır ve S1 ile S2'nin yanıtlarını değiştirmez.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Sağkalım modellerinin kayan başlangıçlı geriye dönük testteki sonuçları (MAE gün cinsindendir; C (doğr.): ayar seçimindeki doğrulama C-indeksi)}
+    \label{tab:ttt-sagkalim}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{llrrrrrrr}
+        \hline
+        Kaynak & Model & C (doğr.) & MAE & Geç & Kaçırma & Y. alarm & C & \%80 \\
+        \hline
+        \tabloinput{uretilen/tablo_asama3_sagkalim.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+Cox modeli, sansürsüz başlangıçlarda vCPU'da \CoxMaeVcpu{}, bellekte \CoxMaeBellek{}, diskte \CoxMaeDisk{} gün ortalama mutlak hata vermiştir.
+Bu değerler seçilen modelinkilerden (\MaeModelVcpu{}, \MaeModelBellek{} ve \MaeModelDisk{} gün) küçük ya da onlara yakındır.
+RSF'nin hatası ise yalnızca vCPU'da seçilen modelinkinden küçüktür (\RsfMaeVcpu{} gün); bellekte (\RsfMaeBellek{} gün) ve diskte (\RsfMaeDisk{} gün) daha büyüktür.
+Sağkalım modelleri aşımları daha az kaçırmakta, ancak bunun karşılığında çok daha sık yanlış alarm vermektedir.
+Eşiğe 90 gün boyunca ulaşılmayan başlangıçlarda Cox modeli vCPU'da \CoxYanlisVcpu{}, bellekte \CoxYanlisBellek{}, diskte \CoxYanlisDisk{} oranında aşım öngörmüştür; RSF'de bu oranlar \RsfYanlisVcpu{}, \RsfYanlisBellek{} ve \RsfYanlisDisk{}'dür.
+Seçilen modelin yanlış alarm oranları ise \YanlisModelVcpu{}, \YanlisModelBellek{} ve \YanlisModelDisk{}'dır.
+Dolayısıyla \autoref{sec:b-ttt-ek-aile}'da ağaç tabanlı modeller için yapılan yorum burada da geçerlidir: küçük hata, aşımı genel olarak daha erken öngörmenin sonucudur ve tek başına daha iyi bir tahmin anlamına gelmez.
+Diskte Cox modelinin ``30 gün içinde aşım'' uyarılarının \CoxIsabetDisk{} oranında doğru çıkması, bu modelin yakın aşımlarda yararlı olabileceğini düşündürmektedir; buna karşılık aynı oran vCPU'da \CoxIsabetVcpu{}, bellekte \CoxIsabetBellek{}'tür.
+
+Tablodaki en belirgin bulgu, doğrulama ile geriye dönük testin tamamı arasındaki farktır.
+Ayarlar seçilirken C-indeksi Cox modelinde vCPU için \CoxCDogrVcpu{}, bellek için \CoxCDogrBellek{}, disk için \CoxCDogrDisk{} iken testin bütününde \CoxCVcpu{}, \CoxCBellek{} ve \CoxCDisk{} olmuştur.
+RSF'de vCPU ve bellek için elde edilen değerler (\RsfCVcpu{} ve \RsfCBellek{}) rastgele sıralamanın bile altındadır.
+Bunun iki nedeni olduğu değerlendirilmektedir.
+Birincisi, doğrulama döneminde bellekte yalnızca \SagkalimOlayDogrBellek{}, vCPU'da \SagkalimOlayDogrVcpu{} sansürsüz başlangıç bulunmakta ve bunlar birkaç aşım olayında toplanmaktadır; bu kadar az sayıda olayı doğru sıralamak kolaydır ve modelin genel başarısını göstermez.
+İkincisi, sağkalım modelleri geçmişteki aşımların koşullarını öğrenmektedir; kapasite genişletmelerinden sonra aynı kullanım düzeyi artık aynı riski taşımadığından, öğrenilen ilişki sonraki döneme taşınmamaktadır.
+
+Aralıkların kapsaması da güvenilir değildir.
+Cox modelinin yüzde 80'lik aralıkları vCPU'da \CoxKapsamaVcpu{}, bellekte \CoxKapsamaBellek{}, diskte \CoxKapsamaDisk{} oranında kapsamıştır; model kendi tahminine olduğundan çok daha fazla güvenmektedir.
+RSF'nin vCPU'daki yüksek kapsaması (\RsfKapsamaVcpu{}) ise aralıkların medyan genişliğinin \RsfGenislikVcpu{} güne ulaşmasından, yani neredeyse bütün ufku içermesinden kaynaklanmaktadır ve operatöre bilgi sağlamamaktadır.
+Bu sonuçlar, sansürlü gözlemleri eğitimde kullanmanın tek başına yeterli olmadığını, bağımsız aşım olayı sayısının azlığının doğrudan yaklaşımı dolaylı yaklaşımdan daha çok sınırladığını göstermektedir.
+
 \subsection{Verinin Son Gününden İleri Tahmin}
 \label{sec:b-ttt-ileri}
 
-Seçilen modelin verinin son günü olan 30.06.2026'dan yaptığı ileri tahmin \autoref{tab:ttt-ileri}'de verilmektedir.
+Seçilen modelin verinin son günü olan 30.06.2026'dan yaptığı ileri tahmin \autoref{tab:ttt-ileri}'te verilmektedir.
 
 \begin{table}[htbp]
     \centering
@@ -327,7 +369,7 @@ Bu tahminler yorumlanırken geriye dönük testin iki bulgusu dikkate alınmalı
 Birincisi, model geçmişte aşımları sistematik olarak geç tahmin etmiştir; dolayısıyla gerçek aşım tarihinin tahmin edilenden önce olması daha olasıdır.
 İkincisi, aralıkların kapsaması nominal düzeyin altında kalmıştır; özellikle bellekte aralığın geçmişteki kapsama oranı yalnızca \KapsamaModelBellek{} olmuştur.
 
-Karşılaştırma için geriye dönük testteki bütün yöntemlerin aynı günden yaptığı tahminler \autoref{tab:ttt-ileri-tum}'te verilmektedir.
+Karşılaştırma için geriye dönük testteki bütün yöntemlerin aynı günden yaptığı tahminler \autoref{tab:ttt-ileri-tum}'da verilmektedir.
 
 \begin{table}[htbp]
     \centering
@@ -356,6 +398,7 @@ Yöntemlerin bellek için birbirine yakın tarihler vermesi ve en acil kaynağı
 
 Kayan başlangıçlı geriye dönük test, Aşama 2'de seçilen modelin eşiğe kalan süreyi vCPU'da basit trend yöntemlerinden anlamlı olarak daha doğru ve en az onlar kadar güvenilir biçimde tahmin ettiğini göstermiştir.
 Bellek ve diskte ise model trend yöntemlerinden anlamlı olarak daha iyi değildir; bellekte aralıklarının güvenilirliği trendin gerisindedir.
+Eşiğe kalan süreyi doğrudan hedef alan sağkalım modelleri de yüksek yanlış alarm oranları ve düşük kapsama nedeniyle daha güvenilir bir seçenek sunmamıştır.
 Log özellikleri ne kullanım tahminine ne de eşiğe kalan süre tahminine anlamlı bir katkı sağlamıştır.
 
 Bütün yöntemler için ortak olan sonuç, eşik aşımlarının sistematik olarak geç tahmin edilmesidir.

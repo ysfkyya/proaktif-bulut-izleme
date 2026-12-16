@@ -135,3 +135,10 @@ BOOT_B = 500                      # trend için blok bootstrap yineleme sayısı
 BOOT_BLOCK = 7                    # blok uzunluğu (gün; haftalık döngü)
 TTT_NO_CROSS = MAX_HORIZON + 1    # 90 gün içinde kesişim öngörülmezse MAE'de kullanılan değer
 STAGE3_DIR = RESULTS / "asama3"
+
+# Doğrudan TTT: sağkalım modelleri (tamamlayıcı; S1/S2 testine GİRMEZ). Kararlar
+# sonuç görülmeden sabitlendi (2026-12-16, DURUM.md): havuz ve seçim yöntemi Aşama 2'deki
+# Ridge yapılandırmasından; k ve hiperparametre doğrulamada C-indeksi ile.
+SURV_MODELS = ["cox", "rsf"]
+SURV_REFIT_DAYS = {"cox": 1, "rsf": TREE_REFIT_DAYS}
+SURV_MIN_EVENTS = 5               # eğitimde daha az aşım gözlemi varsa model kurulmaz → "90 günde yok"

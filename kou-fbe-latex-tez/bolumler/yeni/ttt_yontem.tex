@@ -46,7 +46,7 @@ Yol 90 gün içinde eşiği kesmiyorsa yöntem ``90 gün içinde aşım yok'' de
 Bu durumda ortalama mutlak hata hesabında tahmin \KesisimYok{} gün olarak alınmıştır.
 Bu değer, kaçırılan bir aşımın gerçek hatasını olduğundan küçük gösterir; bu nedenle kaçırma oranı ayrıca raporlanmıştır.
 Denklem~(\ref{eq:tahmin-ttt}) bütün yöntemlere aynı biçimde uygulanır; yöntemler yalnızca kullanım yolunu, yani $\hat{U}_{d+h}$ değerlerini üretme biçimlerinde ayrılır.
-Bu çalışmada eşiğe kalan süre, doğrudan değil, kullanım tahmini üzerinden dolaylı olarak elde edilmektedir.
+Bu çalışmanın ana sonuçlarında eşiğe kalan süre, kullanım tahmini üzerinden dolaylı olarak elde edilmektedir; sürenin kendisini doğrudan modelleyen yöntemler \autoref{sec:ttt-sagkalim}'te anlatılmaktadır.
 Böylece aynı model hem kullanım tahmini hem de eşiğe kalan süre için değerlendirilebilmektedir.
 
 \subsection{Kayan Başlangıçlı Geriye Dönük Test}
@@ -73,6 +73,38 @@ SARIMA ise doğrulamada bellek için naif tahminden de kötü sonuç verdiğinde
 Diğer dört model ailesi (Lasso, LightGBM, XGBoost, CatBoost) ek karşılaştırma için aynı protokolle çalıştırılmıştır.
 Ağaç tabanlı modellerin her gün yeniden eğitilmesi hesaplama açısından ağır olduğundan bu modeller \AgacYenidenGun{} günde bir yeniden eğitilmiş, aradaki günlerde son model kullanılmıştır.
 Bu modellerin sonuçları S1 sorusunun yanıtını etkilemez; çünkü S1'de değerlendirilecek tek model ailesi deneylerden önce belirlenmiştir.
+
+\subsection{Doğrudan Yaklaşım: Sağkalım Modelleri}
+\label{sec:ttt-sagkalim}
+
+Dolaylı yaklaşımda sansürlü gözlemler modelin eğitiminde değil, yalnızca değerlendirmede hesaba katılmaktadır.
+Sağkalım analizi ise bir olayın gerçekleşmesine kadar geçen süreyi doğrudan modeller ve olayın henüz gözlenmediği, yani sansürlü satırlardan da bilgi alır.
+Bu nedenle tamamlayıcı bir karşılaştırma olarak, eşiğe kalan süreyi doğrudan hedef alan iki model kurulmuştur: Cox orantılı tehlikeler modeli \parencite{cox1972} ve rastgele sağkalım ormanı (RSF) \parencite{ishwaran2008}.
+Bu modeller kullanım miktarı tahmini üretmediğinden MASE ile değerlendirilemez; model ailesi seçimine ve S1 ile S2 sorularının testlerine de girmemektedir.
+
+Eğitim satırları, $d$ gününden önceki ve kullanımı eşik düzeyinin altında olan $o$ başlangıç günleridir.
+Her satırın süresi yalnızca $d$ gününe kadar gözlenmiştir.
+Eşiğe bu süre içinde ulaşıldıysa satır olay olarak, ulaşılmadıysa $\min(90, d-o)$ gününde sansürlü olarak işaretlenmiştir.
+Böylece $d$ gününden sonraki hiçbir ölçüm eğitime girmemektedir.
+
+Cox modelinde $\mathbf{x}$ özelliklerine sahip bir başlangıcın $h$ gün boyunca eşiğe ulaşmama olasılığı,
+\begin{equation}
+    S(h \mid \mathbf{x}) = \exp\!\left( -H_0(h)\, e^{\boldsymbol{\beta}^{\top} \mathbf{x}} \right)
+    \label{eq:cox}
+\end{equation}
+biçimindedir; burada $H_0$ temel birikimli tehlike, $\boldsymbol{\beta}$ ise katsayı vektörüdür.
+Özellik sayısı satır sayısına yakın olduğundan katsayılar Ridge tipi bir ceza ile düzenlileştirilmiştir.
+Temel birikimli tehlike Breslow kestiricisiyle \parencite{breslow1974} hesaplanmıştır.
+Risk skorlarının büyüklükleri çok farklı olduğunda kestiricinin paydasını ardışık çıkarmayla bulan hazır hesap, yuvarlama nedeniyle 1'den büyük olasılıklar üretebilmektedir.
+Bu nedenle payda logaritmik ölçekte toplanmış ve bütün olasılıkların 0 ile 1 arasında kaldığı her tahminde denetlenmiştir.
+RSF, her biri farklı bir örneklem üzerinde kurulan ve dalları süre dağılımlarını en iyi ayıracak biçimde bölen çok sayıda ağacın ortalamasıdır; özellikler arasındaki etkileşimleri kendiliğinden temsil edebilir ve orantılı tehlike varsayımı gerektirmez.
+
+Her iki modelin girdileri, her kaynak için Ridge modelinde kullanılan havuzdan aynı seçim yöntemiyle seçilmiştir.
+Bunlara kullanımın eşiğe göreli uzaklığı, $(L_o - U_o)/L_o$, ile başlangıç gününün haftanın günü ve resmî tatil bilgisi her zaman eklenmiştir.
+Özellik sayısı (25, 50, 100 ve tümü) ve \SagkalimAday{} rastgele hiperparametre adayı, eğitim döneminde kurulup doğrulama döneminde değerlendirilen modellerin C-indeksine göre birlikte seçilmiştir; test dönemi kullanılmamıştır.
+Seçilen ayarlarla modeller aynı kayan başlangıçlı testte, Cox modeli her gün, RSF \AgacYenidenGun{} günde bir yeniden kurularak çalıştırılmıştır.
+Eğitimde \SagkalimMinOlay{}'ten az aşım gözlemi bulunan başlangıçlarda model kurulamamış ve tahmin ``90 gün içinde aşım yok'' olarak alınmıştır.
+Nokta tahmini, Denklem~(\ref{eq:cox}) ya da RSF ile elde edilen olasılığın 0,5'e ilk düştüğü gündür; yüzde 80'lik aralığın sınırları ise olasılığın 0,90'a ve 0,10'a ilk düştüğü günlerdir.
 
 \subsection{Tahmin Aralıkları}
 \label{sec:ttt-aralik}
