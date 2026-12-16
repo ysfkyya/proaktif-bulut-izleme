@@ -1,0 +1,50 @@
+{
+ "S01": {
+  "A": "kural",
+  "B": "llm"
+ },
+ "S02": {
+  "A": "llm",
+  "B": "kural"
+ },
+ "S03": {
+  "A": "kural",
+  "B": "llm"
+ },
+ "S04": {
+  "A": "kural",
+  "B": "llm"
+ },
+ "S05": {
+  "A": "llm",
+  "B": "kural"
+ },
+ "S06": {
+  "A": "kural",
+  "B": "llm"
+ },
+ "S07": {
+  "A": "kural",
+  "B": "llm"
+ },
+ "S08": {
+  "A": "kural",
+  "B": "llm"
+ },
+ "S09": {
+  "A": "llm",
+  "B": "kural"
+ },
+ "S10": {
+  "A": "llm",
+  "B": "kural"
+ },
+ "S11": {
+  "A": "llm",
+  "B": "kural"
+ },
+ "S12": {
+  "A": "kural",
+  "B": "llm"
+ }
+}

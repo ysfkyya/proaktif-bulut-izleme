@@ -155,3 +155,15 @@ FAIL_FOLDS = [("2025-05-01", "2025-07-21"), ("2025-07-22", "2025-10-10"), ("2025
 FAIL_MAX_FA_DAY = 1.0             # kabul edilebilir yanlış alarm epizodu / gün (önceden sabit)
 FAIL_MIN_RECALL, FAIL_MIN_LEAD_H = 0.5, 1.0
 ANOMALY_Q, CASCADE_Q = 0.995, 0.99   # eğitimde (olaysız saatlerde) öğrenilen yüzdelikler
+
+# --- Aşama 5: öneri katmanı (S4) ---------------------------------------------
+LLM_MODEL, LLM_EFFORT = "claude-opus-5-5", "medium"
+LLM_REPEATS = 5
+LLM_MAX_TOKENS = 8000
+LLM_MAX_USD = 2.5                    # bütün deneyin harcama üst sınırı
+LLM_PRICE = (4.0, 20.0)              # $/milyon belirteç (girdi, çıktı); Batch API yarısı
+LLM_KEY_FILE = Path.home() / ".anthropic_key"     # proje dışında; içeriği hiçbir yere yazılmaz
+S4_TTT_NEAR = 30                     # gün
+S4_ANOMALY_HOURS = 6                 # "aktif anomali" penceresi
+S4_SCENARIOS = {"normal": 3, "esige_yakin": 3, "ariza_oncesi": 3, "ariza_ani": 2, "son_saat": 1}
+S4_MAX_FABRICATION, S4_MIN_JACCARD, S4_MIN_COVERAGE, S4_MIN_EXTRA = 0.05, 0.8, 0.8, 1.0

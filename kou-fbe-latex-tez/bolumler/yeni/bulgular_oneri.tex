@@ -1,0 +1,131 @@
+% =====================================================================
+% BULGULAR VE TARTIŞMA — LLM destekli öneri katmanı (Aşama 5, S4)
+% =====================================================================
+
+\section{Öneri Katmanının Sonuçları}
+\label{sec:b-oneri}
+
+Bu bölümde, \autoref{sec:oneri-yontem}'de anlatılan öneri deneyinin sonuçları verilmekte ve S4 sorusu yanıtlanmaktadır.
+\OneriSenaryo{} senaryonun \OneriTekrar{} tekrarında toplam \OneriToplam{} öneri üretilmiştir; yanıt başına ortalama öneri sayısı \OneriOrtalama{}'tir.
+
+\subsection{Olgu Tutarlılığı}
+\label{sec:b-oneri-olgu}
+
+Önerilerden çıkarılan iddiaların türlerine göre denetim sonuçları \autoref{tab:oneri-uydurma}'te verilmektedir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Önerilerdeki olgu iddialarının otomatik denetimi}
+    \label{tab:oneri-uydurma}
+    \begin{tabular}{lrrr}
+        \hline
+        İddia türü & İddia sayısı & Girdide olmayan & Oran \\
+        \hline
+        \tabloinput{uretilen/tablo_asama5_uydurma.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+Başlık, gerekçe ve aksiyonlardaki \UydurmaIddia{} iddianın tamamının girdide karşılığı bulunmuştur.
+Kanıt alanlarında denetimden geçemeyen \UydurmaKanitYanlis{} kayıt vardır (\UydurmaKanit{}).
+Bunların \UydurmaBosListe{}'ü, etkin anomali olmadığını göstermek için boş anomali listesine verilen kanıttır; içerikleri doğrudur, ancak denetleyici yalnızca tek değer taşıyan alanları tanıdığından bunları geçersiz saymıştır.
+Denetim kuralı sonuçlar görüldükten sonra değiştirilmemiş, oran olduğu gibi bırakılmıştır.
+
+Denetleyici kusursuz değildir.
+Doğru bulunan \DenetciSayi{} sayı rastgele bozulduğunda bunların \DenetciDuyarlilik{}'i yakalanmış, kalanı girdideki başka bir sayıyla rastlantı sonucu eşleşmiştir.
+Bu duyarlılık hesaba katıldığında, hiç uydurma gözlenmemesi gerçek sayı uydurma oranının yüzde 95 güvenle en çok \UydurmaUst{} olduğu anlamına gelir; bu hesap, iddiaların birbirinden bağımsız olduğunu varsaymaktadır.
+Ayrıca denetim, bir sayının girdide bulunup bulunmadığını ölçer, o sayıdan çıkarılan yorumun doğruluğunu ölçmez.
+
+\subsection{Kararlılık ve Kural Motoruyla Karşılaştırma}
+\label{sec:b-oneri-kural}
+
+Senaryolara göre sonuçlar \autoref{tab:oneri-senaryo}'da verilmektedir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Senaryolara göre öneri sonuçları (Kural ve LLM: ortalama öneri sayısı; Ek: kural motorunda bulunmayan, olgu tutarlı öneri sayısı)}
+    \label{tab:oneri-senaryo}
+    \footnotesize
+    \begin{tabular}{llrrrrr}
+        \hline
+        Senaryo & Karar anı & Kural & LLM & Jaccard & Kapsama & Ek \\
+        \hline
+        \tabloinput{uretilen/tablo_asama5_senaryo.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+Aynı girdinin tekrarlarında öneri kümelerinin ortalama Jaccard benzerliği \OneriJaccard{} olmuştur (yüzde 95 güven aralığı \OneriJaccardAralik{}).
+Bu değer 0,8'lik sınırın altındadır; aynı durum için üretilen öneri listeleri tekrarlar arasında değişmektedir.
+Başlıklardaki sözcüklerin benzerliği, beklendiği gibi daha düşüktür (\OneriJaccardBaslik{}).
+
+Dil modeli, kural motorunun önerilerinin ortalama \OneriKapsama{}'lik bölümünü kapsamıştır (güven aralığı \OneriKapsamaAralik{}) ve bu oran 0,8'lik hedefin çok altındadır.
+Öte yandan senaryo başına ortalama \OneriEk{} ek öneri üretmiştir.
+En az beş yanıtta yer alan öneriler \autoref{tab:oneri-sik}'de listelenmektedir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Dil modelinin en sık verdiği öneriler (\OneriYanit{} yanıttan kaçında) ve aynı önerinin kural motorundaki sıklığı (\OneriSenaryo{} senaryodan kaçında)}
+    \label{tab:oneri-sik}
+    \begin{tabular}{lrr}
+        \hline
+        Öneri & LLM & Kural motoru \\
+        \hline
+        \tabloinput{uretilen/tablo_asama5_sik.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{S4 Sorusunun Yanıtı}
+\label{sec:b-oneri-yanit}
+
+Olgu tutarlılığı koşulu (H1a) sağlanmış, kararlılık (H1b) ve yararlılık (H1c) koşulları sağlanmamıştır.
+Önceden belirlenen kurala göre S4 sorusunun yanıtı ``\DortYanit{}'' olmuştur ve H0 reddedilememiştir.
+Dil modeli girdideki olgulara sadık kalan, önceliklendirilmiş öneriler üretebilmekte, ancak aynı durumda her zaman aynı önerileri vermemekte ve kural motorunun yerini tutmamaktadır.
+
+\subsection{Düşük Kapsamanın Nedeni}
+\label{sec:b-oneri-neden}
+
+Kapsamanın neden düşük kaldığı, sonuçlar görüldükten sonra ek bir analizle incelenmiştir; bu analiz S4 yanıtını etkilememektedir.
+Öneriler yalnızca bileşenlerine göre karşılaştırıldığında kapsama \OneriBilesenKapsama{}'e, kararlılık \OneriBilesenJaccard{}'a yükselmektedir.
+Demek ki iki yöntem aynı bileşenlere dikkat çekmekte, önerilen eylemin türünde ayrışmaktadır.
+
+En belirgin ayrışma bellektedir.
+Kural motoru, eşiğe 30 günden fazla kaldığı için \OneriBellekKural{} senaryonun tamamında belleğin izlenmesini önermiş; dil modeli ise \OneriYanit{} yanıtın \OneriBellekGenis{}'ında kapasite genişletmenin şimdiden planlanmasını istemiştir.
+Gerekçelerinde, girdide verilen geçmiş başarı bilgisine dayanarak tahminlerin çoğunlukla geç kaldığını belirtmiştir.
+Aynı nedenle \OneriYanit{} yanıtın \OneriTahminDogrulama{}'inde tahminin güvenilirliğinin denetlenmesini önermiştir; kural motorunda böyle bir kural yoktur.
+Bu temkinli tutumun doğru olup olmadığı bu veriyle söylenemez: hiçbir senaryoda bellek eşiği veri sonuna kadar aşılmamıştır, ancak karar anlarından sonraki izleme süresi en çok üç aydır.
+
+İkinci ayrışma, birden çok servisi etkileyen arızadadır.
+Veri tabanı bağlantı havuzunun tükendiği bu senaryoda kural motoru \OneriCokluKural{} servisin her biri için ayrı inceleme önermiş, dil modeli ise bütün tekrarlarda tek bir olay yönetimi önerisini öne almış ve servisleri bu önerinin gerekçesinde toplamıştır.
+Yanıtlardan birindeki öneriler \autoref{tab:oneri-ornek}'te verilmektedir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Arıza sırasındaki senaryoda (17.04.2026) dil modelinin birinci tekrardaki önerileri}
+    \label{tab:oneri-ornek}
+    \footnotesize
+    \begin{tabular}{rlp{8cm}}
+        \hline
+        Öncelik & Tür ve bileşen & Başlık \\
+        \hline
+        \tabloinput{uretilen/tablo_asama5_ornek.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+Kapsama ölçütü bu iki durumda dil modelini, kuralları aynen yinelemediği için cezalandırmaktadır.
+Ölçüt yine de değiştirilmemiştir; kural motorundan farklı olmanın daha yararlı olmak anlamına geldiği, ancak uzman değerlendirmesiyle gösterilebilir.
+
+\subsection{Öneri Katmanı Bulgularının Değerlendirmesi}
+\label{sec:b-oneri-deger}
+
+Öneri katmanı, kendisine verilen bilginin sınırlarını aşamamaktadır.
+Arıza öncesindeki üç senaryoda \OneriOncesiYanit{} yanıtın hiçbirinde yaklaşan arızaya yönelik bir inceleme önerilmemiştir; girdide etkin bir anomali bulunmadığından bu, S3 sorusundaki olumsuz sonucun beklenen devamıdır.
+Dil modeli bu senaryolarda güvence de vermemiş, arıza olasılığının güvenilir olmadığını çeşitli yanıtlarda belirtmiştir.
+
+Dil modelinin bir zayıflığı, sakin durumlarda da ortalama dört dolayında öneri üretmesidir.
+İstemde gerek yoksa liste boş bırakılabileceği yazıldığı hâlde hiçbir yanıt boş dönmemiştir; günlük kullanımda bu, operatörde uyarı yorgunluğuna yol açabilir.
+
+Bu sonuçlar, kuralların zorunlu uyarıları kararlı biçimde ürettiği, dil modelinin ise bunları açıklayan ve bağlama yerleştiren ikinci bir katman olarak çalıştığı bir kullanımı desteklemektedir.
+Sonuçlar tek bir dil modeli, tek bir istem ve \OneriSenaryo{} senaryoyla sınırlıdır; senaryoların bir bölümü aynı haftalardan geldiği için birbirinden bütünüyle bağımsız değildir.

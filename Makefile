@@ -6,7 +6,7 @@
 .DEFAULT_GOAL := help
 PY := .venv/bin/python
 
-.PHONY: help setup test all tez audit logparse features asama2 asama3 asama4 durum
+.PHONY: help setup test all tez audit logparse features asama2 asama3 asama4 asama5 durum
 
 help:
 	@echo "make setup  -> .venv kur, requirements-lock.txt'den bağımlılıkları yükle"
@@ -28,7 +28,7 @@ setup:
 test:
 	$(PY) -m pytest -q
 
-all: audit features asama2 asama3 asama4
+all: audit features asama2 asama3 asama4 asama5
 
 audit:
 	$(PY) -m cloudmon.audit
@@ -69,6 +69,13 @@ asama4:
 	else $(PY) -m cloudmon.ariza sec && $(PY) -m cloudmon.ariza test; fi
 	$(PY) -m cloudmon.ariza tani
 	$(PY) -m cloudmon.rapor_asama4
+
+# Dondurulmuş LLM yanıtları varsa API çağrılmaz; yoksa anahtar (~/.anthropic_key) ve ~2 $ gerekir
+asama5:
+	@if [ -f results/llm/yanitlar/S12__t5.json ]; then echo "asama5: kayitli LLM yanitlari kullaniliyor"; \
+	else $(PY) -m cloudmon.oneri && $(PY) -m cloudmon.llm kos; fi
+	$(PY) -m cloudmon.llm degerlendir
+	$(PY) -m cloudmon.rapor_asama5
 
 durum:
 	$(PY) -m cloudmon.durum
