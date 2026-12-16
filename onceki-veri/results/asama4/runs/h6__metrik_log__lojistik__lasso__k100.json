@@ -1,0 +1,1 @@
+{"H": 6, "havuz": "metrik_log", "model": "lojistik", "yontem": "lasso", "k": 100, "gercek_k": 100, "parametre": {"C": 0.1771884735480681, "class_weight": "balanced"}, "cv_prauc": 0.05524066138338963, "dogrulama_prauc": 0.12125915833607963, "taban_oran": 0.05062537224538416, "sure_sn": 5.1}

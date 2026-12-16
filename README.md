@@ -3,7 +3,7 @@
 Yüksek lisans tezi (Kocaeli Üniversitesi FBE, Yazılım Mühendisliği):
 **Bulut Platformlarında Log ve Metrik Korelasyonuna Dayalı Yapay Zekâ Destekli Proaktif Sağlık ve Kapasite Yönetimi**
 
-OpenStack tabanlı Safir Bulut platformunun metrik (Prometheus/Thanos) ve log (OpenSearch) verileri üzerinde:
+OpenStack tabanlı bir özel bulutu temsil eden, bu tez için üretilmiş **sentetik** metrik, log ve olay verisi (`sentetik-veri/`) üzerinde:
 
 1. Kaynak kullanımının (vCPU, bellek, disk) eşiğe kalan süresinin tahmini,
 2. Log özelliklerinin tahmine katkısının ölçülmesi,
@@ -15,7 +15,9 @@ OpenStack tabanlı Safir Bulut platformunun metrik (Prometheus/Thanos) ve log (O
 ```bash
 make setup   # .venv + sabitlenmiş bağımlılıklar
 make test
-make all     # tüm hat (aşamalar eklendikçe genişler)
+make all     # tüm hat
+make tez     # tez tabloları + LaTeX
 ```
 
-Ham veri (`safir-data/`) kurumsal veridir ve depoya dahil değildir.
+Veri `sentetik-veri/uretec/uret.py` ile üretilir (sabit tohum) ve `sentetik-veri/SHA256SUMS` ile dondurulmuştur.
+Önceki veri kümesinin sonuçları `onceki-veri/` altında arşivlenmiştir.

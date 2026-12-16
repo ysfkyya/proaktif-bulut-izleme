@@ -1,0 +1,15 @@
+% OTOMATİK ÜRETİLDİ (python -m cloudmon.rapor_asama3) — elle düzenlemeyin.
+\multirow{4}{*}{vCPU} & Ridge (yalnız metrik) & Konformal & 224 & 0,64 & 0,85 & 34,0 \\
+ & Theil–Sen & Konformal & 224 & 0,60 & 0,70 & 20,5 \\
+ & Theil–Sen & Blok bootstrap & 343 & 0,61 & 0,69 & 27,1 \\
+ & ETS & Konformal & 224 & 0,54 & 0,71 & 16,5 \\
+\hline
+\multirow{4}{*}{Bellek} & Ridge (yalnız metrik) & Konformal & 121 & 0,31 & 0,34 & 21,0 \\
+ & Theil–Sen & Konformal & 121 & 0,63 & 0,68 & 36,0 \\
+ & Theil–Sen & Blok bootstrap & 240 & 0,59 & 0,64 & 0,0 \\
+ & ETS & Konformal & 121 & 0,59 & 0,68 & 22,0 \\
+\hline
+\multirow{4}{*}{Disk} & Ridge (metrik + log) & Konformal & 93 & 0,43 & 0,53 & 17,0 \\
+ & Doğrusal trend & Konformal & 93 & 0,44 & 0,47 & 18,5 \\
+ & Doğrusal trend & Blok bootstrap & 148 & 0,48 & 0,51 & 8,0 \\
+ & ETS & Konformal & 93 & 0,48 & 0,57 & 16,0 \\

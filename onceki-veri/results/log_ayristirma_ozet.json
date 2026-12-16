@@ -1,0 +1,60 @@
+{
+  "satir": 770410,
+  "drain": {
+    "sim_th": 0.4,
+    "depth": 4,
+    "maskeler": [
+      "UUID",
+      "HEX",
+      "IP",
+      "HOST",
+      "NUM"
+    ],
+    "egitim_suresi_sn": 12.9
+  },
+  "sablon_sayisi": 103,
+  "nadir_sablon": 16,
+  "min_gun": 5,
+  "eslesmeyen_oran": {
+    "egitim": 0.0,
+    "dogrulama": 0.028101700370112108,
+    "test": 0.001010380994107601
+  },
+  "eslesmeyen_satir": {
+    "egitim": 0,
+    "dogrulama": 5239,
+    "test": 113
+  },
+  "agirlikli_kategori_safligi_egitim": 0.9992558261023216,
+  "sablon_basina_kategori_sayisi_maks": 2,
+  "kategori_basina_sablon": {
+    "auth_failure": 7,
+    "cascade_indicator": 11,
+    "connection_pool_warn": 5,
+    "db_connection": 7,
+    "disk_io_degradation": 7,
+    "io_error": 12,
+    "memory_pressure": 4,
+    "network_error": 9,
+    "quota_exceeded": 4,
+    "quota_pressure": 2,
+    "resource_exhausted": 5,
+    "scheduler_degradation": 4,
+    "scheduler_error": 3,
+    "slow_response": 6,
+    "timeout": 18
+  },
+  "sure_sn": 35.7,
+  "eslesmeyen_ornekler": {
+    "Unable to validate token: SSL exception connecting to https://keystone-int.cloud.internal:5000/v3/auth/tokens: HTTPSConnectionPool(host='keystone-int.cloud.inte": 3770,
+    "Failed to notify nova on events: keystoneauth1.exceptions.connection.SSLError: SSL exception connecting to https://keystone-int.cloud.internal:5000/v3/auth/toke": 302,
+    "POST failed.: sqlalchemy.exc.TimeoutError: QueuePool limit of size 10 overflow 20 reached, connection timed out, timeout 30.00 (Background on this error at: htt": 150,
+    "Placement API unexpected error: (pymysql.err.OperationalError) (1047, 'WSREP has not yet prepared node for application use')": 147,
+    "Placement API unexpected error: QueuePool limit of size 10 overflow 20 reached, connection timed out, timeout 30.00": 137,
+    "GET failed.: sqlalchemy.exc.TimeoutError: QueuePool limit of size 10 overflow 20 reached, connection timed out, timeout 30.00 (Background on this error at: http": 129,
+    "Unexpected exception in API method: sqlalchemy.exc.TimeoutError: QueuePool limit of size 10 overflow 20 reached, connection timed out, timeout 30.00 (Background": 106,
+    "Placement API unexpected error: QueuePool limit of size 30 overflow 60 reached, connection timed out, timeout 30.00": 26,
+    "GET failed.: sqlalchemy.exc.TimeoutError: QueuePool limit of size 30 overflow 60 reached, connection timed out, timeout 30.00 (Background on this error at: http": 21,
+    "POST failed.: sqlalchemy.exc.TimeoutError: QueuePool limit of size 30 overflow 60 reached, connection timed out, timeout 30.00 (Background on this error at: htt": 17
+  }
+}

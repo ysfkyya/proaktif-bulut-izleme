@@ -1,0 +1,18 @@
+% OTOMATİK ÜRETİLDİ (python -m cloudmon.tex) — elle düzenlemeyin.
+\multicolumn{5}{l}{\textit{Arıza (incident)}} \\
+Ağ yönlendirici yük devri & Ağ sunucusu dış bağlantısını kaybeder; sanal yönlendiriciler yedek sunucuya geçer. & 2 & 1 & 0 \\
+Ceph yavaş işlemleri & Arızalanan disk nedeniyle depolama kümesinde birim işlemleri yavaşlar ya da başarısız olur. & 5 & 0 & 1 \\
+Hesaplama sunucusu arızası & Bir hesaplama sunucusu çöker; üzerindeki sanal makineler başka sunuculara taşınır. & 4 & 1 & 2 \\
+Kapasite tükenmesi & Hesaplama kapasitesi dolduğu için yeni sanal makineler oluşturulamaz. & 4 & 5 & 0 \\
+Kimlik doğrulama önbelleği arızası & Önbellek sunucusu kilitlenir; kimlik doğrulama servisi aşırı yüklenir. & 2 & 0 & 1 \\
+Mesaj kuyruğu bölünmesi & Mesaj kuyruğu kümesi bölünür; servisler arası çağrılar zaman aşımına uğrar. & 4 & 1 & 0 \\
+Sanal ağ ajanı arızası & Bir sunucudaki sanal anahtar yanıt vermez; port bağlama işlemleri başarısız olur. & 3 & 3 & 1 \\
+Sertifika süresinin dolması & İç sertifikanın süresi dolar; tüm servislerde kimlik doğrulama başarısız olur. & 0 & 1 & 0 \\
+Sürüm yükseltme sonrası gerileme & Yükseltme sonrası sürüm uyumsuzluğu nedeniyle makine oluşturma istekleri zaman aşımına uğrar. & 1 & 0 & 0 \\
+Veritabanı bağlantı havuzu tükenmesi & Uzun süren veritabanı işlemleri kilit tutar; servislerin bağlantı havuzları dolar. & 0 & 2 & 1 \\
+\multicolumn{5}{l}{\textit{Bozulma (degradation)}} \\
+API istek seli & Hatalı çalışan bir istemci API'ye aşırı sayıda istek gönderir; gecikme ve hata oranı artar. & 3 & 0 & 1 \\
+Alt ağ IP tükenmesi & Bir projenin alt ağındaki IP adresleri biter; yeni port oluşturulamaz. & 2 & 0 & 1 \\
+Ceph yeniden dengeleme & Depolama genişletmesinden sonra veriler yeni disklere dağıtılırken başarım düşer. & 1 & 1 & 0 \\
+Sanallaştırma katmanı kilitlenmesi & Bir sunucudaki sanallaştırma servisi kilitlenir; o sunucudaki makine işlemleri yanıt vermez. & 9 & 1 & 1 \\
+Süresi dolmuş uygulama kimliği & Bir otomasyon istemcisi süresi dolmuş kimlikle tekrar tekrar yetkisiz istek gönderir. & 4 & 1 & 1 \\

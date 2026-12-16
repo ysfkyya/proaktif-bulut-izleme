@@ -1,0 +1,16 @@
+category,CRITICAL,ERROR,WARNING,toplam
+slow_response,0,0,165916,165916
+disk_io_degradation,0,0,150411,150411
+auth_failure,0,107418,0,107418
+scheduler_degradation,0,0,102353,102353
+connection_pool_warn,0,0,80306,80306
+cascade_indicator,0,0,51583,51583
+quota_pressure,0,0,23269,23269
+memory_pressure,0,0,22261,22261
+timeout,37,14815,0,14852
+network_error,0,14825,0,14825
+db_connection,14,8581,0,8595
+scheduler_error,0,8366,0,8366
+io_error,17,7952,0,7969
+resource_exhausted,0,7590,0,7590
+quota_exceeded,0,4696,0,4696

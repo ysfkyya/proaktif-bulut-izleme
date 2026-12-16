@@ -1,105 +1,101 @@
 template_id,sablon,n_egitim,n_dogrulama,n_test,gun_egitim,baskin_seviye,baskin_servis,baskin_kategori,kategori_safligi,nadir
-14,"<IP> <*> <*> HTTP/<NUM>"" status: <NUM> len: <NUM> time: <NUM>",38966,9366,8795,365.0,WARNING,nova_api,slow_response,1.0,False
-7,Function <*> run outlasted interval by <NUM> sec,37554,9533,7520,365.0,WARNING,neutron,slow_response,1.0,False
-21,Authorization failed. The request you have made requires authentication. from <IP>,29414,9496,7043,365.0,ERROR,keystone,auth_failure,1.0,False
-23,Backup <UUID> of volume <UUID> is progressing slowly: <NUM> MB/s (expected >= <NUM> MB/s),26535,9712,6344,365.0,WARNING,cinder,disk_io_degradation,1.0,False
-15,"Ceph cluster <UUID> is HEALTH_WARN: <NUM> slow ops, oldest one blocked for <NUM> sec, daemons <*> have slow ops.",26373,9957,6463,365.0,WARNING,cinder,disk_io_degradation,1.0,False
-83,Unable to authenticate application credential <HEX>: Application credential has expired. from <IP>,23172,7254,5271,29.0,ERROR,keystone,auth_failure,1.0,False
-8,"[<UUID>] A recoverable connection/channel error occurred, trying to reconnect: [Errno <NUM>] Connection reset by peer",21519,5180,5101,365.0,WARNING,nova_compute,cascade_indicator,1.0,False
-12,"QueuePool overflow in use: <NUM>/<NUM> connections (pool_size=<NUM>, checked out <NUM>)",19144,4856,4372,365.0,WARNING,nova_api,connection_pool_warn,1.0,False
-16,[instance: <UUID>] RBD clone of image <UUID> for instance took <NUM>,18036,6534,4142,365.0,WARNING,nova_compute,disk_io_degradation,1.0,False
-2,[instance: <UUID>] Disk vda latency high: avg write latency <NUM> ms over last <NUM> (rbd volumes/volume-<UUID>),17982,6639,4240,365.0,WARNING,nova_compute,disk_io_degradation,1.0,False
-19,"Connection pool is full, discarding connection: <*> Connection pool size: <NUM>",16495,3731,3686,365.0,WARNING,nova_api,connection_pool_warn,1.0,False
-17,[instance: <UUID>] Rescheduling instance <UUID> after build failure on <HOST>: attempt <NUM> of <NUM>,13048,10164,2640,365.0,WARNING,nova_scheduler,scheduler_degradation,1.0,False
-4,Got no allocation candidates from the Placement API. This could be due to insufficient resources or a temporary occurrence as compute nodes start up.,12665,10306,2705,365.0,WARNING,nova_scheduler,scheduler_degradation,1.0,False
-28,"Filtering removed all hosts for the request with instance ID '<UUID>'. Filter results: ['AvailabilityZoneFilter: (start: <NUM>, end: <NUM>)', 'ComputeFilter: (start: <NUM>, end: <NUM>)', 'ComputeCapabilitiesFilter: (start: <NUM>, end: <NUM>)', 'ImagePropertiesFilter: (start: <NUM>, end: <NUM>)', 'ServerGroupAntiAffinityFilter: (start: <NUM>, end: <NUM>)', 'ServerGroupAffinityFilter: (start: <NUM>, end: <NUM>)']",12561,10135,2767,365.0,WARNING,nova_scheduler,scheduler_degradation,1.0,False
-18,"Only <NUM> allocation candidates returned for flavor <*> (requested <NUM> VCPU, <NUM> MB); weighed best host <HOST> has <NUM> MB free",12533,10153,2673,365.0,WARNING,nova_scheduler,scheduler_degradation,1.0,False
-5,[instance: <UUID>] Took <NUM> seconds to spawn the instance on the hypervisor.,11335,2499,2390,365.0,WARNING,nova_compute,slow_response,1.0,False
-1,Slow request: <*> /v3/auth/tokens took <NUM>,11135,2433,2640,365.0,WARNING,keystone,slow_response,1.0,False
-20,"Lock ""compute_resources"" acquired by ""nova.compute.resource_tracker.ResourceTracker.instance_claim"" :: waited <NUM>",10782,2379,2357,365.0,WARNING,nova_compute,slow_response,1.0,False
-24,"Number of call queues is <NUM>, greater than warning threshold: <*> There could be a leak. Increasing threshold to: <NUM>",9587,2090,2187,365.0,WARNING,nova_api,connection_pool_warn,1.0,False
-91,Project <HEX> is at <NUM> of its <*> quota <*>,6626,5039,5828,227.0,WARNING,nova_api,quota_pressure,1.0,False
-35,Agent healthcheck: found <NUM> dead agents out of <NUM>: Open vSwitch agent last heartbeat <NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> on <HOST>,5777,1444,1497,365.0,WARNING,neutron,cascade_indicator,1.0,False
-9,"DB error, retrying: (pymysql.err.OperationalError) (<NUM>, 'Deadlock found when trying to get lock; try restarting transaction')",5541,1368,1221,365.0,WARNING,neutron,connection_pool_warn,1.0,False
-38,Unable to validate token: Identity server rejected authorization necessary to fetch token data,4392,1283,1363,365.0,ERROR,nova_api,auth_failure,1.0,False
-26,Scheduling took <NUM> for request <UUID>; placement returned <NUM> allocation candidates,4325,947,925,365.0,WARNING,nova_scheduler,slow_response,1.0,False
-31,"Memcache client pool exhausted: <NUM>/<NUM> connections in use, waiting for a free connection",4094,964,959,365.0,WARNING,keystone,connection_pool_warn,1.0,False
-13,Seems service nova-compute on host <HOST> is down. Last heartbeat was <NUM>-<NUM>-<NUM> <*> Elapsed time is <NUM>,3320,816,864,355.0,WARNING,nova_scheduler,cascade_indicator,1.0,False
-6,Failed to validate token: The request you have made requires authentication.,3173,899,952,363.0,ERROR,keystone,auth_failure,1.0,False
-27,"Database connection was found disconnected; reconnecting: oslo_db.exception.DBConnectionError: (pymysql.err.OperationalError) (<NUM>, 'Lost connection to MySQL server during query')",3162,1384,813,365.0,ERROR,nova_api,db_connection,1.0,False
-42,User <HEX> is disabled. from <IP>,3120,911,903,365.0,ERROR,keystone,auth_failure,1.0,False
-37,Could not find user: <*>,3037,916,874,364.0,ERROR,keystone,auth_failure,1.0,False
-95,Ceph pool 'volumes' is at <NUM> of usable capacity (nearfull_ratio=<NUM>),2671,647,0,37.0,WARNING,cinder,disk_io_degradation,1.0,False
-81,"Host <HOST> under memory pressure: ksmd sharing <NUM> pages, kswapd active, MemAvailable <NUM> MB",2196,3893,303,100.0,WARNING,nova_compute,memory_pressure,1.0,False
-90,Project <HEX> is at <NUM> of its ram quota (<NUM>/<NUM> MB),2175,1689,1911,219.0,WARNING,nova_api,quota_pressure,1.0,False
-79,"Free memory on <HOST> is <NUM> MB (<NUM> of <NUM> MB, reserved_host_memory_mb=<NUM>); swap used <NUM> MB",2117,3852,311,102.0,WARNING,nova_compute,memory_pressure,1.0,False
-80,"[instance: <UUID>] Guest memory balloon target not reached: target <NUM> KiB, actual <NUM> KiB",2086,3884,302,97.0,WARNING,nova_compute,memory_pressure,1.0,False
-11,[instance: <UUID>] Setting instance to ERROR state.: nova.exception.MaxRetriesExceeded: Exceeded maximum number of retries. Exhausted all hosts available for retrying build failures for instance <UUID>.,1818,702,452,354.0,ERROR,nova_scheduler,scheduler_error,1.0,False
-59,"[instance: <UUID>] Instance failed to spawn: nova.exception.PortBindingFailed: Binding failed for port <UUID>, please check neutron logs for more information.",1790,352,574,348.0,ERROR,nova_compute,network_error,0.8037555228276878,False
-40,Failed to <*> <*> <*> Timed out waiting for a reply to message ID <HEX>,1759,268,141,281.0,ERROR,nova_scheduler,timeout,1.0,False
-63,"Ceph cluster <UUID> is HEALTH_WARN: Degraded data redundancy: <NUM>/<NUM> objects degraded (<NUM>), <NUM> pgs degraded",1717,1282,133,7.0,WARNING,cinder,disk_io_degradation,1.0,False
-39,"Unable to submit allocation for instance <UUID> (<NUM> {""errors"": [{""status"": <NUM>, ""title"": ""Conflict"", ""detail"": ""There was a conflict when trying to complete your request.\n\n consumer generation conflict - expected null but got <NUM> "", ""code"": ""placement.concurrent_update"", ""request_id"": ""req-<UUID>""}]})",1620,631,417,345.0,ERROR,nova_scheduler,scheduler_error,1.0,False
-34,"[instance: <UUID>] Error from last host: <HOST> (node <HOST>.cloud.internal): ['Traceback (most recent call last):\n', ' File ""/usr/lib/python3/dist-packages/nova/compute/manager.py"", line <NUM>, in _build_and_run_instance\n', 'nova.exception.RescheduledException: Build of instance <UUID> was re-scheduled: internal error: process exited while connecting to monitor\n']",1605,667,450,353.0,ERROR,nova_scheduler,scheduler_error,1.0,False
-67,Lost connection to nova-conductor for reporting service status.,1583,372,388,28.0,WARNING,nova_compute,cascade_indicator,1.0,False
-49,[instance: <UUID>] Failed to allocate network(s): nova.exception.VirtualInterfaceCreateException: Virtual Interface creation failed,1505,402,452,342.0,ERROR,nova_compute,network_error,1.0,False
-32,POST failed.: neutron_lib.exceptions.OverQuota: Quota exceeded for resources: <*>,1443,363,336,355.0,ERROR,neutron,quota_exceeded,1.0,False
-30,Failed reporting state!: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting for a reply to message ID <HEX>,1349,181,85,199.0,ERROR,neutron,timeout,1.0,False
-58,Error while processing VIF ports: RuntimeError: ovs-vsctl: unix:/run/openvswitch/db.sock: database connection failed (Connection refused),1235,367,332,345.0,ERROR,neutron,network_error,1.0,False
-41,Unable to enable dhcp for <UUID>.,1225,352,334,338.0,ERROR,neutron,network_error,1.0,False
-54,"Failed to bind port <UUID> on host <HOST> for vnic_type normal using segments [{'id': '<UUID>', 'network_type': 'vxlan', 'physical_network': None, 'segmentation_id': <NUM>, 'network_id': '<UUID>'}]",1203,387,301,331.0,ERROR,neutron,network_error,1.0,False
-44,Failed to process compatible router: <UUID>,1098,336,314,339.0,ERROR,neutron,network_error,1.0,False
-60,Error updating resources for node <HOST>.: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting for a reply to message ID <HEX>,1096,215,156,267.0,ERROR,nova_compute,timeout,1.0,False
-68,OVS is dead. OVSNeutronAgent will keep running and checking OVS status periodically.,1089,332,406,24.0,WARNING,neutron,cascade_indicator,1.0,False
-74,[<UUID>] AMQP server on <IP> is unreachable: [Errno <NUM>] Connection reset by peer. Trying again in <NUM> seconds.: ConnectionResetError: [Errno <NUM>] Connection reset by peer,1065,207,0,4.0,ERROR,neutron,network_error,1.0,True
-46,[instance: <UUID>] Driver failed to attach volume <UUID> at /dev/vdb: libvirt.libvirtError: internal error: unable to execute QEMU command 'blockdev-add': error connecting: Connection timed out,1052,206,257,329.0,ERROR,nova_compute,io_error,1.0,False
-50,Unexpected exception in API method: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting for a reply to message ID <HEX>,949,160,108,234.0,ERROR,nova_api,timeout,1.0,False
-78,"Over capacity for MEMORY_MB on resource provider <UUID>. Needed: <NUM>, Used: <NUM>, Capacity: <NUM>",940,2214,161,97.0,WARNING,nova_scheduler,memory_pressure,1.0,False
-51,[instance: <UUID>] Timeout waiting for ['network-vif-plugged-<UUID>'] for instance with vm_state building and task_state spawning. Event states are: network-vif-plugged-<UUID>: timed out after <NUM> seconds: eventlet.timeout.Timeout: <NUM> seconds,933,195,136,273.0,ERROR,nova_compute,timeout,1.0,False
-55,[instance: <UUID>] Failed to start libvirt guest: libvirt.libvirtError: Timed out during operation: cannot acquire state change lock (held by monitor=remoteDispatchDomainGetBlockInfo),923,210,189,271.0,ERROR,nova_compute,timeout,1.0,False
-10,Backup id <UUID>: create failed: rbd.Timeout: [errno <NUM>] RBD operation timeout (error diffing image),875,224,170,307.0,ERROR,cinder,io_error,1.0,False
-62,Ceph cluster <UUID> is HEALTH_WARN: <NUM> osds down; <*> (<HOST>) is down,854,0,114,6.0,WARNING,cinder,disk_io_degradation,1.0,False
-69,[instance: <UUID>] Timed out waiting for compute <HOST> to acknowledge build_and_run_instance: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting for a reply to message ID <HEX>,852,78,83,16.0,ERROR,nova_scheduler,timeout,1.0,False
-56,Error connecting to ceph cluster.,814,157,195,309.0,ERROR,cinder,io_error,1.0,False
-84,POST failed.: neutron_lib.exceptions.IpAddressGenerationFailure: No more IP addresses available on network <UUID>.,813,0,334,6.0,ERROR,neutron,resource_exhausted,1.0,False
-25,[instance: <UUID>] Failed to detach volume <UUID> from /dev/vdb: nova.exception.DeviceDetachFailed: Device detach failed for vdb: Run out of attempts to detach the device vdb from instance <UUID>. The device is still attached to the guest.,812,200,222,322.0,ERROR,nova_compute,io_error,1.0,False
-36,Failed to copy image <UUID> to volume: <UUID>,802,160,156,293.0,ERROR,cinder,io_error,1.0,False
-22,VolumeLimitExceeded: Maximum number of volumes allowed (<NUM>) exceeded for quota 'volumes'.,794,187,189,312.0,ERROR,cinder,quota_exceeded,1.0,False
-45,"Quota exceeded for <HEX>, tried to create <*> volume <*> of <*> already consumed).",794,186,213,314.0,ERROR,cinder,quota_exceeded,1.0,False
-72,[<UUID>] AMQP server on <IP> is unreachable: [Errno <NUM>] ECONNREFUSED. Trying again in <NUM> seconds.: ConnectionRefusedError: [Errno <NUM>] ECONNREFUSED,729,66,0,6.0,ERROR,nova_compute,network_error,1.0,False
-47,Failed synchronizing routers due to RPC error: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting for a reply to message ID <HEX>,678,160,77,205.0,ERROR,neutron,timeout,1.0,False
-57,Unable to delete busy volume <UUID>: rbd.ImageBusy: [errno <NUM>] RBD image is busy (error removing image),626,146,146,303.0,ERROR,cinder,io_error,1.0,False
-48,"DB exceeded retry limit.: oslo_db.exception.DBDeadlock: (pymysql.err.OperationalError) (<NUM>, 'Deadlock found when trying to get lock; try restarting transaction')",528,246,134,282.0,ERROR,neutron,db_connection,1.0,False
-73,Unexpected error while reporting service status: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting for a reply to message ID <HEX>,511,56,0,6.0,ERROR,nova_compute,timeout,1.0,False
-76,Timed out waiting for nova-conductor. Is it running? Or did this service start before nova-conductor? Reattempting establishment of nova-conductor connection...,509,29,0,6.0,WARNING,nova_compute,cascade_indicator,1.0,False
-75,volume service is down. (host: <HOST>@rbd-ceph),506,34,0,6.0,WARNING,cinder,cascade_indicator,1.0,False
-52,Unable to retrieve volume stats for backend rbd-ceph: rados.TimedOut: [errno <NUM>] RADOS timed out (error connecting to the cluster),452,77,120,167.0,ERROR,cinder,timeout,1.0,False
-53,Unable to validate token: Request to https://keystone-int.cloud.internal:<NUM>/v3/auth/tokens timed out,388,101,132,211.0,ERROR,nova_api,timeout,1.0,False
-70,Error updating resources for node <HOST>.: libvirt.libvirtError: Timed out during operation: cannot acquire state change lock (held by monitor=remoteDispatchDomainMemoryStats),385,57,37,10.0,ERROR,nova_compute,timeout,1.0,False
-33,"Failed to retrieve allocation candidates from placement API for filters: {'resources': {'VCPU': <NUM>, 'MEMORY_MB': <NUM>, 'DISK_GB': <NUM>}} Got <NUM>: <html><body><h1><NUM> Gateway Time-out</h1> The server didn't respond in time. </body></html>.",349,90,84,206.0,ERROR,nova_scheduler,timeout,1.0,False
-29,"(pymysql.err.OperationalError) (<NUM>, ""MySQL server has gone away (BrokenPipeError(<NUM>, 'Broken pipe'))"")",328,206,87,217.0,ERROR,keystone,db_connection,1.0,False
-3,Timed out waiting for port <UUID> to become ACTIVE after binding on host <HOST>,322,95,80,195.0,ERROR,neutron,timeout,1.0,False
-43,"Caught error: <class 'oslo_db.exception.DBConnectionError'> (pymysql.err.OperationalError) (<NUM>, 'Lost connection to MySQL server during query')",308,161,112,214.0,ERROR,cinder,db_connection,1.0,False
-89,Failed to schedule instances: nova.exception_Remote.NoValidHost_Remote: No valid host was found. There are not enough hosts available.,291,2262,0,20.0,ERROR,nova_scheduler,resource_exhausted,1.0,False
-88,[instance: <UUID>] Setting instance to ERROR state.: nova.exception.NoValidHost: No valid host was found. There are not enough hosts available.,290,2254,0,22.0,ERROR,nova_scheduler,resource_exhausted,1.0,False
-61,An unexpected error prevented the server from fulfilling your request: timed out,279,86,108,163.0,ERROR,keystone,timeout,1.0,False
-64,[instance: <UUID>] Failed to snapshot image: rbd.Timeout: [errno <NUM>] RBD operation timeout (error creating snapshot b'snap' from b'<UUID>_disk'),236,73,19,7.0,ERROR,nova_compute,io_error,1.0,False
-65,Volume <UUID>: create failed: rados.TimedOut: [errno <NUM>] RADOS timed out (error connecting to the cluster),199,0,17,6.0,ERROR,cinder,io_error,1.0,False
-71,"Port <UUID> on network <UUID> not bound, no agent of type Open vSwitch agent registered on host <HOST>",184,74,97,7.0,WARNING,neutron,cascade_indicator,1.0,False
-92,Compute service nova-compute on host <HOST> reported down; instances on it are unreachable,142,30,71,4.0,WARNING,nova_api,cascade_indicator,1.0,True
-98,"Quota exceeded for <*> Requested <NUM>, but already used <NUM> of <NUM> <*>",139,33,19,15.0,ERROR,nova_api,quota_exceeded,1.0,False
-87,[instance: <UUID>] Build of instance <UUID> was re-scheduled: Insufficient compute resources: Free memory <NUM> MB < requested <NUM> MB.,104,709,0,15.0,ERROR,nova_compute,resource_exhausted,1.0,False
-96,Bad response code while validating token: <NUM>,94,0,77,2.0,ERROR,neutron,auth_failure,1.0,True
-97,Marking memcached server <IP> dead for <NUM> seconds,89,0,76,2.0,WARNING,keystone,cascade_indicator,1.0,True
-100,"DB exceeded retry limit.: oslo_db.exception.DBConnectionError: (pymysql.err.OperationalError) (<NUM>, ""Can't connect to MySQL server on '<IP>' ([Errno <NUM>] Connection refused)"")",70,126,15,2.0,ERROR,nova_api,db_connection,1.0,True
-102,Error from libvirt while getting domain info for <*> [Error Code <NUM>] internal error: client socket is closed,45,7,21,1.0,ERROR,nova_compute,io_error,1.0,True
-93,[instance: <UUID>] Error trying to reschedule: nova.exception.InstanceNotRunning: Instance <UUID> is not running.,42,10,11,4.0,ERROR,nova_compute,io_error,1.0,True
-86,"Router <UUID> transitioned to backup, VRRP master lost on <HOST>",35,15,0,2.0,WARNING,neutron,cascade_indicator,1.0,True
-85,Router <UUID> transition to master failed: keepalived process for router exited unexpectedly,34,24,0,2.0,ERROR,neutron,network_error,1.0,True
-94,[instance: <UUID>] Failed to evacuate instance from host <HOST>: nova.exception.ComputeServiceInUse: Compute service of <HOST> is still in use.,27,6,16,4.0,ERROR,nova_api,io_error,1.0,True
-77,Unhandled error: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting for a reply to message ID <HEX>,19,5,0,4.0,CRITICAL,nova_compute,timeout,1.0,True
-66,Unhandled error: rados.TimedOut: [errno <NUM>] RADOS timed out (error connecting to the cluster),16,0,1,4.0,CRITICAL,cinder,io_error,1.0,True
-103,Error updating resources for node <HOST>.: libvirt.libvirtError: Cannot recv data: Connection reset by peer,13,6,6,1.0,ERROR,nova_compute,timeout,1.0,True
-82,Unhandled error: libvirt.libvirtError: Failed to connect socket to '/var/run/libvirt/libvirt-sock': Connection refused,8,1,3,4.0,CRITICAL,nova_compute,timeout,1.0,True
-101,"Unhandled error: oslo_db.exception.DBError: (pymysql.err.OperationalError) (<NUM>, ""Unknown column 'instances.compute_id' in 'field list'"")",5,0,0,1.0,CRITICAL,nova_api,db_connection,1.0,True
-99,"Unhandled error: oslo_db.exception.DBError: (pymysql.err.ProgrammingError) (<NUM>, ""Table 'neutron.ml2_port_binding_levels' doesn't exist"")",2,0,0,1.0,CRITICAL,neutron,db_connection,1.0,True
--1,<eğitimde görülmemiş şablon>,0,5239,113,0.0,ERROR,neutron,auth_failure,0.7044095665171899,False
+7,"<IP> <*> <*> HTTP/<NUM>"" status: <NUM> len: <NUM> time: <NUM>",15238.0,3770.0,3926.0,365.0,WARNING,nova_api,slow_response,1.0,False
+17,Function <*> run outlasted interval by <NUM> sec,14869.0,4095.0,3836.0,365.0,WARNING,neutron,slow_response,1.0,False
+5,"QueuePool overflow in use: <NUM>/<NUM> connections (pool_size=<NUM>, checked out <NUM>)",11613.0,2722.0,2931.0,365.0,WARNING,nova_api,connection_pool_warn,1.0,False
+2,Project <HEX> is at <NUM> of its <*> quota <*>,8933.0,2229.0,2886.0,365.0,WARNING,nova_api,quota_pressure,1.0,False
+8,"Connection pool is full, discarding connection: <*> Connection pool size: <NUM>",6989.0,1689.0,1748.0,365.0,WARNING,nova_api,connection_pool_warn,1.0,False
+4,[instance: <UUID>] Disk vda latency high: avg write latency <NUM> ms over last <NUM> (rbd volumes/volume-<UUID>),5979.0,1189.0,1404.0,365.0,WARNING,nova_compute,disk_io_degradation,1.0,False
+24,"[<UUID>] A recoverable connection/channel error occurred, trying to reconnect: [Errno <NUM>] Connection reset by peer",5591.0,1990.0,1568.0,365.0,WARNING,neutron,cascade_indicator,1.0,False
+6,"Number of call queues is <NUM>, greater than warning threshold: <*> There could be a leak. Increasing threshold to: <NUM>",5440.0,1466.0,1418.0,365.0,WARNING,nova_scheduler,connection_pool_warn,1.0,False
+9,"Host <HOST> under memory pressure: ksmd sharing <NUM> pages, kswapd active, MemAvailable <NUM> MB",5196.0,1549.0,1997.0,365.0,WARNING,nova_compute,memory_pressure,1.0,False
+15,Ceph pool 'volumes' is at <NUM> of usable capacity (nearfull_ratio=<NUM>),5120.0,1170.0,1238.0,364.0,WARNING,cinder,disk_io_degradation,1.0,False
+21,"Over capacity for MEMORY_MB on resource provider <HOST>. Needed: <NUM>, Used: <NUM>, Capacity: <NUM>",4716.0,1519.0,1864.0,365.0,WARNING,nova_scheduler,memory_pressure,1.0,False
+18,Slow request: <*> /v3/auth/tokens took <NUM>,4332.0,1077.0,743.0,364.0,WARNING,keystone,slow_response,1.0,False
+14,"Filtering removed all hosts for the request with instance ID '<UUID>'. Filter results: ['AvailabilityZoneFilter: (start: <NUM>, end: <NUM>)', 'ComputeFilter: (start: <NUM>, end: <NUM>)', 'ComputeCapabilitiesFilter: (start: <NUM>, end: <NUM>)', 'ImagePropertiesFilter: (start: <NUM>, end: <NUM>)', 'ServerGroupAntiAffinityFilter: (start: <NUM>, end: <NUM>)', 'ServerGroupAffinityFilter: (start: <NUM>, end: <NUM>)']",4282.0,830.0,1456.0,364.0,WARNING,nova_scheduler,scheduler_degradation,1.0,False
+10,Backup <UUID> of volume <UUID> is progressing slowly: <NUM> MB/s (expected >= <NUM> MB/s),4108.0,732.0,950.0,365.0,WARNING,cinder,disk_io_degradation,1.0,False
+1,Scheduling took <NUM> for request <UUID>; placement returned <NUM> allocation candidates,3467.0,634.0,1140.0,363.0,WARNING,nova_scheduler,slow_response,1.0,False
+25,Got no allocation candidates from the Placement API. This could be due to insufficient resources or a temporary occurrence as compute nodes start up.,3416.0,644.0,1139.0,363.0,WARNING,nova_scheduler,scheduler_degradation,1.0,False
+62,[instance: <UUID>] Rescheduling instance <UUID> after build failure on <HOST>: attempt <NUM> of <NUM>,3298.0,1020.0,833.0,340.0,WARNING,nova_scheduler,scheduler_degradation,1.0,False
+11,"Database connection was found disconnected; reconnecting: oslo_db.exception.DBConnectionError: (pymysql.err.OperationalError) (<NUM>, 'Lost connection to MySQL server during query')",2969.0,689.0,752.0,365.0,ERROR,cinder,db_connection,1.0,False
+22,Seems service nova-compute on host <HOST> is down. Last heartbeat was <NUM>-<NUM>-<NUM> <*> Elapsed time is <NUM>,2855.0,1084.0,736.0,357.0,WARNING,nova_scheduler,cascade_indicator,1.0,False
+35,"DB error, retrying: (pymysql.err.OperationalError) (<NUM>, 'Deadlock found when trying to get lock; try restarting transaction')",2768.0,661.0,740.0,365.0,WARNING,neutron,connection_pool_warn,1.0,False
+61,Agent healthcheck: found <NUM> dead agents out of <NUM>: Open vSwitch agent last heartbeat <NUM>-<NUM>-<NUM> <NUM>:<NUM>:<NUM> on <HOST>,2537.0,1044.0,640.0,342.0,WARNING,neutron,cascade_indicator,1.0,False
+36,Unable to validate token: Identity server rejected authorization necessary to fetch token data,2298.0,444.0,393.0,348.0,ERROR,neutron,auth_failure,1.0,False
+12,"Lock ""compute_resources"" acquired by ""nova.compute.resource_tracker.ResourceTracker.instance_claim"" :: waited <NUM>",2291.0,709.0,554.0,354.0,WARNING,nova_compute,slow_response,1.0,False
+30,[instance: <UUID>] RBD clone of image <UUID> for instance took <NUM>,1964.0,365.0,461.0,352.0,WARNING,nova_compute,disk_io_degradation,1.0,False
+33,"Ceph cluster <UUID> is HEALTH_WARN: <NUM> slow ops, oldest one blocked for <NUM> sec, daemons <*> have slow ops.",1864.0,339.0,390.0,355.0,WARNING,cinder,disk_io_degradation,1.0,False
+45,Failed to compute_task_build_instances: No valid host was found. There are not enough hosts available.,1826.0,368.0,674.0,347.0,WARNING,nova_scheduler,scheduler_degradation,1.0,False
+38,"Memcache client pool exhausted: <NUM>/<NUM> connections in use, waiting for a free connection",1759.0,373.0,265.0,336.0,WARNING,keystone,connection_pool_warn,1.0,False
+19,[instance: <UUID>] Took <NUM> seconds to spawn the instance on the hypervisor.,1742.0,298.0,343.0,343.0,WARNING,nova_compute,slow_response,1.0,False
+51,"Only <NUM> allocation candidates returned for flavor <*> (requested <NUM> VCPU, <NUM> MB); weighed best host <HOST> has <NUM> MB free",1636.0,275.0,525.0,339.0,WARNING,nova_scheduler,scheduler_degradation,1.0,False
+59,Error connecting to ceph cluster.,1568.0,269.0,322.0,353.0,ERROR,cinder,io_error,1.0,False
+41,"Free memory on <HOST> is <NUM> MB (<NUM> of <NUM> MB, reserved_host_memory_mb=<NUM>); swap used <NUM> MB",1500.0,476.0,592.0,341.0,WARNING,nova_compute,memory_pressure,1.0,False
+32,"[instance: <UUID>] Guest memory balloon target not reached: target <NUM> KiB, actual <NUM> KiB",1481.0,448.0,567.0,347.0,WARNING,nova_compute,memory_pressure,1.0,False
+48,Failed to <*> <*> <*> Timed out waiting for a reply to message ID <HEX>,1351.0,387.0,376.0,347.0,ERROR,nova_scheduler,timeout,1.0,False
+27,[instance: <UUID>] Setting instance to ERROR state.: nova.exception.MaxRetriesExceeded: Exceeded maximum number of retries. Exhausted all hosts available for retrying build failures for instance <UUID>.,1080.0,489.0,337.0,220.0,ERROR,nova_scheduler,scheduler_error,1.0,False
+28,Authorization failed. The request you have made requires authentication. from <IP>,1059.0,279.0,240.0,337.0,ERROR,keystone,auth_failure,1.0,False
+42,"[instance: <UUID>] Instance failed to spawn: nova.exception.PortBindingFailed: Binding failed for port <UUID>, please check neutron logs for more information.",1058.0,275.0,272.0,327.0,ERROR,nova_compute,network_error,1.0,False
+82,"Router <UUID> transitioned to backup, VRRP master lost on <HOST>",1047.0,359.0,201.0,26.0,WARNING,neutron,cascade_indicator,1.0,False
+83,"Port <UUID> on network <UUID> not bound, no agent of type Open vSwitch agent registered on host <HOST>",1013.0,447.0,290.0,53.0,WARNING,neutron,cascade_indicator,1.0,False
+26,[instance: <UUID>] Failed to detach volume <UUID> from /dev/vdb: nova.exception.DeviceDetachFailed: Device detach failed for vdb: Run out of attempts to detach the device vdb from instance <UUID>. The device is still attached to the guest.,966.0,261.0,256.0,340.0,ERROR,nova_compute,io_error,1.0,False
+55,Unable to enable dhcp for <UUID>.,935.0,317.0,309.0,296.0,ERROR,neutron,network_error,1.0,False
+34,Failed to copy image <UUID> to volume: <UUID>,935.0,176.0,229.0,303.0,ERROR,cinder,io_error,1.0,False
+23,Timed out waiting for port <UUID> to become ACTIVE after binding on host <HOST>,916.0,202.0,230.0,303.0,ERROR,neutron,timeout,1.0,False
+44,User <HEX> is disabled. from <IP>,869.0,233.0,205.0,323.0,ERROR,keystone,auth_failure,1.0,False
+54,"Failed to retrieve allocation candidates from placement API for filters: {'resources': {'VCPU': <NUM>, 'MEMORY_MB': <NUM>, 'DISK_GB': <NUM>}} Got <NUM>: <html><body><h1><NUM> Gateway Time-out</h1> The server didn't respond in time. </body></html>.",848.0,211.0,226.0,310.0,ERROR,nova_scheduler,timeout,1.0,False
+3,"[instance: <UUID>] Error from last host: <HOST> (node <HOST>.cloud.internal): ['Traceback (most recent call last):\n', ' File ""/usr/lib/python3/dist-packages/nova/compute/manager.py"", line <NUM>, in _build_and_run_instance\n', 'nova.exception.RescheduledException: Build of instance <UUID> was re-scheduled: internal error: process exited while connecting to monitor\n']",802.0,431.0,193.0,210.0,ERROR,nova_scheduler,scheduler_error,1.0,False
+20,[instance: <UUID>] Timeout waiting for ['network-vif-plugged-<UUID>'] for instance with vm_state building and task_state spawning. Event states are: network-vif-plugged-<UUID>: timed out after <NUM> seconds: eventlet.timeout.Timeout: <NUM> seconds,795.0,219.0,216.0,279.0,ERROR,nova_compute,timeout,1.0,False
+67,Marking memcached server <IP> dead for <NUM> seconds,787.0,221.0,65.0,37.0,WARNING,keystone,cascade_indicator,1.0,False
+49,Failed reporting state!: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting for a reply to message ID <HEX>,781.0,250.0,249.0,295.0,ERROR,neutron,timeout,1.0,False
+66,Failed synchronizing routers due to RPC error: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting for a reply to message ID <HEX>,747.0,163.0,159.0,183.0,ERROR,neutron,timeout,1.0,False
+46,[instance: <UUID>] Failed to start libvirt guest: libvirt.libvirtError: Timed out during operation: cannot acquire state change lock (held by monitor=remoteDispatchDomainGetBlockInfo),704.0,284.0,168.0,241.0,ERROR,nova_compute,timeout,1.0,False
+69,Bad response code while validating token: <NUM>,694.0,93.0,18.0,19.0,ERROR,nova_api,auth_failure,1.0,False
+56,An unexpected error prevented the server from fulfilling your request: timed out,691.0,133.0,83.0,227.0,ERROR,keystone,timeout,1.0,False
+40,Unexpected exception in API method: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting for a reply to message ID <HEX>,683.0,251.0,184.0,259.0,ERROR,nova_api,timeout,1.0,False
+53,Failed to validate token: The request you have made requires authentication.,670.0,153.0,89.0,239.0,ERROR,keystone,auth_failure,1.0,False
+52,Error while processing VIF ports: RuntimeError: ovs-vsctl: unix:/run/openvswitch/db.sock: database connection failed (Connection refused),669.0,156.0,156.0,242.0,ERROR,neutron,network_error,1.0,False
+16,Failed to process compatible router: <UUID>,656.0,183.0,142.0,192.0,ERROR,neutron,network_error,1.0,False
+65,"Failed to bind port <UUID> on host <HOST> for vnic_type normal using segments [{'id': '<UUID>', 'network_type': 'vxlan', 'physical_network': None, 'segmentation_id': <NUM>, 'network_id': '<UUID>'}]",643.0,155.0,166.0,237.0,ERROR,neutron,network_error,1.0,False
+71,volume service is down. (host: <HOST>@rbd-ceph),640.0,71.0,114.0,58.0,WARNING,cinder,cascade_indicator,1.0,False
+50,Unable to validate token: Request to https://keystone-int.cloud.internal:<NUM>/v3/auth/tokens timed out,631.0,129.0,96.0,205.0,ERROR,nova_api,timeout,1.0,False
+72,OVS is dead. OVSNeutronAgent will keep running and checking OVS status periodically.,628.0,249.0,205.0,46.0,WARNING,neutron,cascade_indicator,1.0,False
+60,Unable to retrieve volume stats for backend rbd-ceph: rados.TimedOut: [errno <NUM>] RADOS timed out (error connecting to the cluster),607.0,91.0,120.0,237.0,ERROR,cinder,timeout,1.0,False
+39,[instance: <UUID>] Failed to allocate network(s): nova.exception.VirtualInterfaceCreateException: Virtual Interface creation failed,575.0,166.0,171.0,202.0,ERROR,nova_compute,network_error,1.0,False
+63,[instance: <UUID>] Driver failed to attach volume <UUID> at /dev/vdb: libvirt.libvirtError: internal error: unable to execute QEMU command 'blockdev-add': error connecting: Connection timed out,565.0,75.0,125.0,215.0,ERROR,nova_compute,io_error,1.0,False
+95,Ceph cluster <UUID> is HEALTH_WARN: <NUM> osds down; <*> (<HOST>) is down,538.0,3.0,75.0,38.0,WARNING,cinder,disk_io_degradation,1.0,False
+80,[instance: <UUID>] Timed out waiting for compute <HOST> to acknowledge build_and_run_instance: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting for a reply to message ID <HEX>,512.0,290.0,136.0,32.0,ERROR,nova_scheduler,timeout,1.0,False
+99,"Ceph cluster <UUID> is HEALTH_WARN: Degraded data redundancy: <NUM>/<NUM> objects degraded (<NUM>), <NUM> pgs degraded",512.0,13.0,122.0,37.0,WARNING,cinder,disk_io_degradation,1.0,False
+43,Backup id <UUID>: create failed: rbd.Timeout: [errno <NUM>] RBD operation timeout (error diffing image),495.0,66.0,94.0,202.0,ERROR,cinder,io_error,1.0,False
+13,Project <HEX> is at <NUM> of its ram quota (<NUM>/<NUM> MB),490.0,117.0,159.0,264.0,WARNING,nova_api,quota_pressure,1.0,False
+37,"Unable to submit allocation for instance <UUID> (<NUM> {""errors"": [{""status"": <NUM>, ""title"": ""Conflict"", ""detail"": ""There was a conflict when trying to complete your request.\n\n consumer generation conflict - expected null but got <NUM> "", ""code"": ""placement.concurrent_update"", ""request_id"": ""req-<UUID>""}]})",486.0,139.0,122.0,266.0,ERROR,nova_scheduler,scheduler_error,1.0,False
+70,Lost connection to nova-conductor for reporting service status.,477.0,186.0,168.0,65.0,WARNING,nova_compute,cascade_indicator,1.0,False
+84,Compute service nova-compute on host <HOST> reported down; instances on it are unreachable,474.0,218.0,146.0,25.0,WARNING,nova_api,cascade_indicator,1.0,False
+31,"(pymysql.err.OperationalError) (<NUM>, ""MySQL server has gone away (BrokenPipeError(<NUM>, 'Broken pipe'))"")",442.0,97.0,118.0,220.0,ERROR,keystone,db_connection,1.0,False
+58,Error updating resources for node <HOST>.: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting for a reply to message ID <HEX>,420.0,192.0,121.0,159.0,ERROR,nova_compute,timeout,1.0,False
+81,Router <UUID> transition to master failed: keepalived process for router exited unexpectedly,412.0,76.0,112.0,13.0,ERROR,neutron,network_error,1.0,False
+57,"DB exceeded retry limit.: oslo_db.exception.DBDeadlock: (pymysql.err.OperationalError) (<NUM>, 'Deadlock found when trying to get lock; try restarting transaction')",398.0,82.0,120.0,213.0,ERROR,neutron,db_connection,1.0,False
+47,"Caught error: <class 'oslo_db.exception.DBConnectionError'> (pymysql.err.OperationalError) (<NUM>, 'Lost connection to MySQL server during query')",354.0,83.0,101.0,186.0,ERROR,cinder,db_connection,1.0,False
+75,[<UUID>] AMQP server on <IP> is unreachable: [Errno <NUM>] Connection reset by peer. Trying again in <NUM> seconds.: ConnectionResetError: [Errno <NUM>] Connection reset by peer,335.0,331.0,210.0,8.0,ERROR,neutron,network_error,1.0,False
+68,Unhandled error: pymemcache.exceptions.MemcacheUnexpectedCloseError,320.0,34.0,15.0,19.0,CRITICAL,keystone,timeout,1.0,False
+78,Error updating resources for node <HOST>.: libvirt.libvirtError: Timed out during operation: cannot acquire state change lock (held by monitor=remoteDispatchDomainMemoryStats),316.0,178.0,77.0,21.0,ERROR,nova_compute,timeout,1.0,False
+79,Unhandled error: libvirt.libvirtError: Failed to connect socket to '/var/run/libvirt/libvirt-sock': Connection refused,311.0,176.0,76.0,21.0,CRITICAL,nova_compute,timeout,1.0,False
+64,Could not find user: <*>,307.0,60.0,81.0,209.0,ERROR,keystone,auth_failure,1.0,False
+96,Unhandled error: rados.TimedOut: [errno <NUM>] RADOS timed out (error connecting to the cluster),258.0,0.0,34.0,23.0,CRITICAL,cinder,io_error,1.0,False
+97,Volume <UUID>: create failed: rados.TimedOut: [errno <NUM>] RADOS timed out (error connecting to the cluster),256.0,0.0,30.0,24.0,ERROR,cinder,io_error,1.0,False
+98,[instance: <UUID>] Failed to snapshot image: rbd.Timeout: [errno <NUM>] RBD operation timeout (error creating snapshot b'snap' from b'<UUID>_disk'),244.0,0.0,39.0,23.0,ERROR,nova_compute,io_error,1.0,False
+29,Unable to delete busy volume <UUID>: rbd.ImageBusy: [errno <NUM>] RBD image is busy (error removing image),207.0,50.0,51.0,162.0,ERROR,cinder,io_error,1.0,False
+90,"Unhandled error: oslo_db.exception.DBConnectionError: (pymysql.err.OperationalError) (<NUM>, ""Can't connect to MySQL server on '<IP>' ([Errno <NUM>] Connection refused)"")",198.0,23.0,63.0,18.0,CRITICAL,nova_scheduler,db_connection,1.0,False
+85,[instance: <UUID>] Failed to evacuate instance from host <HOST>: nova.exception.ComputeServiceInUse: Compute service of <HOST> is still in use.,192.0,105.0,60.0,11.0,ERROR,nova_api,io_error,1.0,False
+86,[instance: <UUID>] Error trying to reschedule: nova.exception.InstanceNotRunning: Instance <UUID> is not running.,174.0,122.0,48.0,11.0,ERROR,nova_compute,io_error,1.0,False
+73,Timed out waiting for nova-conductor. Is it running? Or did this service start before nova-conductor? Reattempting establishment of nova-conductor connection...,144.0,106.0,74.0,17.0,WARNING,nova_compute,cascade_indicator,1.0,False
+94,"[instance: <UUID>] Failed to update instance: oslo_db.exception.DBConnectionError: (pymysql.err.OperationalError) (<NUM>, 'WSREP has not yet prepared node for application use')",120.0,13.0,38.0,18.0,ERROR,nova_scheduler,db_connection,1.0,False
+74,[<UUID>] AMQP server on <IP> is unreachable: [Errno <NUM>] ECONNREFUSED. Trying again in <NUM> seconds.: ConnectionRefusedError: [Errno <NUM>] ECONNREFUSED,118.0,118.0,76.0,7.0,ERROR,nova_scheduler,network_error,1.0,False
+93,"GET failed.: sqlalchemy.exc.TimeoutError: QueuePool limit of size <NUM> overflow <NUM> reached, connection timed out, timeout <NUM> (Background on this error at: https://sqlalche.me/e/<NUM>/3o7r)",116.0,15.0,34.0,17.0,ERROR,neutron,db_connection,1.0,False
+89,"Placement API unexpected error: QueuePool limit of size <NUM> overflow <NUM> reached, connection timed out, timeout <NUM>",115.0,12.0,33.0,18.0,ERROR,nova_scheduler,db_connection,1.0,False
+76,Unhandled error: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting for a reply to message ID <HEX>,109.0,83.0,54.0,8.0,CRITICAL,neutron,timeout,1.0,False
+87,"POST failed.: sqlalchemy.exc.TimeoutError: QueuePool limit of size <NUM> overflow <NUM> reached, connection timed out, timeout <NUM> (Background on this error at: https://sqlalche.me/e/<NUM>/3o7r)",108.0,11.0,33.0,16.0,ERROR,neutron,db_connection,1.0,False
+92,"Unexpected exception in API method: sqlalchemy.exc.TimeoutError: QueuePool limit of size <NUM> overflow <NUM> reached, connection timed out, timeout <NUM> (Background on this error at: https://sqlalche.me/e/<NUM>/3o7r)",107.0,14.0,23.0,17.0,ERROR,nova_api,db_connection,1.0,False
+91,"Placement API unexpected error: (pymysql.err.OperationalError) (<NUM>, 'WSREP has not yet prepared node for application use')",94.0,14.0,28.0,16.0,ERROR,nova_scheduler,db_connection,1.0,False
+88,"DB exceeded retry limit.: oslo_db.exception.DBConnectionError: (pymysql.err.OperationalError) (<NUM>, ""Can't connect to MySQL server on '<IP>' ([Errno <NUM>] Connection refused)"")",89.0,23.0,16.0,14.0,ERROR,nova_api,db_connection,1.0,False
+77,Unexpected error while reporting service status: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting for a reply to message ID <HEX>,39.0,30.0,32.0,7.0,ERROR,nova_compute,timeout,1.0,False
+-1,<eğitimde görülmemiş şablon>,0.0,0.0,0.0,0.0,,,,,False

@@ -29,12 +29,12 @@ BIRIM = {"vcpu": "vCPU", "memory": "GB", "disk": "TB"}
 def capacity_block(r: str, d: pd.Timestamp) -> dict:
     """d günü sonundaki doluluk ve eşiğe kalan süre; yalnız d'ye kadar gerçekleşmiş hatalarla."""
     from cloudmon.asama2 import data
-    from cloudmon.asama3 import best_config, capacity, chosen_pool, level, linear_forecast
+    from cloudmon.asama3 import best_config, capacity, chosen_pool, final_path, level
     from cloudmon.ileri import conformal_now
     from cloudmon.ttt import NC, actual, first_cross, load
     U, cap, L = data()[2][r], float(capacity()[r].loc[d]), float(level(r, d))
     pool = chosen_pool(r)
-    path = linear_forecast(best_config(r, pool, C.FINAL_FAMILY), r, d)[0]
+    path = final_path(best_config(r, pool, C.FINAL_FAMILY), r, d)[0]
     df, _ = load("model", f"{C.FINAL_FAMILY}__{pool}", r)
     ttt = float(first_cross(path[None], np.array([L]))[0])
     iv = conformal_now(df, r, d, path)["80"]
@@ -65,7 +65,7 @@ def shap_block() -> dict:
     out = {}
     for r in C.RESOURCES:
         u = S[r][S[r]["secilen_havuz"]]["ufuklar"]["30"]
-        out[r] = {"ilk_ozellikler": [o["ozellik"] for o in u["ilk10"] if o["grup"] != "takvim_yapisal"][:3],
+        out[r] = {"ilk_ozellikler": [o["ozellik"] for o in u["ilk10"] if o["grup"] not in ("takvim_yapisal", "ufuk")][:3],
                   "grup_payi_yuzde": {g: round(100 * v, 1) for g, v in u["grup_payi"].items()}}
     return out
 
@@ -151,9 +151,9 @@ def pick(A: Ariza, span: tuple[str, str], adet: dict, rng: np.random.Generator) 
         ttt = pd.Series(first_cross(df.loc[D].to_numpy(), np.array([level(r, x) for x in D])), D)
         oc = 100 * data()[2][r].loc[D] / capacity()[r].loc[D]
         yakin[r] = ((ttt <= C.S4_TTT_NEAR) | (oc >= C.THRESHOLDS[r] - C.AUDIT_APPROACH_PP)).reindex(gun).to_numpy()
-    cev = np.zeros(len(idx), bool)                   # herhangi bir olay/bakım/değişikliğe ±72 saat
+    cev = np.zeros(len(idx), bool)                   # herhangi bir olay/bakım/değişikliğe ±S4_QUIET_HOURS
     for s, f in zip(ev["start"], ev["end"]):
-        cev |= (idx + 73 * HOUR > s) & (idx - 72 * HOUR <= f)
+        cev |= (idx + (C.S4_QUIET_HOURS + 1) * HOUR > s) & (idx - C.S4_QUIET_HOURS * HOUR <= f)
     rz = [c for c in X.columns if c.endswith(f"__rz{C.HOURLY_ROBUST_WIN}") and
           c.startswith(("l_toplam", "l_sablon_", "l_servis_", "l_seviye_", "l_host_"))]
     anom = (X[rz].max(axis=1) >= A.z_th).rolling(C.S4_ANOMALY_HOURS, min_periods=1).max().loc[idx].to_numpy() > 0

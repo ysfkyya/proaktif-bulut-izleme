@@ -7,7 +7,7 @@ from pathlib import Path
 
 # --- Yollar ---------------------------------------------------------------
 ROOT = Path(__file__).resolve().parents[2]
-DATA_RAW = ROOT / "safir-data"          # ham veri (değiştirilmez, git dışı)
+DATA_RAW = ROOT / "sentetik-veri"       # SENTETİK ham veri (uretec/uret.py; SHA256SUMS ile dondurulmuş)
 DATA_INTERIM = ROOT / "data" / "interim"
 DATA_PROCESSED = ROOT / "data" / "processed"
 RESULTS = ROOT / "results"
@@ -123,8 +123,8 @@ STAGE2_DIR = RESULTS / "asama2"
 # İlk başlangıç: 90 günlük ufuk modelinin ≥ 60 eğitim satırı olan ilk gün
 # (WARMUP_END + 90 gün + ~60 gün). Son başlangıç: veri sonundan bir gün önce.
 BACKTEST_START = "2025-07-15"
-FINAL_FAMILY = "ridge"            # Aşama 2'de önceden belirlenen kuralla seçilen aile
-EXTRA_FAMILIES = ["lasso", "lgbm", "xgb", "catboost"]   # ek tablo (karar: 2026-12-03)
+FINAL_FAMILY = "catboost"         # sentetik veride Aşama 2'de önceden belirlenen kuralla seçilen aile
+EXTRA_FAMILIES = ["ridge", "lasso", "lgbm", "xgb"]   # ek tablo (karar: 2026-12-03)
 TREE_REFIT_DAYS = 7               # ağaç modelleri haftada bir yeniden eğitilir
 BASELINES_S3 = ["naif", "dogrusal_trend", "theil_sen", "ets"]
 COEF_HORIZONS = [1, 7, 30, 90]    # SHAP için katsayıların saklandığı ufuklar
@@ -163,6 +163,7 @@ LLM_MAX_TOKENS = 8000
 LLM_MAX_USD = 2.5                    # bütün deneyin harcama üst sınırı
 LLM_PRICE = (4.0, 20.0)              # $/milyon belirteç (girdi, çıktı); Batch API yarısı
 LLM_KEY_FILE = Path.home() / ".anthropic_key"     # proje dışında; içeriği hiçbir yere yazılmaz
+S4_QUIET_HOURS = 24                  # sakin an: hiçbir olaya bu kadar yakın değil (= arıza ana ufku; DURUM.md 2026-12-16)
 S4_TTT_NEAR = 30                     # gün
 S4_ANOMALY_HOURS = 6                 # "aktif anomali" penceresi
 S4_SCENARIOS = {"normal": 3, "esige_yakin": 3, "ariza_oncesi": 3, "ariza_ani": 2, "son_saat": 1}

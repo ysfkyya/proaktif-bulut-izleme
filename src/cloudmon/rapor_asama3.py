@@ -10,6 +10,7 @@ Kullanım: python -m cloudmon.rapor_asama3
 from __future__ import annotations
 
 import json
+import re
 import shutil
 
 import matplotlib
@@ -20,6 +21,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from cloudmon import config as C  # noqa: E402
+from cloudmon.sekil import duzenle  # noqa: E402
 from cloudmon.rapor_asama2 import FIG_THESIS, H_AD, M_AD, R_AD, T_AD  # noqa: E402
 from cloudmon.tex import macros, num  # noqa: E402
 
@@ -76,6 +78,7 @@ def rows_multirow(blocks: dict[str, list[str]]) -> str:
 
 
 def write(name: str, body: str) -> None:
+    body = re.sub(r"& -(?=\d)", "& $-$", body)  # eksi işareti kısa çizgi değil
     (C.THESIS_GEN / f"tablo_asama3_{name}.tex").write_text(HDR + body, encoding="utf-8")
 
 
@@ -279,7 +282,9 @@ def macro_dict(S: dict, I: dict, SH: dict) -> dict:
             f"SecilenHavuz{R}": H_AD[K[r]["secilen_havuz"]].lower(),
             f"KapsamaModel{R}": f2(K[r]["yontemler"][sec]["aralik"].get("konformal_80", {}).get("kapsama")),
             f"KapsamaBoot{R}": f2(K[r]["yontemler"][tr]["aralik"].get("bootstrap_80", {}).get("kapsama")),
-            f"SbirFark{R}": num(T["S1"][r]["ort_fark"], 1), f"SbirP{R}": pval(T["S1"][r]["p_holm"]),
+            f"SbirFark{R}": num(T["S1"][r]["ort_fark"], 1), f"SbirKazanc{R}": num(-T["S1"][r]["ort_fark"], 1),
+            f"LogKazanc{R}": num(abs(T["S2"]["ttt"][r]["ort_fark"]), 1), f"LogP{R}": pval(T["S2"]["ttt"][r]["p_holm"]),
+            f"DmBirP{R}": pval(T["S2"]["dm_h1"][r]["p_holm"]), f"SbirP{R}": pval(T["S1"][r]["p_holm"]),
             f"MaseOtuzModel{R}": f2(K[r]["yontemler"][sec]["kullanim_mase"]["30"]),
             f"MaseOtuzEts{R}": f2(K[r]["yontemler"]["ets"]["kullanim_mase"]["30"]),
         })
@@ -360,7 +365,7 @@ def figure(S: dict) -> str:
     fig.tight_layout()
     C.FIGURES.mkdir(parents=True, exist_ok=True)
     p = C.FIGURES / "asama3_ttt_zaman.png"
-    fig.savefig(p, dpi=200)
+    duzenle(fig).savefig(p, dpi=200)
     plt.close(fig)
     FIG_THESIS.mkdir(parents=True, exist_ok=True)
     shutil.copy(p, FIG_THESIS / p.name)

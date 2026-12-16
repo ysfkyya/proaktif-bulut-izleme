@@ -1,0 +1,191 @@
+{
+ "donem": {
+  "vcpu": {
+   "2025 ikinci yarı": {
+    "n": 116.0,
+    "model_mae": 7.318965517241379,
+    "trend_mae": 7.4655172413793105,
+    "ets_mae": 9.362068965517242
+   },
+   "Doğrulama": {
+    "n": 68.0,
+    "model_mae": 9.5,
+    "trend_mae": 20.83823529411765,
+    "ets_mae": 22.397058823529413
+   },
+   "Test": {
+    "n": 49.0,
+    "model_mae": 21.73469387755102,
+    "trend_mae": 30.53061224489796,
+    "ets_mae": 35.10204081632653
+   }
+  },
+  "memory": {
+   "2025 ikinci yarı": {
+    "n": 106.0,
+    "model_mae": 7.415094339622642,
+    "trend_mae": 25.452830188679247,
+    "ets_mae": 23.69811320754717
+   },
+   "Doğrulama": {
+    "n": 52.0,
+    "model_mae": 7.865384615384615,
+    "trend_mae": 13.865384615384615,
+    "ets_mae": 17.557692307692307
+   },
+   "Test": {
+    "n": 56.0,
+    "model_mae": 13.767857142857142,
+    "trend_mae": 28.446428571428573,
+    "ets_mae": 31.428571428571427
+   }
+  },
+  "disk": {
+   "2025 ikinci yarı": {
+    "n": 91.0,
+    "model_mae": 23.571428571428573,
+    "trend_mae": 21.681318681318682,
+    "ets_mae": 18.032967032967033
+   },
+   "Doğrulama": {
+    "n": 69.0,
+    "model_mae": 8.768115942028986,
+    "trend_mae": 19.92753623188406,
+    "ets_mae": 28.594202898550726
+   },
+   "Test": {
+    "n": 80.0,
+    "model_mae": 6.425,
+    "trend_mae": 9.825,
+    "ets_mae": 9.6375
+   }
+  }
+ },
+ "ornek": {
+  "kapsanan": 19,
+  "toplam": 28,
+  "mae": 8.821428571428571
+ },
+ "shap_ilk_log": {
+  "vcpu": [
+   "Log: zamanlayıcı (şablon 14), 7 günlük ortalama"
+  ],
+  "memory": [
+   "Log: bellek baskısı (şablon 41), 7 günlük ortalama",
+   "Log: bellek baskısı (şablon 21), 7 günlük ortalama"
+  ],
+  "disk": [
+   "Log: disk G/Ç (şablon 15), 7 günlük ortalama"
+  ]
+ },
+ "shap_ilk10": {
+  "vcpu": [
+   "Disk (en yüksek), 90 günlük eğim",
+   "Hedef gün: cumartesi",
+   "Tahmin ufku",
+   "Hedef gün: pazar",
+   "Başlangıç günü: pazar",
+   "Bellek (en yüksek), 90 günlük eğim",
+   "Başlangıç günü: cumartesi",
+   "Bellek (en yüksek), 1 gün önce",
+   "Disk (en yüksek), 1 gün önce",
+   "Log: zamanlayıcı (şablon 14), 7 günlük ortalama"
+  ],
+  "memory": [
+   "Makine sayısı (ortalama), 1 gün önce",
+   "Log: bellek baskısı (şablon 41), 7 günlük ortalama",
+   "Makine sayısı (en yüksek), 1 gün önce",
+   "Tahmin ufku",
+   "Hedef gün: cumartesi",
+   "Disk (ortalama), 90 günlük eğim",
+   "Hedef gün: pazar",
+   "Log: bellek baskısı (şablon 21), 7 günlük ortalama",
+   "Bellek (en yüksek), 90 günlük eğim",
+   "API isteği (ortalama), 30 günlük sapma"
+  ],
+  "disk": [
+   "Bellek (en yüksek), 90 günlük eğim",
+   "Log: disk G/Ç (şablon 15), 7 günlük ortalama",
+   "Tahmin ufku",
+   "Bellek (en yüksek), 30 günlük eğim",
+   "Bellek yüzdesi (en yüksek), 30 günlük eğim",
+   "vCPU (ortalama), 90 günlük eğim",
+   "vCPU (en yüksek), 90 günlük eğim",
+   "API gecikmesi (ortalama), 30 günlük eğim",
+   "API isteği (en yüksek), 30 günlük ortalama",
+   "Disk (ortalama), 90 günlük eğim"
+  ]
+ },
+ "log_oncul": {
+  "vcpu": {
+   "log_gelecek": 0.7550026432507545,
+   "gecmis_gelecek": 0.4042987660612238,
+   "n": 331
+  },
+  "memory": {
+   "log_gelecek": 0.8330658037042429,
+   "gecmis_gelecek": 0.6035744185200015,
+   "n": 331
+  },
+  "disk": {
+   "log_gelecek": 0.5932780724612029,
+   "gecmis_gelecek": 0.5105286843611745,
+   "n": 331
+  }
+ },
+ "ariza_oncul": {
+  "Doğrulama_Var_model_log": "27/28",
+  "Doğrulama_Var_model_metrik_log": "25/28",
+  "Doğrulama_Var_taban_robust_z": "26/28",
+  "Doğrulama_Yok_model_log": "1/4",
+  "Doğrulama_Yok_model_metrik_log": "2/4",
+  "Doğrulama_Yok_taban_robust_z": "4/4",
+  "Test_Var_model_log": "21/22",
+  "Test_Var_model_metrik_log": "16/22",
+  "Test_Var_taban_robust_z": "21/22",
+  "Test_Yok_model_log": "1/7",
+  "Test_Yok_model_metrik_log": "0/7",
+  "Test_Yok_taban_robust_z": "6/7"
+ },
+ "yanlis_uyari": {
+  "epizot": 12,
+  "belirti_kaynakli": 8,
+  "onceki_ariza_sonrasi": 0,
+  "belirti_sayisi": 4,
+  "uyari_verilen_belirti": 3
+ },
+ "onceki": {
+  "onceki": {
+   "Log satırı": "770.410",
+   "Arıza ve bozulma (toplam / test)": "71 / 10",
+   "Öncül belirti kaydı olan olay": "\\%30",
+   "Testte eşik üstü gün (vCPU / bellek / disk)": "1 / 0 / 0",
+   "Seçilen model ailesi": "Ridge",
+   "vCPU: model / trend hatası (gün)": "43,0 / 52,4",
+   "Bellek: model / trend hatası (gün)": "33,0 / 30,3",
+   "Disk: model / trend hatası (gün)": "21,0 / 22,4",
+   "Testte önceden yakalanan arıza (24 saat)": "2/10",
+   "Testte günlük yanlış uyarı": "0,36",
+   "S1 yanıtı": "kısmen",
+   "S2 yanıtı": "hayır",
+   "S3 yanıtı": "hayır",
+   "S4 yanıtı": "kısmen"
+  },
+  "bu_calisma": {
+   "Log satırı": "273.104",
+   "Arıza ve bozulma (toplam / test)": "180 / 29",
+   "Öncül belirti kaydı olan olay": "\\%74",
+   "Testte eşik üstü gün (vCPU / bellek / disk)": "43 / 36 / 12",
+   "Seçilen model ailesi": "CatBoost",
+   "vCPU: model / trend hatası (gün)": "11,0 / 16,2",
+   "Bellek: model / trend hatası (gün)": "9,2 / 23,4",
+   "Disk: model / trend hatası (gün)": "13,6 / 17,2",
+   "Testte önceden yakalanan arıza (24 saat)": "22/29",
+   "Testte günlük yanlış uyarı": "0,14",
+   "S1 yanıtı": "evet",
+   "S2 yanıtı": "kısmen",
+   "S3 yanıtı": "evet",
+   "S4 yanıtı": "kısmen"
+  }
+ }
+}

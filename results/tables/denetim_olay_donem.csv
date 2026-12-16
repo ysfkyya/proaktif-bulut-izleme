@@ -1,5 +1,5 @@
 kind,egitim,dogrulama,test
-change,7,4,1
-degradation,19,3,4
-incident,25,14,6
+change,18,5,6
+degradation,19,5,4
+incident,100,27,25
 maintenance,12,3,3

@@ -16,7 +16,9 @@ Girdi, bir karar anındaki durumu özetleyen yapılandırılmış bir JSON belge
 Belgede her kaynağın doluluğu, eşiği, tahmini eşiğe kalan süresi, yüzde 80'lik tahmin aralığı ve aynı yöntemin o güne kadarki başarısı; tahmini en çok etkileyen özellikler; son \OneriPencere{} saatteki log anomalileri ve 24 saatlik arıza olasılığı bulunmaktadır.
 Ham log satırları modele gönderilmemektedir.
 Eşiğe kalan süre, karar anından önceki son tamamlanmış günün verisiyle hesaplanmıştır.
-Arıza olasılığı, \autoref{sec:b-ariza}'teki olumsuz sonuç nedeniyle modelin ölçülmüş güvenilirliğiyle birlikte verilmiştir.
+Arıza olasılığı, modelin ölçülmüş güvenilirliğiyle (testte yakalanan olay sayısı ve rastgele uyarıdan iyi olup olmadığı) birlikte verilmiştir.
+Bu güvenilirlik bilgisi test döneminin tamamından geldiğinden, dönemin başındaki senaryolarda gerçek kullanımda henüz bilinemeyecek bir değerdir; bu, düzeneğin bir sınırlılığıdır.
+Belgenin biçimi bir örnekle Ek-\ref{ek:istem}'de verilmektedir.
 
 Dil modelinden her öneri için öncelik, tür, bileşen, başlık, gerekçe, kanıt alanları ve en çok üç aksiyon istenmiştir.
 Tür ve bileşen kapalı birer sözlükten seçilmekte, çıktı biçimi bir JSON şemasıyla zorunlu kılınmaktadır.
@@ -24,7 +26,7 @@ Kanıt alanları, gerekçenin dayandığı girdi alanının yolunu ve değerini 
 İstemde yalnızca girdideki sayı, tarih ve bileşenlerin kullanılması, yeni sayı hesaplanmaması ve gerek yoksa öneri yazılmaması istenmiştir.
 
 Deneyde Anthropic firmasının \OneriModel{} modeli kullanılmıştır.
-İstem, doğrulama döneminden seçilen ve değerlendirmeye girmeyen bir senaryoda bir kez denenmiş, girdiye haftanın günleri eklendikten sonra dondurulmuştur.
+İstem, önceki veri kümesinde doğrulama döneminden seçilen ve değerlendirmeye girmeyen bir senaryoda denenerek dondurulmuş, yeni veride değiştirilmeden kullanılmıştır.
 
 \subsection{Kural Motoru}
 \label{sec:oneri-kural}
@@ -41,9 +43,10 @@ Arıza olasılığı uyarı eşiğini geçtiğinde platformun izlenmesi önerili
 
 Değerlendirme, test döneminden seçilen \OneriSenaryo{} karar anında yapılmıştır.
 Üç senaryo sakin, üçü bir kaynağın eşiğine yakın, üçü bir arızadan hemen önceki, ikisi arıza sırasındaki bir saattir; sonuncusu verinin son saatidir.
-Sakin ve eşiğe yakın saatler, 72 saat çevresinde hiçbir olay ya da bakım bulunmayan ve anomali içermeyen saatlerden rastgele seçilmiştir.
+Sakin ve eşiğe yakın saatler, \OneriSakinSaat{} saat çevresinde hiçbir olay ya da bakım bulunmayan ve anomali içermeyen saatlerden rastgele seçilmiştir.
+Önceki veri kümesinde bu pencere 72 saatti; yeni veride arızalar daha sık olduğundan bu koşulu sağlayan yeterli saat kalmamış ve pencere, hiçbir dil modeli yanıtı alınmadan önce kısaltılmıştır.
 Arıza öncesi senaryolar, olayın başladığı saatten önceki son saatin sonunda kurulmuştur.
-Arıza sırasındaki senaryolar, \autoref{sec:b-ariza-tespit}'te görüldüğü gibi log bilgisinin asıl olay başladıktan sonra oluşması nedeniyle eklenmiştir.
+Arıza sırasındaki senaryolar, log anomalilerinin en belirgin olduğu durumu da kapsamak için eklenmiştir.
 Senaryo türü ve olay kaydı modele verilmemiştir.
 Her senaryo \OneriTekrar{} kez çalıştırılmış, böylece \OneriYanit{} yanıt elde edilmiştir.
 
@@ -54,6 +57,7 @@ S4 sorusu için deneylerden önce üç koşul belirlenmiştir.
 Birinci koşul (H1a) olgu tutarlılığıdır.
 Başlık, gerekçe ve aksiyonlardaki her sayı, tarih, saat ve bileşen adı otomatik olarak çıkarılmış ve girdide aranmıştır.
 Yuvarlanmış değerler kabul edilmiş, girdideki değerlerden hesaplanmış yeni sayılar ise uydurma sayılmıştır.
+Örneğin girdide doluluk 81,2 ve eşik 85 iken ``eşiğe 3,8 puan kaldı'' ifadesi, 3,8 değeri girdide bulunmuyorsa uydurma sayılır.
 Uydurma oranı, girdide karşılığı bulunmayan iddiaların bütün iddialara oranıdır.
 Kanıt alanlarında ise belirtilen yolun girdide bulunması ve yazılan değerin o yoldaki değere eşit olması aranmıştır.
 Her iki oranın da en çok yüzde 5 olması gerekmektedir.
@@ -65,7 +69,7 @@ $A_i$ ve $A_j$ aynı senaryonun iki tekrarındaki öneri kümelerini gösterdiğ
     J(A_i, A_j) = \frac{|A_i \cap A_j|}{|A_i \cup A_j|}
     \label{eq:jaccard}
 \end{equation}
-biçiminde hesaplanmış ve bütün tekrar çiftlerinin ortalamasının en az 0,8 olması istenmiştir.
+biçiminde hesaplanmış ve Denklem~(\ref{eq:jaccard}) ile bulunan değerin bütün tekrar çiftlerindeki ortalamasının en az 0,8 olması istenmiştir.
 Aynı öneri farklı sözcüklerle yazılabileceğinden kümelerin ögeleri serbest başlıklar değil, tür ve bileşen çiftleridir; başlıklardaki sözcüklerin benzerliği ayrıca raporlanmıştır.
 
 Üçüncü koşul (H1c) yararlılıktır.

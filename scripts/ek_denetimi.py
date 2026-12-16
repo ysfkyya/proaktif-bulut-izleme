@@ -12,8 +12,8 @@ import sys
 
 # Son sayının okunuşunun son ünlüsü ve sert ünsüzle bitip bitmediği
 OKUNUS = {0: ("ı", False), 1: ("i", False), 2: ("i", False), 3: ("ü", True), 4: ("ö", True),
-          5: ("e", True), 6: ("ı", False), 7: ("i", False), 8: ("i", True), 9: ("u", False)}
-ONLAR = {1: ("u", False), 2: ("i", False), 3: ("u", False), 4: ("ı", False), 5: ("i", False),
+          5: ("e", True), 6: ("ı", False), 7: ("i", False), 8: ("i", False), 9: ("u", False)}
+ONLAR = {1: ("u", False), 2: ("i", False), 3: ("u", False), 4: ("ı", True), 5: ("i", False),
          6: ("ı", True), 7: ("i", True), 8: ("e", False), 9: ("a", False)}
 KALIN = set("aıou")
 
@@ -32,7 +32,7 @@ def bulunma_eki(sayi: int) -> str:
 def main(pdf: str) -> int:
     text = subprocess.run(["pdftotext", pdf, "-"], capture_output=True, text=True).stdout
     hatalar = []
-    for m in re.finditer(r"(Şekil|Tablo|Bölüm|Denklem) (\d+(?:\.\d+)*)[’'](d[ae]|t[ae])\b", text):
+    for m in re.finditer(r"(Şekil|Tablo|Bölüm|Denklem) \(?(\d+(?:\.\d+)*)\)?[’'](n?d[ae]|t[ae])(?=n\b|ki\b|\b)", text):
         dogru = bulunma_eki(int(m.group(2).split(".")[-1]))
         if m.group(3) != dogru:
             hatalar.append(f"{m.group(0)}  →  {m.group(1)} {m.group(2)}’{dogru}")

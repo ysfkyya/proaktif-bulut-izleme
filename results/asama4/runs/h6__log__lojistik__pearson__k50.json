@@ -1,1 +1,1 @@
-{"H": 6, "havuz": "log", "model": "lojistik", "yontem": "pearson", "k": 50, "gercek_k": 50, "parametre": {"C": 0.05132347525675517, "class_weight": "balanced"}, "cv_prauc": 0.042670358479290744, "dogrulama_prauc": 0.11231985147946073, "taban_oran": 0.05062537224538416, "sure_sn": 2.8}
+{"H": 6, "havuz": "log", "model": "lojistik", "yontem": "pearson", "k": 50, "gercek_k": 50, "parametre": {"C": 6.958780103230356, "class_weight": null}, "cv_prauc": 0.3901720835664492, "dogrulama_prauc": 0.3457371021216765, "taban_oran": 0.095002474022761, "sure_sn": 5.1}

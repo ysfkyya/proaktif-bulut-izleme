@@ -1,0 +1,58 @@
+% =====================================================================
+% EKLER — tablolar ve metinler python -m cloudmon.rapor_ek / rapor_asama5 ile üretilir
+% =====================================================================
+\begin{ekler}
+\renewcommand{\thechapter}{\theeklercounter}
+\renewcommand{\thetable}{\theeklercounter.\arabic{table}}
+\label{ek:ozellik}
+
+\section*{Seçilen Kapasite Özellikleri}
+
+Özellik adları üç bölümden oluşur: kaynak öneki, temel seri ve dönüşüm.
+Önek m metrik, l log, c kapasite, t takvim özelliklerini gösterir.
+Örneğin m\_memory\_used\_gb\_max\_\_egim30, günlük en yüksek kullanılan bellek miktarının son 30 gündeki eğimidir.
+\autoref{tab:ek-secilen}, kapasite modellerinde bütün eğitim verisiyle yapılan seçimin ilk 25 özelliğini Türkçe açıklamalarıyla vermektedir.
+Şablon numaraları, Drain yönteminin verdiği kimliklerdir.
+
+\begingroup
+\small
+\begin{longtable}{lrl}
+    \caption{Kapasite modellerinde eğitim verisiyle seçilen ilk 25 özellik}
+    \label{tab:ek-secilen} \\
+    \hline
+    Kaynak & Sıra & Özellik \\
+    \hline
+    \endfirsthead
+    \multicolumn{3}{l}{Tablo \thetable. (Devam)} \\
+    \hline
+    Kaynak & Sıra & Özellik \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \tabloinput{uretilen/tablo_ek_secilen.tex}
+\end{longtable}
+\endgroup
+\end{ekler}
+
+\begin{ekler}
+\renewcommand{\thechapter}{\theeklercounter}
+\renewcommand{\thetable}{\theeklercounter.\arabic{table}}
+\label{ek:istem}
+
+\section*{Öneri Katmanının İstemi, Örnek Girdisi ve Örnek Yanıtı}
+
+Dil modeline her çağrıda aynı sistem istemi ve o karar anının girdisi verilmiştir.
+Sistem istemi aşağıdadır.
+
+\lstinputlisting[style=ekmetin]{uretilen/istem.txt}
+
+Arıza uyarısının etkin olduğu 20.06.2026 tarihli senaryonun girdisi aşağıdadır.
+Bazı iç içe alanlar yer kazanmak için aynı satıra yazılmıştır.
+
+\lstinputlisting[style=ekmetin]{uretilen/ornek_girdi.txt}
+
+Bu girdiye birinci tekrarda verilen yanıt, okunabilir biçime getirilerek aşağıda verilmiştir.
+
+\lstinputlisting[style=ekmetin]{uretilen/ornek_yanit.txt}
+\end{ekler}

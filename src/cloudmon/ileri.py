@@ -26,7 +26,7 @@ from scipy.stats import theilslopes
 from cloudmon import config as C
 from cloudmon.asama2 import DAY, data
 from cloudmon.asama2 import LINEAR
-from cloudmon.asama3 import (HS, best_config, chosen_pool, level, linear_forecast, trend_bootstrap,
+from cloudmon.asama3 import (HS, best_config, chosen_pool, final_path, level, linear_forecast, trend_bootstrap,
                              trend_windows, tree_fit, tree_forecast)
 from cloudmon.taban import forecast as taban_forecast
 from cloudmon.ttt import NC, best_trend, errors, first_cross, load
@@ -114,7 +114,7 @@ def main() -> None:
         d = U.index.max()
         pool = chosen_pool(r)
         cfg = best_config(r, pool, C.FINAL_FAMILY)
-        path, feats, _ = linear_forecast(cfg, r, d)
+        path, feats = final_path(cfg, r, d)
         L = level(r, d)
         ttt = float(first_cross(path[None], np.array([L]))[0])
         name = f"{C.FINAL_FAMILY}_{pool}"
@@ -139,7 +139,7 @@ def main() -> None:
                                                     encoding="utf-8")
     for r, o in out.items():
         a = o["aralik"]
-        print(f"{r:7s} %{o['doluluk_yuzde']:.1f} dolu (eşik %{o['esik_yuzde']:.0f}) | Ridge TTT: "
+        print(f"{r:7s} %{o['doluluk_yuzde']:.1f} dolu (eşik %{o['esik_yuzde']:.0f}) | {C.FINAL_FAMILY} TTT: "
               f"{o['tahmini_ttt_gun'] or '>90'} gün ({o['tahmini_tarih']}) %80 [{a['80']['alt']:.0f}, "
               f"{a['80']['ust']:.0f}] %95 [{a['95']['alt']:.0f}, {a['95']['ust']:.0f}] | geçmiş MAE "
               f"{o['gecmis_basari']['mae_gun']:.0f} gün, geç %{100 * o['gecmis_basari']['gec_orani']:.0f} | "

@@ -1,6 +1,5 @@
 % =====================================================================
-% MALZEME VE YÖNTEM — Özellik Üretimi (TASLAK, 2026-11-29)
-% Yeni Malzeme ve Yöntem bölümüne \input ile eklenecektir.
+% MALZEME VE YÖNTEM — Özellik Üretimi
 % Metindeki tüm sayılar uretilen/asama1.tex makrolarından ve uretilen/tablo_*.tex
 % dosyalarından gelir (python -m cloudmon.tex); elle sayı yazılmaz.
 % Gereken önyükleme: \input{uretilen/asama1.tex} (tez.tex önsözünde bir kez).
@@ -10,7 +9,7 @@
 \label{sec:ozellik}
 
 Makine öğrenmesi modelleri ham kayıtları doğrudan kullanamaz; her zaman adımı için sayısal bir girdi vektörü bekler.
-Bu bölümde, Safir Bulut platformundan alınan ham metrik ve log kayıtlarından bu girdi vektörlerinin nasıl oluşturulduğu adım adım açıklanmaktadır.
+Bu bölümde, \autoref{sec:veri}'de tanıtılan ham metrik ve log kayıtlarından bu girdi vektörlerinin nasıl oluşturulduğu adım adım açıklanmaktadır.
 Bölümde her özelliğin hangi ham kayıttan, hangi işlemle ve hangi gerekçeyle türetildiği gösterilmekte, sayılar ise doğrudan sonuç dosyalarından alınmaktadır.
 
 \subsection{Temel Kavramlar}
@@ -31,15 +30,15 @@ Bu dört düzey arasındaki ilişki \autoref{fig:ozellik-akis}'te gösterilmekte
         ok/.style={->, >=stealth, thick},
         etiket/.style={font=\footnotesize, align=center}]
         % 1. sütun: ham değişkenler
-        \node[kutu] (met) at (0, 0)    {\textbf{Metrik tablosu}\\\HamMetrikSutun{} sütun, \MetrikSatir{} saat};
-        \node[kutu] (log) at (0, -2.2) {\textbf{Ham loglar}\\\LogSatir{} satır};
+        \node[kutu] (met) at (0, 0)    {Metrik tablosu\\\HamMetrikSutun{} sütun, \MetrikSatir{} saat};
+        \node[kutu] (log) at (0, -2.2) {Ham loglar\\\LogSatir{} satır};
         % 2. sütun: Drain
-        \node[kutu] (drn) at (4.7, -2.2) {\textbf{Drain}\\log iletilerinden şablon çıkarımı};
+        \node[kutu] (drn) at (4.7, -2.2) {Drain\\log iletilerinden şablon çıkarımı};
         % 3. sütun: temel seriler ve türetilmiş özellikler
         \node[kutu, minimum height=3.5cm] (tem) at (9.4, -1.1)
-            {\textbf{Temel seriler}\\[2pt]gün ya da saat başına\\en yüksek, ortalama\\ve sayım};
-        \node[kutu] (tur) at (9.4, -5.2) {\textbf{Türetilmiş özellikler}\\günlük \OzellikGunluk{}, saatlik \OzellikSaatlik{}};
-        \node[kutu] (sec) at (2.35, -5.2) {\textbf{Seçilmiş özellikler}\\$k$ = 25, 50, 100 ya da tümü};
+            {Temel seriler\\[2pt]gün ya da saat başına\\en yüksek, ortalama\\ve sayım};
+        \node[kutu] (tur) at (9.4, -5.2) {Türetilmiş özellikler\\günlük \OzellikGunluk{}, saatlik \OzellikSaatlik{}};
+        \node[kutu] (sec) at (2.35, -5.2) {Seçilmiş özellikler\\$k$ = 25, 50, 100 ya da tümü};
         % oklar
         \draw[ok] (met.east) -- (met.east -| tem.west);
         \draw[ok] (log) -- (drn);
@@ -47,7 +46,7 @@ Bu dört düzey arasındaki ilişki \autoref{fig:ozellik-akis}'te gösterilmekte
         \draw[ok] (tem) -- node[etiket, left] {dönüşüm\\(gecikme, fark,\\kayan istatistik)} (tur);
         \draw[ok] (tur) -- node[etiket, above] {özellik seçimi} (sec);
     \end{tikzpicture}
-    \caption{Ham değişkenlerden seçilmiş özelliklere uzanan özellik üretim akışı.}
+    \caption{Ham değişkenlerden seçilmiş özelliklere uzanan özellik üretim akışı}
     \label{fig:ozellik-akis}
 \end{figure}
 
@@ -69,9 +68,10 @@ Bu alanların hangilerinin özellik üretiminde kullanıldığı ve gerekçeleri
 
 \begin{table}[htbp]
     \centering
-    \caption{Ham log alanlarının özellik üretimindeki kullanımı.}
+    \caption{Ham log alanlarının özellik üretimindeki kullanımı}
     \label{tab:log-alanlari}
-    \begin{tabular}{p{2.8cm}p{2.4cm}p{8.6cm}}
+    \small
+    \begin{tabular}{p{2.8cm}p{2.4cm}p{8.4cm}}
         \hline
         Alan & Kullanım & Gerekçe \\
         \hline
@@ -80,8 +80,8 @@ Bu alanların hangilerinin özellik üretiminde kullanıldığı ve gerekçeleri
         Önem seviyesi & Sayım serisi & WARNING, ERROR ve CRITICAL oranları sorunun ciddiyetini gösterir. \\
         Sunucu adı & Sunucu grubu & Tek tek sunucular yerine rol grupları (kontrol, API, ağ, hesaplama kuşakları) kullanılır; böylece yeni eklenen sunucular yeni sütun gerektirmez. \\
         Program, logger & Kullanılmadı & Servis grubu ve şablonla büyük ölçüde aynı bilgiyi taşır. \\
-        Hazır kategori & Kullanılmadı & Dışarıdan atanmış bir etikettir; yalnızca Drain şablonlarının doğruluğunu karşılaştırmak için kullanılmıştır. \\
-        Olay kimliği & Atıldı & Satırın hangi arızaya ait olduğunu doğrudan söyler; özellik olarak kullanılması hedef bilginin modele sızması anlamına gelir. \\
+        Hazır kategori & Kullanılmadı & Üreteç tarafından atanmış bir etikettir; yalnızca Drain şablonlarının doğruluğunu karşılaştırmak için kullanılmıştır. \\
+        Olay kimliği & Atıldı & Satırın hangi arızaya ait olduğunu doğrudan söyler; özellik olarak kullanılması sızıntı olurdu. Bu veride bilerek boş bırakılmıştır. \\
         \hline
     \end{tabular}
 \end{table}
@@ -92,7 +92,7 @@ Bu alanların hangilerinin özellik üretiminde kullanıldığı ve gerekçeleri
 Aynı türden log iletileri, içerdikleri kimlik, adres ve sayı gibi değişken parçalar nedeniyle metin olarak birbirinden farklıdır.
 Örneğin bir sanal makinenin disk gecikmesini bildiren iletiler her seferinde farklı bir makine kimliği ve farklı bir gecikme değeri içerir.
 Bu iletileri saymak için önce ortak kalıpları, yani şablonları bulmak gerekir.
-Bu amaçla, log ayrıştırmada yaygın olarak kullanılan ve sabit derinlikli bir ağaç yapısıyla çalışan Drain yöntemi kullanılmıştır.
+Bu amaçla, log ayrıştırmada yaygın olarak kullanılan ve sabit derinlikli bir ağaç yapısıyla çalışan Drain yöntemi \parencite{he2017} kullanılmıştır (\autoref{sec:g-ayristirma}).
 
 Ayrıştırma üç adımda yapılmıştır.
 İlk adımda her satırın başındaki zaman damgası, süreç numarası, önem seviyesi, logger adı ve istek bağlamı ayıklanarak yalnızca ileti metni bırakılmıştır.
@@ -102,14 +102,15 @@ Bir ham log satırının bu adımlardan geçerek şablona dönüşmesi \autoref{
 
 \begin{table}[htbp]
     \centering
-    \caption{Bir ham log satırının şablona dönüşüm adımları.}
+    \caption{Bir ham log satırının şablona dönüşüm adımları}
     \label{tab:drain-ornek}
-    \begin{tabular}{p{2.6cm}p{11.2cm}}
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash\sloppy}p{11.2cm}}
         \hline
         Adım & Sonuç \\
         \hline
-        Ham satır & \texttt{2025-01-01 00:02:21.719 10456 WARNING nova.virt.libvirt.driver [-] [instance: 8a0c31b9-568f-4824-8d63-c459bbd2bf86] Disk vda latency high: avg write latency 302.5 ms over last 60s (rbd volumes/volume-eb16b634-ea96-42be-83c1-85e78bb97efc)} \\
-        Başlık ayıklama & \texttt{[instance: 8a0c31b9-568f-4824-8d63-c459bbd2bf86] Disk vda latency high: avg write latency 302.5 ms over last 60s (rbd volumes/volume-eb16b634-ea96-42be-83c1-85e78bb97efc)} \\
+        Ham satır & \texttt{2025-01-01 00:54:35.912 1594 WARNING nova.virt.libvirt.driver [-] [instance: 1a19c346-1356-5599-68a0-6e0310683076] Disk vda latency high: avg write latency 898.9 ms over last 60s (rbd volumes/volume-dfbb561b-8a4b-6b8d-d840-cc670de081b3)} \\
+        Başlık ayıklama & \texttt{[instance: 1a19c346-1356-5599-68a0-6e0310683076] Disk vda latency high: avg write latency 898.9 ms over last 60s (rbd volumes/volume-dfbb561b-8a4b-6b8d-d840-cc670de081b3)} \\
         Maskeleme ve Drain & \texttt{[instance: \textless{}UUID\textgreater{}] Disk vda latency high: avg write latency \textless{}NUM\textgreater{} ms over last \textless{}NUM\textgreater{} (rbd volumes/volume-\textless{}UUID\textgreater{})} \\
         \hline
     \end{tabular}
@@ -119,19 +120,20 @@ Drain yalnızca eğitim dönemine ait log satırlarıyla eğitilmiş ve bu satı
 Doğrulama ve test dönemlerindeki satırlar yeni şablon oluşturulmadan yalnızca mevcut şablonlarla eşleştirilmiş, hiçbir şablona uymayan satırlar ``eğitimde görülmemiş şablon'' olarak işaretlenmiştir.
 Bu tercih, modelin geleceğe ait log türlerini önceden görmesini önlemektedir.
 Eğitimde görülmemiş şablona düşen satırların oranı doğrulama döneminde yüzde \EslesmeyenDogrulama{} (\EslesmeyenDogrulamaSatir{} satır), test döneminde yüzde \EslesmeyenTest{} (\EslesmeyenTestSatir{} satır) olmuştur.
-Bu satırların büyük bölümü sertifika kaynaklı kimlik doğrulama hataları ile veritabanı bağlantı havuzu sınırı hatalarıdır; bu nedenle eğitimde görülmemiş şablon sayısı kendi başına bir uyarı sinyali olarak özellik havuzuna eklenmiştir.
+Bu sonuç sentetik verinin bir özelliğidir: üreteç bütün dönemde aynı ileti kalıplarını kullanmaktadır.
+Gerçek sistemlerde yazılım sürümleri değiştikçe yeni ileti türleri ortaya çıkar \parencite{zhang2019}; bu nedenle eğitimde görülmemiş şablon sayısı, bu veride hep sıfır olsa da yöntemin bir parçası olarak özellik havuzunda tutulmuştur.
 
-Şablonların anlamlı olup olmadığı, veri kaynağının sağladığı hazır kategori etiketiyle karşılaştırılarak sınanmıştır.
+Şablonların anlamlı olup olmadığı, verideki hazır kategori etiketiyle karşılaştırılarak sınanmıştır.
 Eğitim döneminde her şablonun satırlarının en sık görülen kategoriye düşme oranı, satır sayısıyla ağırlıklandırıldığında yüzde \KategoriSafligi{} bulunmuştur.
-Bu sonuç, Drain'in herhangi bir etiket kullanmadan iletileri anlamlı türlere ayırabildiğini göstermektedir.
+Bu sonuç, Drain'in herhangi bir etiket kullanmadan iletileri türlerine ayırdığını göstermektedir; ancak ileti kalıpları üreteçte tanımlı olduğundan gerçek loglarda bu kadar yüksek bir uyum beklenmemelidir.
 En sık görülen on şablon \autoref{tab:sik-sablonlar}'de verilmektedir.
 
 \begin{table}[htbp]
     \centering
-    \caption{Eğitim döneminde en sık görülen on log şablonu.}
+    \caption{Eğitim döneminde en sık görülen on log şablonu}
     \label{tab:sik-sablonlar}
     \small
-    \begin{tabular}{rllrp{7.4cm}}
+    \begin{tabular}{rllr>{\raggedright\arraybackslash}p{7.1cm}}
         \hline
         No & Servis & Seviye & Satır & Şablon \\
         \hline
@@ -140,9 +142,8 @@ En sık görülen on şablon \autoref{tab:sik-sablonlar}'de verilmektedir.
     \end{tabular}
 \end{table}
 
-Eğitim döneminde \NadirMinGun{} günden az görülen \NadirSablon{} şablon nadir şablon olarak adlandırılmıştır.
-Bu şablonların çoğu yönlendirici yük devri, hesaplama sunucusunun erişilemez olması gibi doğrudan bir arızaya özgü iletilerdir.
-Seyrek oldukları için elenmeleri düşünülebilirse de arıza öngörüsü açısından en değerli sinyalleri taşıdıklarından her biri ayrı özellik olarak tutulmuş, ayrıca toplamları ayrı bir seri olarak eklenmiştir.
+Eğitim döneminde \NadirMinGun{} günden az görülen şablonlar nadir şablon olarak tanımlanmıştır.
+Bu tanım, seyrek ancak arızaya özgü olabilecek iletilerin elenmemesi içindir; bu veride tanıma uyan şablon bulunmamaktadır.
 
 \subsection{Temel Serilerin Oluşturulması}
 \label{sec:ozellik-temel}
@@ -154,13 +155,13 @@ $x_t$ bir metriğin $t$ saatindeki değeri ve $d$ bir gün olmak üzere günlük
     \label{eq:gunluk-toplama}
 \end{equation}
 biçiminde hesaplanmıştır.
-Günlük en yüksek değer, kapasite eşiğinin gün içindeki tepe anında aşılmasını yakalamak için gereklidir; veri denetiminde vCPU kullanımının günlük ortalamada eşiğe hiç ulaşmadığı, buna karşın gün içi tepelerde eşiği aştığı görülmüştür.
+Denklem~(\ref{eq:gunluk-toplama})'deki günlük en yüksek değer, kapasite eşiğinin gün içindeki tepe anında aşılmasını yakalamak için gereklidir; veri denetiminde vCPU eşiğinin günlük en yüksek değere göre ortalamaya göre olduğundan daha çok gün aşıldığı görülmüştür (\autoref{tab:esik-asim}).
 Günlük ortalama ise tepelerin gürültüsünden arınmış kalıcı yük düzeyini temsil eder.
 Böylece \BagimsizMetrik{} metrikten \MetrikTemelSeriGunluk{} günlük metrik temel serisi elde edilmiştir.
 Saatlik havuzda metrikler zaten saatlik olduğundan her metrik doğrudan bir temel seridir.
 
 Log temel serileri, ilgili zaman adımında görülen satırların sayılmasıyla oluşturulmuştur.
-Her Drain şablonu, eğitimde görülmemiş şablonlar, nadir şablonların toplamı, her servis grubu, her önem seviyesi, her sunucu grubu ve toplam satır sayısı için birer sayım serisi üretilmiş; böylece \LogTemelSeri{} log temel serisi elde edilmiştir.
+Her Drain şablonu, eğitimde görülmemiş şablonlar, her servis grubu, her önem seviyesi, her sunucu grubu ve toplam satır sayısı için birer sayım serisi üretilmiş; böylece \LogTemelSeri{} log temel serisi elde edilmiştir.
 
 \subsection{Dönüşümler}
 \label{sec:ozellik-donusum}
@@ -176,16 +177,16 @@ Gecikme dönüşümü serinin $k$ adım önceki değerini verir,
     \label{eq:gecikme}
 \end{equation}
 ve günlük havuzda $k \in \{1, 7, 14, 28\}$ gün, saatlik havuzda $k \in \{1, 24\}$ saat olarak alınmıştır.
-Bir günlük gecikme dünkü düzeyi, yedi ve yirmi sekiz günlük gecikmeler ise haftalık döngüyü ve aylık değişimi modele taşır.
+Denklem~(\ref{eq:gecikme})'deki bir günlük gecikme dünkü düzeyi, yedi ve yirmi sekiz günlük gecikmeler ise haftalık döngüyü ve aylık değişimi modele taşır.
 
-Kayan ortalama ve kayan standart sapma, son $w$ adımın düzeyini ve oynaklığını özetler;
+Kayan ortalama ve kayan standart sapma, son $w$ adımın düzeyini ve oynaklığını özetler,
 \begin{equation}
     \bar{x}_{t,w} = \frac{1}{w} \sum_{j=0}^{w-1} x_{t-j}, \qquad
     s_{t,w} = \sqrt{\frac{1}{w-1} \sum_{j=0}^{w-1} \left(x_{t-j} - \bar{x}_{t,w}\right)^2}
     \label{eq:kayan}
 \end{equation}
 burada günlük metrik serileri için $w \in \{7, 30\}$ gün, günlük log serileri için $w = 7$ gün, saatlik seriler için $w \in \{6, 24\}$ saattir.
-Kayan ortalama tek günlük dalgalanmaların etkisini azaltır, kayan standart sapma ise serinin ne kadar öngörülemez olduğunu gösterir.
+Denklem~(\ref{eq:kayan})'teki kayan ortalama tek günlük dalgalanmaların etkisini azaltır, kayan standart sapma ise serinin ne kadar öngörülemez olduğunu gösterir.
 
 Eğim dönüşümü, son $w$ adımdaki değerlere en küçük kareler yöntemiyle doğru uydurularak hesaplanır,
 \begin{equation}
@@ -194,7 +195,7 @@ Eğim dönüşümü, son $w$ adımdaki değerlere en küçük kareler yöntemiyl
     \label{eq:egim}
 \end{equation}
 burada $\bar{\tau}$ penceredeki zaman indislerinin ortalamasıdır.
-Eğim, kullanımın adım başına ne kadar büyüdüğünü verir ve eşiğe kalan süre için en doğrudan bilgidir; eşiğe kalan pay eğime bölündüğünde kabaca kalan gün sayısı elde edilir.
+Denklem~(\ref{eq:egim}) ile bulunan eğim, kullanımın adım başına ne kadar büyüdüğünü verir ve eşiğe kalan süre için en doğrudan bilgidir; eşiğe kalan pay eğime bölündüğünde kabaca kalan gün sayısı elde edilir.
 Günlük metrik serilerinde $w \in \{7, 30, 90\}$ gün kullanılarak kısa, orta ve uzun vadeli büyüme hızları ayrı ayrı özellik yapılmıştır.
 
 Fark dönüşümü bir önceki adıma göre değişimi verir,
@@ -202,14 +203,14 @@ Fark dönüşümü bir önceki adıma göre değişimi verir,
     \Delta x_t = x_t - x_{t-1}
     \label{eq:fark}
 \end{equation}
-ve özellikle log serilerinde ani artışları yakalar.
+ve Denklem~(\ref{eq:fark}) özellikle log serilerinde ani artışları yakalar.
 Oran dönüşümü bir log serisinin o adımdaki toplam log satırı içindeki payını verir,
 \begin{equation}
     p_t = \frac{x_t}{N_t}
     \label{eq:oran}
 \end{equation}
 burada $N_t$ toplam satır sayısıdır.
-Oran, toplam log hacmi platform büyüdükçe artsa bile hata türlerinin bileşimindeki değişimi görünür kılar.
+Denklem~(\ref{eq:oran}) ile verilen oran, toplam log hacmi platform büyüdükçe artsa bile hata türlerinin bileşimindeki değişimi görünür kılar.
 
 Robust z-skoru, bir değerin yakın geçmişe göre ne kadar olağan dışı olduğunu ölçer,
 \begin{equation}
@@ -217,17 +218,17 @@ Robust z-skoru, bir değerin yakın geçmişe göre ne kadar olağan dışı old
     \label{eq:robustz}
 \end{equation}
 burada $m_{t-1,w}$ ve $q_{t-1,w}$, $t$ adımını içermeyen son $w$ adımın sırasıyla medyanı ve çeyrekler açıklığıdır.
-Çeyrekler açıklığının 1,349'a bölünmesi, normal dağılımda standart sapmaya eşit ve aykırı değerlerden etkilenmeyen bir ölçek verir; paydaya eklenen 1, çoğu zaman sıfır olan sayım serilerinde bölmenin patlamasını önler.
+Denklem~(\ref{eq:robustz})'de çeyrekler açıklığının 1,349'a bölünmesi, normal dağılımda standart sapmaya eşit ve aykırı değerlerden etkilenmeyen bir ölçek verir; paydaya eklenen 1, çoğu zaman sıfır olan sayım serilerinde bölmenin patlamasını önler.
 Metrik serilerinde 1 yerine ölçeğin en az medyanın yüzde biri olması koşulu kullanılmıştır.
-Bu dönüşümün temel gerekçesi, veri denetiminde API istek sayısının birkaç kat, hata oranının ise binlerce kat aralıkta değiştiğinin görülmesidir; böyle bir ortamda sabit mutlak eşikler anlamsızdır ve olağan dışılık ancak serinin kendi geçmişine göre tanımlanabilir.
+Bu dönüşümün temel gerekçesi, veri denetiminde API istek sayısının birkaç kat, hata oranının ise yüzü aşkın kat aralıkta değiştiğinin görülmesidir; böyle bir ortamda sabit mutlak eşikler anlamsızdır ve olağan dışılık ancak serinin kendi geçmişine göre tanımlanabilir.
 Günlük log serilerinde $w = 28$ gün, saatlik serilerde $w = 168$ saat (bir hafta) kullanılmıştır.
 
-Dönüşümlerin hangi temel serilere uygulandığı \autoref{tab:donusumler}'te özetlenmektedir.
+Dönüşümlerin hangi temel serilere uygulandığı \autoref{tab:donusumler}'de özetlenmektedir.
 Şablon serilerine yalnızca üç dönüşüm uygulanmıştır; bir şablonun oranı, farkı ve standart sapması çoğunlukla değerinin kendisiyle aynı bilgiyi taşıdığından bu dönüşümler havuzu gereksiz yere büyütecekti.
 
 \begin{table}[htbp]
     \centering
-    \caption{Temel serilere uygulanan dönüşümler.}
+    \caption{Temel serilere uygulanan dönüşümler}
     \label{tab:donusumler}
     \small
     \begin{tabular}{p{3.6cm}p{5.0cm}p{5.0cm}}
@@ -246,7 +247,7 @@ Bu tek ham değişkenden günlük en yüksek ve günlük ortalama olmak üzere i
 
 \begin{table}[htbp]
     \centering
-    \caption{Kullanılan bellek miktarından (memory\_used\_gb) türetilen günlük özellikler.}
+    \caption{Kullanılan bellek miktarından (memory\_used\_gb) türetilen günlük özellikler}
     \label{tab:bellek-ornek}
     \small
     \begin{tabular}{p{6.6cm}p{7.0cm}}
@@ -263,17 +264,17 @@ Bu tek ham değişkenden günlük en yüksek ve günlük ortalama olmak üzere i
 
 Kurulu kapasite, platform yönetiminin satın alma ve devreye alma kararlarıyla belirlenen ve her an bilinen bir büyüklüktür; bu nedenle tahmin edilmez, dışsal bir girdi olarak kullanılır.
 Her kaynak için kurulu kapasitenin kendisi ve eşiğe kalan mutlak pay olmak üzere iki özellik üretilmiştir.
-$C_t$ kurulu kapasite, $\theta$ yüzde olarak eşik ve $U^{\max}_t$ en yüksek kullanılan miktar olmak üzere eşiğe kalan pay,
+$C_t$ kurulu kapasite, $\theta$ oran olarak eşik (vCPU için 0,85) ve $U^{\max}_t$ en yüksek kullanılan miktar olmak üzere eşiğe kalan pay,
 \begin{equation}
-    P_t = C_t \cdot \frac{\theta}{100} - U^{\max}_t
+    P_t = \theta\, C_t - U^{\max}_t
     \label{eq:pay}
 \end{equation}
 biçiminde tanımlanmıştır.
-Pay, tahmin hedefine en yakın özelliktir; eğim özelliğiyle birlikte kullanıldığında eşiğe kalan sürenin kabaca bir kestirimini taşır.
+Denklem~(\ref{eq:pay}) ile verilen pay, tahmin hedefine en yakın özelliktir; eğim özelliğiyle birlikte kullanıldığında eşiğe kalan sürenin kabaca bir kestirimini taşır.
 
 Takvim özellikleri haftanın günü, hafta sonu olup olmadığı ve Türkiye'deki resmî tatil günleridir; günlük havuza ay ve ayın günü, saatlik havuza ise günün saati eklenmiştir.
 Veri denetiminde API yükünün iş saatlerinde yükselip gece düştüğü ve hafta içi ile hafta sonu arasında belirgin farklar olduğu görülmüştür; bu döngüler takvim özellikleriyle modele aktarılmaktadır.
-Ramazan ve Kurban Bayramı gibi tarihi her yıl değişen tatiller de resmî tatil özelliğiyle temsil edilmektedir.
+Ramazan ve Kurban Bayramı gibi tarihi her yıl değişen tatiller de resmî tatil özelliğine katılmıştır; üreteç yalnızca tarihi sabit olan tatilleri kullandığından bu günler veride bir etki taşımamaktadır.
 
 \subsection{Geleceğe Ait Bilginin Sızmasının Önlenmesi}
 \label{sec:ozellik-sizinti}
@@ -291,11 +292,11 @@ Uzun pencerelerin eğitim verisinin önemli bir bölümünü tüketmemesi için 
 
 Yukarıdaki adımlar sonucunda günlük havuzda \SatirGunluk{} gün için \OzellikGunluk{}, saatlik havuzda \SatirSaatlik{} saat için \OzellikSaatlik{} aday özellik üretilmiştir.
 Özelliklerin gruplara göre dağılımı \autoref{tab:havuz}'da verilmektedir.
-Günlük havuzdaki \OzellikGunluk{} özelliğin \MetrikOzellikGunluk{}'i metrik, \LogOzellikGunluk{}'ü log, \KapasiteOzellikGunluk{}'sı kapasite ve \TakvimOzellikGunluk{}'i takvim kaynaklıdır.
+Günlük havuzdaki \OzellikGunluk{} özelliğin \MetrikOzellikGunluk{}'i metrik, \LogOzellikGunluk{}'sı log, \KapasiteOzellikGunluk{}'sı kapasite ve \TakvimOzellikGunluk{}'i takvim kaynaklıdır.
 
 \begin{table}[htbp]
     \centering
-    \caption{Aday özellik havuzlarının gruplara göre dağılımı.}
+    \caption{Aday özellik havuzlarının gruplara göre dağılımı}
     \label{tab:havuz}
     \begin{tabular}{lrrrr}
         \hline
@@ -311,4 +312,4 @@ Günlük havuzdaki özellik sayısı, eğitim dönemindeki gün sayısından faz
 Ayrıca havuzdaki özelliklerin önemli bir bölümü birbirine çok benzer bilgi taşır; örneğin kullanım yüzdesi ile kullanılan miktar, dünkü değer ile bugünkü değer ya da günlük en yüksek ile günlük ortalama birlikte hareket eder.
 Eğitim döneminde hiç değişmeyen \SabitOzellikGunluk{} günlük ve \SabitOzellikSaatlik{} saatlik özellik de bilgi taşımamaktadır.
 Bu nedenlerle havuzun tamamının modele verilmesi aşırı öğrenme riskini artırır; modele girecek özellikler, yalnızca eğitim verisi kullanılarak yapılan özellik seçimiyle belirlenmektedir (\autoref{sec:secim}).
-Her özelliğin adı ve Türkçe açıklaması tez ekindeki özellik sözlüğünde yer almaktadır.
+Kapasite modellerinde en çok etkili olan özellikler ve adlandırma kuralı Ek-\ref{ek:ozellik}'da verilmektedir.

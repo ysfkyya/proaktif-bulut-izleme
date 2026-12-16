@@ -4,6 +4,15 @@
 > Yetkili görev tanımı: `yönergeler.md`. Resmî konu: `Tez Konusu Bildirimi Formu.docx`.
 
 ## Şu anki durum
+- **2026-12-16 gece: TEZİN TAMAMI YENİ (SENTETİK) VERİYE TAŞINDI ve bütün bölümler yazıldı.** PDF 128 sayfa (metin 95), çözülmemiş atıf 0, taşma 0, ek hatası 0, testler 32/32, veri özetleri doğru. **Commit YAPILMADI**; kullanıcı okuyup onaylayacak.
+- **Yanıtlar:** S1 = evet, S2 = kısmen, S3 = evet, S4 = kısmen (önceki veri: kısmen, hayır, hayır, kısmen).
+- **S4:** 12 senaryo × 5 = 60 yanıt, 259 öneri, 1,99 $. Metinde uydurma %0,2, kanıt alanında %1,2; Jaccard 0,94; kapsama 0,52 (< 0,8); ek öneri 2,5.
+- **Dizin düzeni:** `sentetik-veri/` (veri, üreteç, `deney/` koşu kopyası) → sonuçlar kökteki `results/` içine alındı; önceki verinin sonuçları, tabloları ve tezi silinmedi, `onceki-veri/` altında.
+- **Derleme:** `make tez` (makro + tablo üretimi + LaTeX). Sonra `python scripts/ek_denetimi.py`; uyumsuz ek varsa `python scripts/ek_duzelt.py --yaz` ve yeniden derleme.
+- **Kullanıcının yapacakları:** (1) tezi okuma, commit onayı; (2) jüri adları, savunma tarihi, önsöz ayı (`tez.tex` içinde `\tarihAY`); (3) kör değerlendirme formu `results/llm/kor_degerlendirme.md` (isteğe bağlı; doldurulmadı, tezde yazılı); (4) yayın şartı; yayın çıkınca `tez.tex`'te Kişisel Yayın ve Eserler bölümü açılacak; (5) `CLAUDE.md`'deki "Veri gerçektir" satırı artık yanlış, düzeltilmeli; (6) OpenStack kaynağının erişim tarihi (01.10.2024) önceki kayıttan alındı, teyit edilmeli.
+- Aşağıdaki "Önceki veri dönemi" notları tarihçedir; sayıları tezdeki sayılar DEĞİLDİR.
+
+## Önceki veri dönemi (tarihçe)
 - **2026-12-16 AŞAMA 4 TAMAM (commit yapıldı, push kullanıcıda): S3 = hayır.** 192/192 deney; ana model (H = 24, log havuzu) lojistik regresyon, Lasso seçimi, k = 50. Doğrulama: 8/17 olay, PR-AUC 0,41 (p = 0,027); test (bir kez): 2/10 olay, rastgele beklenti 0,20 (p = 0,634), saatlik PR-AUC 0,09 (taban oran 0,11), yanlış alarm 0,36/gün. 6 ve 72 saat ile metrik + log havuzu da şanstan iyi değil. Neden (ek analiz): z-skor tam olay saatinde sıçrıyor; 71 olayın yalnız 17'sinde (%24) önceki saat sonunda kayıtlı belirti görülebilir → 0,5 duyarlılık hedefi ulaşılabilir değildi. Olay SIRASINDA tespit iyi: robust z 8/10, medyan gecikme 1,2 saat, olay dışı 0,03 uyarı/gün. Kod: `ariza.py` (deney/sec/test/tani), `rapor_asama4.py`, `tests/test_ariza.py`; `make asama4`. Tez: §3.10 `ariza_yontem.tex`, §4.9 `bulgular_ariza.tex`; PDF 88 sayfa, 0 ek hatası, testler 26/26. results/asama4/test.json varken sec/test yeniden çalışmaz (bilinçli).
 - **2026-12-16 AŞAMA 5 TAMAM (commit yapıldı, push kullanıcıda): S4 = kısmen.** 12 senaryo × 5 tekrar = 60 yanıt (`claude-opus-5-5`, Batch API), toplam harcama 2,12 $. H1a SAĞLANDI: 663 metin iddiasında 0 uydurma, kanıt alanlarında 14/1160 (%1,2; 14'ü de boş anomali listesine verilen doğru kanıt, denetleyici boş listeyi tanımıyor; kural sonradan değiştirilmedi). H1b sağlanmadı: Jaccard 0,67 (0,62–0,72) < 0,8. H1c sağlanmadı: kapsama 0,25 (0,13–0,35) < 0,8, ek öneri 3,7. Ek analiz (sonradan, yanıtı etkilemez): bileşen düzeyinde kapsama 0,95, Jaccard 0,89; LLM aynı bileşenlere bakıyor ama bellekte "izleme" yerine 60/60 "kapasite genişletme" diyor (tahminler hep geç kaldığı için), çok servisli arızada tek olay önerisinde topluyor. Arıza öncesi 15 yanıtın 0'ında arıza incelemesi (S3 ile uyumlu). Denetleyicinin bozulan sayıları yakalama oranı %75. Kod: `oneri.py` (girdi, senaryo, kural motoru), `llm.py` (say/deneme/kos/degerlendir), `rapor_asama5.py`, `tests/test_llm.py`; `make asama5` (kayıtlı yanıt varsa API çağırmaz). Ham yanıtlar `results/llm/yanitlar/`, istem `llm.py:SISTEM`. Tez: §3.11 `oneri_yontem.tex`, §4.10 `bulgular_oneri.tex`; PDF 94 sayfa, testler 32/32, 0 ek hatası.
 - **Kör değerlendirme (S4 ikincil; kullanıcı ya da danışman dolduracak):** `results/llm/kor_degerlendirme.md`; anahtar dosyasına form bitmeden bakılmaz. Doldurulunca Bulgular §4.10'a eklenecek; doldurulmazsa sınırlılık olarak yazılacak.
@@ -63,14 +72,14 @@ Kullanıcının tez tasarımı üç bileşenden oluşur; "Aşama" numaraları y�
 | 0 | Veri denetimi | tanımlayıcı tablolar, genel bakış şekilleri, denetim raporu | tamam |
 | H0/H1 | Hipotezlerin deneyden ÖNCE yazılması (S1–S4) | bu dosyada "Hipotezler" | tamam (onaylandı) |
 | 1 | Log ayrıştırma (Drain+regex) ve özellik üretimi | saatlik özellik matrisi, eşleşmeme oranı | tamam (onay bekliyor) |
-| 2 | Özellik seçimi + model × k karşılaştırması | CSV/JSON, tablo, grafik | tamam (v2; aile Ridge) |
-| 3 | ANA: Eşiğe kalan süre (TTT) [S1, S2] | TTT sonuçları, ablasyon, SHAP | tamam (S1 = kısmen, S2 = hayır) |
+| 2 | Özellik seçimi + model × k karşılaştırması | CSV/JSON, tablo, grafik | tamam (aile CatBoost; önceki veride Ridge) |
+| 3 | ANA: Eşiğe kalan süre (TTT) [S1, S2] | TTT sonuçları, ablasyon, SHAP | tamam (S1 = evet, S2 = kısmen) |
 | 3b | (isteğe bağlı) 24 saatlik kısa vadeli tahmin | — | karar bekliyor |
-| 4 | Log anomalisi ve arıza öngörüsü [S3] | olay düzeyi P/R/F1, öncül süre | tamam (S3 = hayır) |
-| 5 | LLM öneri katmanı [S4] | results/llm/, olgu tutarlılığı | API anahtarı gerekli |
+| 4 | Log anomalisi ve arıza öngörüsü [S3] | olay düzeyi P/R/F1, öncül süre | tamam (S3 = evet) |
+| 5 | LLM öneri katmanı [S4] | results/llm/, olgu tutarlılığı | tamam (S4 = kısmen) |
 | 6 | Tekrarlanabilirlik: `make all`, otomatik .tex parçaları | temiz klonda çalışan hat | — |
-| 7 | Kod/sonuç dondurma → tez yazımı (bölüm bölüm, her bölüm sonrası derleme) | ≥70 sayfa PDF | LaTeX kurulumu gerekli |
-| 8 | Özet/Abstract (en son), kontrol listesi denetimi | — | — |
+| 7 | Kod/sonuç dondurma → tez yazımı (bölüm bölüm, her bölüm sonrası derleme) | ≥70 sayfa PDF | taslak tamam, kullanıcı okuması bekliyor |
+| 8 | Özet/Abstract (en son), kontrol listesi denetimi | — | yazıldı, kullanıcı okuması bekliyor |
 | 9 | (important.md) makale + ~100 slaytlık sunum | — | sonra |
 
 ## Hipotezler (deneylerden ÖNCE yazıldı: 2026-11-29, Aşama 0 sonrası, hiçbir model çalıştırılmadan)
@@ -272,3 +281,44 @@ soru için aşağıdadır; sonuç ne çıkarsa çıksın "evet / hayır / kısme
 ## Ortam notları
 - Python 3.10.12, 8 çekirdek, 31 GB RAM, ~15 GB boş disk. Git deposu açıldı; ilk commit GitHub'a push edildi (main).
 - Eski `cloudmon/` kodu bu dizinde yok (sıfırdan yazılacak).
+
+## Sentetik veri (2026-12-16) — güncel iş
+- Kullanıcı isteği: `dataplatform` çalışması silindi (worktree + dal); yerine sonuç vermeye elverişli **sentetik** veri üretildi:
+  `sentetik-veri/` (README.md, uretec/uret.py; tohum 20261216; veri dosyaları git dışı, SHA256SUMS ile dondurulmuş).
+- Neden: önceki veride test döneminde 10 arıza, zayıf öncül, kapasiteyle ilgisiz loglar ve az eşik aşımı vardı. Yenisinde test
+  döneminde 29 arıza ve üç kaynakta da eşik aşımı var; talep loglara kullanımdan 14 gün önce yansıyor. İlişkiler tasarımla
+  konduğundan olumlu sonuç yalnız "yöntem bu ilişkiyi bulabiliyor" diye yorumlanır.
+- Kural: veri model çalıştırılmadan donduruldu; sonuca bakılarak değiştirilmez. Metinde "sentetik" yazılır.
+- Koşu: `sentetik-veri/deney/` (kodun değiştirilmemiş kopyası), `kos.sh`, günlük `logs/kos.log`: Aşama 2 + Aşama 4 deneyleri.
+- Sıradaki: aile seçimi (doğrulama MASE, önceki kural) → Aşama 3 → Aşama 4 sec/test (bir kez) → Aşama 5 (toplam ≤ 2,5 $) → tez metni.
+- 2026-12-16 18:30 UTC, test sonucu görülmeden: Aşama 2 480/480, Aşama 4 deneyleri 192/192, 0 hata. **Sentetik veride nihai aile CatBoost**
+  (aynı kural: kaynak başına en iyi doğrulama MASE ortalaması; CatBoost 0,602, XGBoost 0,607, LightGBM 0,608, Ridge 0,637, Lasso 0,681;
+  fark küçük). Deney kopyasında koda ağaç ailesi için son gün yolu (`final_path`) ve CatBoost TreeSHAP eklendi; testler 32/32.
+  SARIMA yine S1 taban çizgisi değil (kural değişmedi), tezde belirtilecek: doğrulamada vCPU 0,727 ve disk 0,709 ile ETS'ye yakın.
+- Koşu: `sentetik-veri/deney/kos2.sh` (Aşama 3, sağkalım, arıza sec/test/tani) → `logs/kos2.log`.
+- 2026-12-16 18:42 UTC, **sentetik veride test sonuçları** (bir kez çalıştı; `sentetik-veri/deney/results/asama3|asama4`):
+  - **S1 evet.** TTT MAE (gün), CatBoost metrik+log / en iyi trend (doğrusal): vCPU 11,0 / 16,2 (p 0,015); bellek 9,2 / 23,4 (p 0,001);
+    disk 13,6 / 17,2 (p 0,024). Güvenilirlik vCPU ve bellekte sağlandı, diskte sağlanmadı (geç oranı 0,596 > 0,588).
+  - **S2 kısmen.** TTT'de log katkısı yalnız bellekte anlamlı (−4,3 gün, p 0,003); vCPU −1,9 (p 0,064); diskte log kötüleştiriyor (+1,9).
+    DM: yalnız 1 günlük ufukta bellek (p 0,011).
+  - **S3 evet.** 24 saat, yalnız log: 22/29 arıza, 0,14 yanlış alarm/gün, öncül medyanı 11,3 saat, olay PR-AUC 0,860 (robust z 0,755), p 0,007.
+  - Zayıf yanlar (tezde yazılacak): %80 aralık gerçekte vCPU'da %64, bellekte %66 kapsıyor; tahminlerin %59–65'i geç; metrik eklemek
+    arıza modelini testte kötüleştirdi (16/29); 6 saatlik ufukta yakalama 16/29; 72 saatte taban oran 0,84 olduğundan uygun eşik yok.
+- Kalan koşu: `kos3.sh` → `logs/kos3.log` (ek aileler, ttt, ileri, aciklama, sagkalim, oneri); sonra `llm kos` (≤ 2,5 $) ve `llm degerlendir`.
+- 2026-12-16 20:10 UTC: `kos3.sh` hatasız BİTTİ; ek ailelerle yeniden değerlendirmede S1 (evet) ve S2 (kısmen) değişmedi.
+- **S4 senaryo kuralı değişikliği (sentetik veri; hiçbir LLM yanıtı görülmeden):** "normal" ve "eşiğe yakın" için olaylara uzaklık
+  ±72 saat → **±24 saat** (`C.S4_QUIET_HOURS`). Neden: sentetik veride test döneminde 29 arıza var, ±72 saatle test ve doğrulama
+  dönemlerinin ikisinde de aday an sayısı 0 (bu yüzden eksikleri doğrulamadan tamamlama planı da uygulanamadı). 24 saat, arıza
+  modelinin ana ufkudur; testte 11 günde normal, 28 günde eşiğe yakın aday verir. 12 senaryonun hepsi test döneminden kalır. İstem,
+  ölçütler ve kural motoru değişmedi. Harcama sınırı: bu koşu için ayrı 2,5 $ (kullanıcı onayı 2026-12-16).
+
+### Tezin yeni veriye taşınması (2026-12-16 gece) — kararlar ve nedenleri
+| Karar | Neden |
+|---|---|
+| Önceki kümeyle ilgili açık bir alt bölüm (§3.1.2) ve karşılaştırma (§4.11) konuldu | Yöntem önce o veride denendi ve olumsuz sonuç verdi; gizlenmesi seçici raporlama olurdu |
+| S1'de "kötüleşme" = TTT hatasının trendden anlamlı büyük olması; yanıt evet | Önceden yazılan kural terimi tanımlamıyordu. Geç oranı da sayılsaydı (disk %60'a karşı %59) yanıt kısmen olurdu; tezde yazılı |
+| Arıza aralığı analizi (sonradan) | Üreteç arızaları ≥ 38 saat arayla koyuyor, model bundan yararlanıyor. 38 saat geçtikten sonraki 975 saatte PR-AUC 0,76'ya karşı robust z 0,69 (bütünde 0,73'e karşı 0,51) |
+| Öncül belirtili/belirtisiz ayrımı, yanıltıcı belirti sayımı, kapsamanın bileşen düzeyi, 40 günlük tedarik sınaması (hepsi sonradan) | Sonucun kaynağını açıklar; hiçbir yanıtı değiştirmez, tezde "sonradan" diye işaretli |
+| Kaynakçadan doğrulanamayan `makedonas2022` çıkarıldı; `wu2023` → `wu2021` | Böyle bir yayın bulunamadı; uydurma kaynak kullanılamaz |
+| Yayını olmadığı için "Kişisel Yayın ve Eserler" sayfası kapatıldı | Boş sayfa basılıyordu |
+| Ek denetleyicisinde "sekiz" ve "kırk" kuralları düzeltildi, parantezli denklem atıfları eklendi; `ek_duzelt.py` yazıldı | Denetleyici yanlış ekleri doğru sayıyordu |

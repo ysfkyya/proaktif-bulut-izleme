@@ -55,7 +55,8 @@
 % "Şekil" ve "Bölüm" isimlerini zorunlu kıldığı için açıkça tanımlanır.
 % Şekil arama yolu — cloudmon çıktıları make figures ile buraya kopyalanır
 \graphicspath{{resimler/}}
-\usepackage{multirow}
+\usepackage{multirow,longtable}
+\usepackage{icomma} % ondalık virgülden sonra boşluk bırakmaz
 % İçindekiler başlıkları \MakeUppercase ile yazılır; bağlantı başlığa sarılırsa bağlantı kodu da büyük harfe çevrilip bozulur → bağlantı yalnız sayfa numarasında
 \hypersetup{linktoc=page}
 % Tablo gövdeleri tabular içinde \hline ile çakışmasın diye ilkel \input kullanılır
@@ -67,6 +68,16 @@
 \input{uretilen/asama3.tex}
 \input{uretilen/asama4.tex}
 \input{uretilen/asama5.tex}
+\input{uretilen/ek.tex}
+% İngilizce özette ondalık virgülü noktaya çevirir, yüzde simgesini atar
+\ExplSyntaxOn
+\tl_new:N \l_ing_tl
+\NewDocumentCommand{\ingilizce}{m}{\tl_set:No \l_ing_tl {#1}
+  \tl_replace_all:Nnn \l_ing_tl {,} {.}\tl_remove_all:Nn \l_ing_tl {\%}\tl_use:N \l_ing_tl}
+\ExplSyntaxOff
+% Eklerdeki istem, girdi ve yanıt metinleri
+\lstdefinestyle{ekmetin}{nolol=true, basicstyle=\ttfamily\scriptsize, frame=none, breakindent=0pt, aboveskip=6pt, belowskip=6pt,
+  literate={ç}{{\c c}}1 {Ç}{{\c C}}1 {ğ}{{\u g}}1 {Ğ}{{\u G}}1 {ı}{{\i}}1 {İ}{{\.I}}1 {ö}{{\"o}}1 {Ö}{{\"O}}1 {ş}{{\c s}}1 {Ş}{{\c S}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1}
 
 % babel dil değişiminde hyperref adları sıfırlandığı için Türkçe adlar \extrasturkish'e eklenir
 \newcommand{\turkceatifadlari}{%
@@ -144,14 +155,14 @@
 
 % Ekler bölümü var ise hem "\eklerolustur" komutunu hemde
 % gerekli .tex dosyalarını input olarak giriniz.
-% Ekler (özellik sözlüğü) sonra eklenecek
-% \eklerolustur
-% \input{bolumler/ekA.tex}
+\eklerolustur
+\input{bolumler/yeni/ekler.tex}
 
 % Kişisel yayın ve eser bölümü
-\begin{refsection}
-\input{bolumler/kisiseleser.tex}
-\end{refsection}
+% (yayın olduğunda aşağıdaki üç satır açılır)
+% \begin{refsection}
+% \input{bolumler/kisiseleser.tex}
+% \end{refsection}
 % Özgeçmiş bölümü
 \input{bolumler/ozgecmis.tex}
 

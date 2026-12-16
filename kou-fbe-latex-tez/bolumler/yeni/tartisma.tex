@@ -1,0 +1,88 @@
+% =====================================================================
+% BULGULAR VE TARTIŞMA — veri kümelerinin karşılaştırması ve genel tartışma
+% =====================================================================
+
+\section{Önceki Veri Kümesiyle Karşılaştırma}
+\label{sec:b-onceki}
+
+Yöntemin iki veri kümesindeki sonuçları \autoref{tab:onceki}'te yan yana verilmektedir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Aynı yöntemin önceki ve bu tezde kullanılan sentetik veri kümelerindeki sonuçları}
+    \label{tab:onceki}
+    \small
+    \begin{tabular}{lrr}
+        \hline
+        Özellik ya da sonuç & Önceki küme & Bu tezdeki küme \\
+        \hline
+        \tabloinput{uretilen/tablo_ek_onceki.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+İki kümede de aynı özellik üretimi, aynı seçim protokolü, aynı testler ve aynı karar kuralları uygulanmıştır.
+Yanıtların değişmesinin nedeni yöntem değil, veridir.
+Önceki kümede olayların yalnızca küçük bir bölümünün öncül belirtisi vardı ve log sayıları kullanımın gelecekteki büyümesine ilişkin bilgi taşımıyordu; arıza öngörüsü ve log katkısı bu nedenle gösterilememişti.
+Yeni kümede bu ilişkiler tasarımla vardır ve yöntem onları bulmuştur.
+
+Bu karşılaştırma iki sonucu birlikte desteklemektedir.
+Birincisi, yöntem ilişki bulunmadığında olumlu sonuç üretmemektedir; önceki kümedeki olumsuz yanıtlar bir tür denetim deneyi görevi görmüştür.
+İkincisi, sonuçlar verinin özelliklerine güçlü biçimde bağlıdır.
+Yeni kümedeki olumlu yanıtlar, yalnızca birinci küme bilinmeden okunursa yöntemin genel başarısı olduğundan büyük görünür.
+
+\section{Genel Tartışma}
+\label{sec:b-tartisma}
+
+\subsection{Bulguların İlgili Çalışmalarla İlişkisi}
+\label{sec:b-tartisma-yazin}
+
+Kapasite tahmininde özellik kullanan ağaç modellerinin klasik yöntemleri geçmesi, M5 yarışmasının sonuçlarıyla uyumludur \parencite{makridakis2022}.
+Kısa ufuklarda ETS'nin en iyi yöntemlerden biri olması ise klasik yöntemlerin güçlü birer taban çizgisi olduğu bulgusunu desteklemektedir \parencite{makridakis2020}.
+Yalnızca naif yöntemle karşılaştırma yapılsaydı, modelin kısa ufuktaki yararı olduğundan büyük görünecekti.
+
+Model aileleri arasındaki farkların küçük olması, tablo biçimindeki verilerde model seçiminden önce problem tanımının ve değerlendirmenin doğru kurulması gerektiğine işaret etmektedir.
+Bu tezde düzey yerine değişim hızının tahmin edilmesi, hedef günün takviminin verilmesi ve seçimin her katmanda yeniden yapılması, model ailesinin seçiminden daha belirleyici kararlar olmuştur.
+Karmaşık modellerin üstünlüğünün, sızıntı giderildiğinde kaybolabildiği de bilinmektedir \parencite{kapoor2023}.
+Arıza öngörüsünde basit bir lojistik regresyonun seçilmesi bu gözlemle uyumludur.
+
+Arıza öngörüsündeki sonuçlar, öngörünün ancak sinyalin bulunduğu yerde mümkün olduğunu göstermektedir.
+Gerçek bulutlarda yapılan çalışmalar da uyarı sinyallerinin birleştirilmesinin kesintileri önceden haber verebildiğini bildirmektedir \parencite{lin2018, chen2019}.
+Bu tezin eklediği nokta, yakalanan olayların öncül belirtisi olan ve olmayan olaylar olarak ayrı raporlanmasıdır.
+Gerçek veriyle yapılan çalışmalarda bu ayrım bilinemediğinden, düşük duyarlılığın modelden mi yoksa sinyalin yokluğundan mı kaynaklandığı çoğu zaman söylenememektedir.
+
+Öneri katmanında uydurma oranının çok düşük çıkması, modele ham log yerine yapılandırılmış ve küçük bir girdi verilmesiyle ilişkilidir.
+Olay metinlerinden kök neden üreten çalışmalarda görev çok daha açık uçludur \parencite{ahmed2023, chen2024}; bu tezdeki oran o görevlere genellenmemelidir.
+
+\subsection{Uygulamaya İlişkin Çıkarımlar}
+\label{sec:b-tartisma-uygulama}
+
+Bulgular, böyle bir sistemi kuracak bir işletim ekibi için birkaç pratik çıkarım içermektedir.
+Eşiğe kalan süre tahmini, yalnızca en olası tarihle değil, aralığın alt sınırıyla birlikte sunulmalı ve sipariş kararı alt sınıra göre verilmelidir.
+Örneğin tedarik süresi \TedarikMaks{} gün olan bir kuruluşta, tahmin 45 gün ve aralığın alt sınırı 33 gün ise sipariş beklemeden verilmelidir.
+
+Arıza uyarısı bir arızanın kesin habercisi olarak değil, dikkat artırma çağrısı olarak kullanılmalıdır.
+Bu veride yaklaşık beş uyarıdan biri yanlıştır ve belirtisiz başlayan arızalar haber verilememektedir.
+Bu nedenle öngörü, başlamış olayları hızla bildiren basit bir anomali yöntemiyle birlikte çalıştırılmalıdır.
+
+Öneri katmanında ise zorunlu uyarıların kurallarla üretilmesi ve dil modelinin bunları açıklamak için kullanılması daha güvenlidir.
+
+\subsection{Geçerliliği Sınırlayan Etkenler}
+\label{sec:b-tartisma-gecerlilik}
+
+En önemli sınırlılık verinin sentetik olmasıdır.
+Log ile kullanım arasındaki gecikme, öncül belirtilerin sıklığı ve arızaların aralıkları tasarımla belirlenmiştir.
+Veriyi tasarlayan ile yöntemi geliştirenin aynı olması, sonuçların iyimser olma olasılığını artırmaktadır.
+Veri dondurulmuş ve sonuçlara göre değiştirilmemiş olsa da, tasarım sırasında hangi ilişkilerin aranacağı bilinmekteydi.
+
+İkinci sınırlılık bağımsız gözlem sayısının azlığıdır.
+Kapasite eşiği vCPU için \EpizotVcpu{}, bellek için \EpizotBellek{}, disk için \EpizotDisk{} kez aşılmış, test döneminde ise \ArizaTestOlay{} arıza gerçekleşmiştir.
+Blok bootstrap bağımlılığı hesaba katmaktadır, ancak az sayıda olaydan çıkan sonuçların belirsizliği yüksektir.
+
+Üçüncüsü, kapasite modelinin ayarları doğrulama dönemine göre seçilmiş ve geriye dönük test bu dönemi de kapsamıştır.
+Bu nedenle sonuçlar dönemlere ayrılmış ve bağımsız test dönemindeki hata ayrıca verilmiştir.
+
+Dördüncüsü, yöntemin kuralları önceki bir veri kümesinde biçimlenmiştir.
+Kurallar yeni veride değiştirilmemiştir, ancak onları yazarken benzer bir veriye ilişkin deneyim bulunmaktaydı.
+
+Son olarak, öneri katmanı tek bir dil modeliyle ve uzman değerlendirmesi olmadan sınanmıştır.

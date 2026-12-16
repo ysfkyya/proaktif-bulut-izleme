@@ -2,7 +2,7 @@
 
 > `python -m cloudmon.rapor_asama2` ile otomatik üretilir; elle düzenlemeyin.
 > Tüm sayılar DOĞRULAMA dönemindendir (2026-01–03); test dönemine bakılmamıştır.
-> Doğrulama dönemi kapasite değişikliği içerir: 28.01.2026 genişletme, 18–20.02.2026 söküm, 12.03.2026 disk.
+> Veri SENTETİKTİR. Doğrulama döneminde vCPU (08.01.2026) ve bellek (09.01.2026) kapasitesi genişletilmiştir.
 
 - Deney sayısı: 480 (3 kaynak × 2 havuz × 5 model × 4 seçim yöntemi × 4 k); hepsi tamam, yinelenen (k ≥ havuz) deney yok.
 - Birincil metrik: h ∈ {1, 7, 14, 30} gün ufuklarında MASE ortalaması (< 1: eğitimdeki naif hatadan iyi).
@@ -11,43 +11,43 @@
 
 | Kaynak | Havuz | Başlangıç | Sabit | Korelasyon (|r|>0,95) | Kalan |
 |---|---|---|---|---|---|
-| vCPU | Yalnız metrik | 299 | 0 | 135 | 164 |
-| vCPU | Metrik + log | 712 | 9 | 282 | 421 |
-| Bellek | Yalnız metrik | 299 | 0 | 133 | 166 |
-| Bellek | Metrik + log | 712 | 9 | 281 | 422 |
-| Disk | Yalnız metrik | 299 | 0 | 134 | 165 |
-| Disk | Metrik + log | 712 | 9 | 281 | 422 |
+| vCPU | Yalnız metrik | 299 | 0 | 141 | 158 |
+| vCPU | Metrik + log | 685 | 6 | 244 | 435 |
+| Bellek | Yalnız metrik | 299 | 0 | 139 | 160 |
+| Bellek | Metrik + log | 685 | 6 | 241 | 438 |
+| Disk | Yalnız metrik | 299 | 0 | 138 | 161 |
+| Disk | Metrik + log | 685 | 6 | 242 | 437 |
 
 ## 2. Kaynak başına en iyi kombinasyon
 
 | Kaynak | Model | Havuz | Seçim | k | CV MASE | Doğrulama MASE | h1 | h7 | h14 | h30 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| vCPU | Ridge | Yalnız metrik | Pearson | 25 | 0,700 | **0,767** | 0,476 | 1,186 | 1,012 | 0,393 |
-| Bellek | CatBoost | Yalnız metrik | Pearson | 100 | 0,586 | **0,655** | 0,431 | 0,946 | 0,730 | 0,513 |
-| Disk | Ridge | Metrik + log | Lasso katsayısı | 25 | 0,558 | **0,532** | 0,875 | 0,582 | 0,413 | 0,257 |
+| vCPU | Ridge | Metrik + log | Lasso katsayısı | 50 | 0,460 | **0,612** | 1,115 | 0,690 | 0,412 | 0,230 |
+| Bellek | XGBoost | Metrik + log | Ağaç önemi | 25 | 0,540 | **0,646** | 1,263 | 0,590 | 0,383 | 0,349 |
+| Disk | CatBoost | Metrik + log | Lasso katsayısı | Tümü | 0,531 | **0,445** | 0,806 | 0,435 | 0,335 | 0,204 |
 
 ## 3. Taban çizgileri (özelliksiz)
 
 | Kaynak | Yöntem | W | Doğrulama MASE | h1 | h7 | h14 | h30 | Başarısız kestirim |
 |---|---|---|---|---|---|---|---|---|
-| Disk | ETS | — | 0,534 | 0,808 | 0,607 | 0,460 | 0,262 | 0 |
-| Disk | SARIMA | — | 0,702 | 0,855 | 0,755 | 0,644 | 0,553 | 0 |
-| Disk | Doğrusal trend | 60 | 1,054 | 2,241 | 0,842 | 0,634 | 0,497 | 0 |
-| Disk | Naif | — | 1,297 | 1,148 | 1,228 | 1,386 | 1,424 | 0 |
-| Disk | Theil–Sen | 30 | 1,331 | 3,124 | 1,070 | 0,614 | 0,518 | 0 |
-| Disk | Mevsimsel naif | — | 2,157 | 4,335 | 1,228 | 1,386 | 1,677 | 0 |
-| Bellek | ETS | — | 0,655 | 0,378 | 0,939 | 0,790 | 0,512 | 0 |
-| Bellek | Mevsimsel naif | — | 1,233 | 0,716 | 1,319 | 1,539 | 1,359 | 0 |
-| Bellek | Naif | — | 1,386 | 1,230 | 1,319 | 1,539 | 1,458 | 0 |
-| Bellek | SARIMA | — | 1,525 | 0,543 | 1,956 | 2,064 | 1,538 | 2 |
-| Bellek | Theil–Sen | 30 | 1,614 | 1,376 | 2,455 | 1,715 | 0,911 | 0 |
-| Bellek | Doğrusal trend | 90 | 1,986 | 1,544 | 3,025 | 2,317 | 1,059 | 0 |
-| vCPU | ETS | — | 0,675 | 0,476 | 0,906 | 0,922 | 0,397 | 0 |
-| vCPU | SARIMA | — | 0,771 | 0,504 | 0,981 | 1,132 | 0,468 | 2 |
-| vCPU | Mevsimsel naif | — | 0,874 | 0,622 | 1,223 | 1,197 | 0,453 | 0 |
-| vCPU | Naif | — | 1,247 | 1,247 | 1,223 | 1,197 | 1,323 | 0 |
-| vCPU | Theil–Sen | 90 | 1,672 | 1,191 | 2,346 | 2,341 | 0,810 | 0 |
-| vCPU | Doğrusal trend | 90 | 1,916 | 1,393 | 2,677 | 2,642 | 0,950 | 0 |
+| Disk | SARIMA | — | 0,709 | 0,893 | 0,612 | 0,651 | 0,682 | 0 |
+| Disk | ETS | — | 0,717 | 0,895 | 0,589 | 0,633 | 0,751 | 0 |
+| Disk | Naif | — | 1,258 | 1,353 | 1,306 | 1,274 | 1,100 | 0 |
+| Disk | Doğrusal trend | 30 | 1,505 | 3,026 | 1,064 | 0,977 | 0,952 | 0 |
+| Disk | Theil–Sen | 30 | 1,856 | 4,173 | 1,230 | 1,031 | 0,992 | 0 |
+| Disk | Mevsimsel naif | — | 3,009 | 8,161 | 1,306 | 1,274 | 1,295 | 0 |
+| Bellek | ETS | — | 0,803 | 1,210 | 0,642 | 0,598 | 0,762 | 0 |
+| Bellek | Doğrusal trend | 30 | 1,146 | 2,271 | 0,918 | 0,698 | 0,696 | 0 |
+| Bellek | Theil–Sen | 30 | 1,319 | 2,854 | 0,993 | 0,728 | 0,702 | 0 |
+| Bellek | SARIMA | — | 1,718 | 4,188 | 1,270 | 0,700 | 0,712 | 1 |
+| Bellek | Naif | — | 2,294 | 1,932 | 2,311 | 2,379 | 2,554 | 0 |
+| Bellek | Mevsimsel naif | — | 4,016 | 8,466 | 2,311 | 2,379 | 2,908 | 0 |
+| vCPU | SARIMA | — | 0,727 | 0,936 | 0,815 | 0,669 | 0,489 | 0 |
+| vCPU | ETS | — | 0,769 | 0,944 | 0,821 | 0,680 | 0,632 | 0 |
+| vCPU | Doğrusal trend | 30 | 1,204 | 1,931 | 1,188 | 0,900 | 0,796 | 0 |
+| vCPU | Theil–Sen | 30 | 1,270 | 2,150 | 1,236 | 0,914 | 0,781 | 0 |
+| vCPU | Naif | — | 1,557 | 1,743 | 1,472 | 1,410 | 1,604 | 0 |
+| vCPU | Mevsimsel naif | — | 2,020 | 3,374 | 1,472 | 1,410 | 1,822 | 0 |
 
 ## 4. Model × k (yöntem ve havuz üzerinden en iyi doğrulama MASE)
 
@@ -55,82 +55,67 @@
 
 | Model | 25 | 50 | 100 | Tümü |
 |---|---|---|---|---|
-| Ridge | 0,767 | 0,870 | 0,847 | 0,941 |
-| Lasso | 0,779 | 0,819 | 0,807 | 0,911 |
-| LightGBM | 0,933 | 0,975 | 0,969 | 0,967 |
-| XGBoost | 0,822 | 0,931 | 0,942 | 0,964 |
-| CatBoost | 0,836 | 0,826 | 0,829 | 0,791 |
+| Ridge | 0,620 | 0,612 | 0,633 | 0,672 |
+| Lasso | 0,629 | 0,640 | 0,645 | 0,691 |
+| LightGBM | 0,704 | 0,773 | 0,798 | 0,799 |
+| XGBoost | 0,711 | 0,720 | 0,700 | 0,751 |
+| CatBoost | 0,644 | 0,646 | 0,671 | 0,667 |
 
 **Bellek**
 
 | Model | 25 | 50 | 100 | Tümü |
 |---|---|---|---|---|
-| Ridge | 0,678 | 0,681 | 0,785 | 0,822 |
-| Lasso | 0,676 | 0,689 | 0,702 | 0,697 |
-| LightGBM | 0,834 | 0,886 | 0,852 | 0,859 |
-| XGBoost | 0,797 | 0,779 | 0,790 | 0,779 |
-| CatBoost | 0,678 | 0,740 | 0,655 | 0,708 |
+| Ridge | 0,845 | 0,832 | 0,918 | 0,971 |
+| Lasso | 0,937 | 0,921 | 0,971 | 1,019 |
+| LightGBM | 0,679 | 0,667 | 0,666 | 0,732 |
+| XGBoost | 0,646 | 0,721 | 0,654 | 0,760 |
+| CatBoost | 0,725 | 0,718 | 0,764 | 0,745 |
 
 **Disk**
 
 | Model | 25 | 50 | 100 | Tümü |
 |---|---|---|---|---|
-| Ridge | 0,532 | 0,561 | 0,586 | 0,671 |
-| Lasso | 0,551 | 0,549 | 0,549 | 0,549 |
-| LightGBM | 1,223 | 1,080 | 0,960 | 0,992 |
-| XGBoost | 0,717 | 0,638 | 0,764 | 0,816 |
-| CatBoost | 0,806 | 0,742 | 0,664 | 0,740 |
+| Ridge | 0,531 | 0,476 | 0,466 | 0,500 |
+| Lasso | 0,550 | 0,514 | 0,495 | 0,528 |
+| LightGBM | 0,533 | 0,492 | 0,454 | 0,473 |
+| XGBoost | 0,519 | 0,518 | 0,494 | 0,476 |
+| CatBoost | 0,507 | 0,521 | 0,468 | 0,445 |
 
 ## 5. Model ailesi (kaynak başına en iyi MASE'lerin ortalaması)
 
 | Model | Ortalama |
 |---|---|
-| Ridge | 0,659 |
-| Lasso | 0,668 |
-| CatBoost | 0,703 |
-| XGBoost | 0,746 |
-| LightGBM | 0,909 |
+| CatBoost | 0,602 |
+| XGBoost | 0,607 |
+| LightGBM | 0,608 |
+| Ridge | 0,637 |
+| Lasso | 0,681 |
 
-Tek aile seçilirse: **Ridge**.
+Tek aile seçilirse: **CatBoost**.
 
-## 6. Nihai aile (Ridge) × k × havuz
+## 6. Nihai aile (CatBoost) × k × havuz
 
 | Kaynak | Havuz | 25 | 50 | 100 | Tümü |
 |---|---|---|---|---|---|
-| vCPU | Yalnız metrik | 0,767 | 0,870 | 0,847 | 0,941 |
-| vCPU | Metrik + log | 0,906 | 0,885 | 0,925 | 1,053 |
-| Bellek | Yalnız metrik | 0,678 | 0,681 | 0,888 | 0,822 |
-| Bellek | Metrik + log | 0,742 | 0,726 | 0,785 | 0,885 |
-| Disk | Yalnız metrik | 0,543 | 0,563 | 0,596 | 0,671 |
-| Disk | Metrik + log | 0,532 | 0,561 | 0,586 | 0,768 |
+| vCPU | Yalnız metrik | 0,654 | 0,689 | 0,712 | 0,700 |
+| vCPU | Metrik + log | 0,644 | 0,646 | 0,671 | 0,667 |
+| Bellek | Yalnız metrik | 0,799 | 0,785 | 0,835 | 0,810 |
+| Bellek | Metrik + log | 0,725 | 0,718 | 0,764 | 0,745 |
+| Disk | Yalnız metrik | 0,507 | 0,521 | 0,530 | 0,497 |
+| Disk | Metrik + log | 0,514 | 0,540 | 0,468 | 0,445 |
 
 ## 7. Genel eğilimler (medyan doğrulama MASE)
 
 | Kaynak | k=25 | k=50 | k=100 | k=Tümü | Pearson | Karşılıklı bilgi | Lasso katsayısı | Ağaç önemi | Yalnız metrik | Metrik + log |
 |---|---|---|---|---|---|---|---|---|---|---|
-| vCPU | 0,942 | 0,928 | 0,931 | 0,967 | 0,942 | 0,916 | 0,959 | 0,954 | 0,929 | 0,968 |
-| Bellek | 0,833 | 0,825 | 0,810 | 0,814 | 0,836 | 0,814 | 0,822 | 0,798 | 0,816 | 0,816 |
-| Disk | 0,864 | 0,908 | 0,778 | 0,863 | 0,790 | 0,859 | 0,934 | 0,814 | 0,799 | 0,921 |
+| vCPU | 0,725 | 0,733 | 0,716 | 0,725 | 0,733 | 0,713 | 0,731 | 0,725 | 0,719 | 0,731 |
+| Bellek | 0,903 | 0,862 | 0,898 | 0,914 | 0,840 | 0,910 | 0,848 | 0,915 | 0,918 | 0,846 |
+| Disk | 0,563 | 0,542 | 0,525 | 0,514 | 0,540 | 0,535 | 0,537 | 0,533 | 0,540 | 0,530 |
 
-- En iyi k sayımı (120 kaynak×havuz×model×yöntem grubunda en iyi k; eşitlikte ilk sıradaki): 25: 34, 50: 18, 100: 33, Tümü: 35
-- Seçim kararlılığı (katmanlar arası ort. Jaccard): vCPU k=25 0,38, k=50 0,44, k=100 0,51, k=Tümü 0,67; Bellek k=25 0,28, k=50 0,31, k=100 0,42, k=Tümü 0,66; Disk k=25 0,19, k=50 0,25, k=100 0,34, k=Tümü 0,61
-- Seçilen özellikler içindeki log payı (metrik + log havuzu, ort.): vCPU k=25 %40, k=50 %48, k=100 %44, k=Tümü %61; Bellek k=25 %31, k=50 %29, k=100 %34, k=Tümü %61; Disk k=25 %19, k=50 %26, k=100 %31, k=Tümü %61
-- İç CV ile doğrulama MASE arasındaki Spearman sıra korelasyonu: Disk -0,08, Bellek 0,44, vCPU 0,52
-
-## 8. v1 (hedef gün takvimi yok) → v2 (takvim yapısal girdi) karşılaştırması
-
-| Kaynak | v1 en iyi | v2 en iyi | v1 medyan | v2 medyan | v2 daha iyi (eşleşen deney) | ETS |
-|---|---|---|---|---|---|---|
-| vCPU | 0,925 (Lasso) | 0,767 (Ridge) | 1,263 | 0,946 | %99 | 0,675 |
-| Bellek | 0,800 (Lasso) | 0,655 (CatBoost) | 1,078 | 0,816 | %98 | 0,655 |
-| Disk | 0,562 (Ridge) | 0,532 (Ridge) | 0,795 | 0,856 | %61 | 0,534 |
-
-- Tüm eşleşen deneylerde v2'nin daha iyi olduğu oran: %86
-- En iyi kombinasyonun ufuk bazında MASE değeri (v1 / v2 / ETS):
-
-  - vCPU: h1 0,877 / 0,476 / 0,476; h7 1,099 / 1,186 / 0,906; h14 1,038 / 1,012 / 0,922; h30 0,685 / 0,393 / 0,397
-  - Bellek: h1 0,860 / 0,431 / 0,378; h7 1,000 / 0,946 / 0,939; h14 0,730 / 0,730 / 0,790; h30 0,609 / 0,513 / 0,512
-  - Disk: h1 0,992 / 0,875 / 0,808; h7 0,577 / 0,582 / 0,607; h14 0,406 / 0,413 / 0,460; h30 0,273 / 0,257 / 0,262
+- En iyi k sayımı (120 kaynak×havuz×model×yöntem grubunda en iyi k; eşitlikte ilk sıradaki): 25: 31, 50: 31, 100: 29, Tümü: 29
+- Seçim kararlılığı (katmanlar arası ort. Jaccard): vCPU k=25 0,20, k=50 0,30, k=100 0,40, k=Tümü 0,72; Bellek k=25 0,19, k=50 0,25, k=100 0,38, k=Tümü 0,69; Disk k=25 0,24, k=50 0,29, k=100 0,42, k=Tümü 0,71
+- Seçilen özellikler içindeki log payı (metrik + log havuzu, ort.): vCPU k=25 %21, k=50 %25, k=100 %34, k=Tümü %64; Bellek k=25 %11, k=50 %20, k=100 %36, k=Tümü %63; Disk k=25 %29, k=50 %39, k=100 %47, k=Tümü %63
+- İç CV ile doğrulama MASE arasındaki Spearman sıra korelasyonu: Disk 0,17, Bellek 0,08, vCPU -0,23
 
 ## 9. Şekiller
 

@@ -1,6 +1,6 @@
 """Aşama 0 — Veri denetimi (yönergeler §4).
 
-Ham veriyi (safir-data/) DEĞİŞTİRMEDEN okur; tanımlayıcı tabloları
+Ham veriyi (sentetik-veri/) DEĞİŞTİRMEDEN okur; tanımlayıcı tabloları
 results/tables/denetim_*.csv, şekilleri results/figures/denetim_*.png,
 özet sayıları results/denetim_ozet.json ve okunabilir raporu
 results/denetim_raporu.md olarak yazar.
@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 
 from cloudmon import config as C
+from cloudmon.sekil import duzenle  # noqa: E402
 
 # Sütun -> (birim, açıklama). Birimler sütun adlarından ve değer aralıklarından
 # çıkarılmıştır; dosyada ayrıca birim satırı yoktur.
@@ -466,7 +467,7 @@ def make_figures(m: pd.DataFrame, e: pd.DataFrame, lg: pd.DataFrame) -> list[str
     axs[2].text(0, -.22, "Noktalı dikey çizgiler: kalıcı kapasite değişiklikleri.", transform=axs[2].transAxes,
                 fontsize=8, color=INK2)
     fig.tight_layout()
-    f = C.FIGURES / "denetim_kullanim_yuzde.png"; fig.savefig(f); plt.close(fig); out.append(f.name)
+    f = C.FIGURES / "denetim_kullanim_yuzde.png"; duzenle(fig).savefig(f); plt.close(fig); out.append(f.name)
 
     # 2) Mutlak kullanım ve kurulu kapasite
     fig, axs = plt.subplots(3, 1, figsize=(7.5, 7), sharex=True)
@@ -481,7 +482,7 @@ def make_figures(m: pd.DataFrame, e: pd.DataFrame, lg: pd.DataFrame) -> list[str
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}".replace(",", ".")))
     axs[0].legend(loc="upper left", frameon=False, fontsize=8)
     fig.tight_layout()
-    f = C.FIGURES / "denetim_mutlak_kapasite.png"; fig.savefig(f); plt.close(fig); out.append(f.name)
+    f = C.FIGURES / "denetim_mutlak_kapasite.png"; duzenle(fig).savefig(f); plt.close(fig); out.append(f.name)
 
     # 3) API yükü, gecikme, hata oranı (ölçek farkı)
     fig, axs = plt.subplots(3, 1, figsize=(7.5, 7), sharex=True)
@@ -501,7 +502,7 @@ def make_figures(m: pd.DataFrame, e: pd.DataFrame, lg: pd.DataFrame) -> list[str
     axs[2].text(1, -.2, "Kırmızı bantlar: arıza/bozulma olayları (events.csv)", transform=axs[2].transAxes,
                 ha="right", fontsize=8, color=INK2)
     fig.tight_layout()
-    f = C.FIGURES / "denetim_api_hata.png"; fig.savefig(f); plt.close(fig); out.append(f.name)
+    f = C.FIGURES / "denetim_api_hata.png"; duzenle(fig).savefig(f); plt.close(fig); out.append(f.name)
 
     # 4) Günlük log hacmi, servis grubu bazında (küçük çoklu)
     d = lg.groupby([lg["timestamp"].dt.floor("D"), "service_group"]).size().unstack(fill_value=0)
@@ -513,7 +514,7 @@ def make_figures(m: pd.DataFrame, e: pd.DataFrame, lg: pd.DataFrame) -> list[str
         ax.tick_params(axis="x", labelrotation=30, labelsize=7)
     fig.supylabel("WARNING/ERROR/CRITICAL satırı (gün)")
     fig.tight_layout()
-    f = C.FIGURES / "denetim_log_hacmi.png"; fig.savefig(f); plt.close(fig); out.append(f.name)
+    f = C.FIGURES / "denetim_log_hacmi.png"; duzenle(fig).savefig(f); plt.close(fig); out.append(f.name)
 
     # 5) Olay zaman çizelgesi
     kinds = ["incident", "degradation", "maintenance", "change"]
@@ -531,7 +532,7 @@ def make_figures(m: pd.DataFrame, e: pd.DataFrame, lg: pd.DataFrame) -> list[str
     ax.text(1, -.25, "İşaret boyutu olay süresiyle orantılıdır.", transform=ax.transAxes,
             ha="right", fontsize=8, color=INK2)
     fig.tight_layout()
-    f = C.FIGURES / "denetim_olay_zaman_cizelgesi.png"; fig.savefig(f); plt.close(fig); out.append(f.name)
+    f = C.FIGURES / "denetim_olay_zaman_cizelgesi.png"; duzenle(fig).savefig(f); plt.close(fig); out.append(f.name)
 
     # 6) Dönem bazında saatlik kullanım dağılımı ve eşik
     per = period_of(m["timestamp"])
@@ -550,7 +551,7 @@ def make_figures(m: pd.DataFrame, e: pd.DataFrame, lg: pd.DataFrame) -> list[str
     fig.text(.99, .01, "Kutu: çeyrekler arası; bıyıklar: en küçük ve en büyük değer.", ha="right",
              fontsize=8, color=INK2)
     fig.tight_layout(rect=(0, .04, 1, 1))
-    f = C.FIGURES / "denetim_donem_dagilim.png"; fig.savefig(f); plt.close(fig); out.append(f.name)
+    f = C.FIGURES / "denetim_donem_dagilim.png"; duzenle(fig).savefig(f); plt.close(fig); out.append(f.name)
     return out
 
 
@@ -559,7 +560,7 @@ def write_report(S: dict, T: dict, figs: list[str]) -> str:
     M, L, E, H = S["metrikler"], S["loglar"], S["olaylar"], T["denetim_esik_asimlari"]
     lines = ["# Aşama 0 — Veri Denetimi Raporu", "",
              "> Bu dosya `python -m cloudmon.audit` ile otomatik üretilir; elle düzenlemeyin.",
-             "> Kaynak: Safir Bulut (OpenStack) — metrikler Thanos, loglar OpenSearch, olaylar olay kayıtları.", ""]
+             "> Kaynak: SENTETİK veri (sentetik-veri/uretec/uret.py); gerçek ortamdan alınmamıştır.", ""]
     A = lines.append
     A("## 1. metrics.csv")
     A(f"- {fmt(M['satir'])} satır, beklenen {fmt(M['beklenen_saat'])} saat; eksik saat {M['eksik_saat']}, "

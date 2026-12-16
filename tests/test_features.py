@@ -1,6 +1,6 @@
 """Özellik üretiminin doğruluk ve sızıntı testleri.
 
-Testler ham veriye ihtiyaç duymaz (safir-data/ depoda yoktur); yalnız fonksiyonların
+Testler ham veriye ihtiyaç duymaz (sentetik-veri/ ham dosyaları  depoda yoktur); yalnız fonksiyonların
 davranışını sınamak için rastgele küçük test tabloları kurulur.
 """
 import numpy as np

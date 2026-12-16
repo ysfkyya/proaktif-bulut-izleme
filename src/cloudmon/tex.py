@@ -35,6 +35,7 @@ def macros(d: dict[str, str]) -> str:
     for k, v in d.items():
         if not re.fullmatch(r"[A-Za-z]+", k):
             raise ValueError(f"makro adı yalnız harf olmalı: {k}")
+        v = re.sub(r"^-(?=\d)", "$-$", str(v))  # eksi işareti kısa çizgi değil
         out.append(f"\\newcommand{{\\{k}}}{{{v}}}")
     return "\n".join(out) + "\n"
 
@@ -175,7 +176,7 @@ def olay_turleri(out, hdr: str) -> None:
         raise ValueError(f"açıklaması olmayan olay türü: {eksik}")
     rows = []
     for kind, baslik in [("incident", "Arıza"), ("degradation", "Bozulma")]:
-        rows.append(f"\\multicolumn{{5}}{{l}}{{\\textit{{{baslik} ({kind})}}}} \\\\")
+        rows.append(f"\\multicolumn{{5}}{{l}}{{{baslik} ({kind})}} \\\\")
         d = e[e.kind == kind]
         for et, n in d.event_type.value_counts().sort_index(key=lambda s: s.map(lambda x: OLAY_TURU_ACIKLAMA[x][0])).items():
             ad, acik = OLAY_TURU_ACIKLAMA[et]
@@ -236,9 +237,12 @@ def asama0() -> None:
     # kalıcı kapasite değişiklikleri
     K = pd.read_csv(C.TABLES / "denetim_kapasite_basamaklari.csv")
     K = K[K.tur.isin(["artış", "kalıcı düşüş"])]
+    ev = pd.read_csv(C.EVENTS_CSV, parse_dates=["start"])
     rows = []
     for _, k in K.iterrows():
-        olay = esc(str(k.eslesen_olay).split(" ")[0]) if isinstance(k.eslesen_olay, str) else "--"
+        # aynı güne yakın birden çok kayıt olabilir: başlangıcı basamakla aynı olan değişiklik kaydı
+        es = ev[(ev.kind == "change") & (ev.start == pd.Timestamp(k.baslangic))]
+        olay = esc(es.event_id.iloc[0]) if len(es) else "--"
         rows.append(f"{ad[k.kaynak]} & {pd.Timestamp(k.baslangic):%d.%m.%Y} & {num(k.onceki)} & {num(k.sonraki)} & "
                     f"{dn[k.donem]} & {olay} \\\\")
     (out / "tablo_kapasite_degisimleri.tex").write_text(hdr + "\n".join(rows) + "\n", encoding="utf-8")
@@ -252,7 +256,7 @@ def asama0() -> None:
     olay_turleri(out, hdr)
     import shutil
     for f in ["denetim_kullanim_yuzde.png", "denetim_mutlak_kapasite.png", "denetim_olay_zaman_cizelgesi.png",
-              "denetim_api_hata.png", "asama1_yeni_sablon.png"]:
+              "denetim_api_hata.png"]:
         shutil.copy(C.FIGURES / f, C.ROOT / "kou-fbe-latex-tez" / "resimler" / f)
     print(f"tamam: {out}/asama0.tex + 3 tablo")
 

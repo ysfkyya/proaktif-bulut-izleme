@@ -27,6 +27,7 @@ def groups() -> dict[str, str]:
     D = pd.read_csv(C.TABLES / "ozellik_sozlugu_gunluk.csv")
     g = dict(zip(D["ozellik"], D["grup"]))
     g.update({c: "takvim_yapisal" for c in CAL_COLS})
+    g["ufuk"] = "ufuk"                               # ağaç modellerinde ufuk bir girdidir
     return g
 
 

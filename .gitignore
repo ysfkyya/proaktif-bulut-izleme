@@ -8,6 +8,7 @@ __pycache__/
 # Ara/büyük çıktılar
 data/interim/
 data/processed/
+onceki-veri/data/
 *.done
 logs/
 # LaTeX derleme kalıntıları
@@ -29,3 +30,11 @@ logs/
 # Kişisel belgeler (herkese açık depoya girmez)
 Yusuf KayaCV.pdf
 Tez Konusu Bildirimi Formu.docx
+newdata/
+dataplatform/
+
+# Sentetik veri (uretec/uret.py ile yeniden üretilir) ve deney kopyası
+sentetik-veri/*.csv
+sentetik-veri/*.csv.gz
+sentetik-veri/tasarim_gercegi.json
+sentetik-veri/deney/

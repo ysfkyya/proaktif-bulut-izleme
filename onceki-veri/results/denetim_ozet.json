@@ -1,0 +1,215 @@
+{
+  "metrikler": {
+    "satir": 13104,
+    "beklenen_saat": 13104,
+    "eksik_saat": 0,
+    "tekrar_eden_zaman": 0,
+    "tamamen_tekrar_eden_satir": 0,
+    "siralimi": true,
+    "eksik_deger_toplam": 0,
+    "ilk": "2025-01-01 00:00:00",
+    "son": "2026-06-30 23:00:00",
+    "yaz_saati_izi": {
+      "2025-03-30": 24,
+      "2025-10-26": 24,
+      "2026-03-29": 24
+    },
+    "api_tepe_saat": 11,
+    "api_dip_saat": 4,
+    "yuzde_tutarliligi": {
+      "vcpu": {
+        "maks_mutlak_fark_pp": 0.009120437214022559,
+        "yuzde_0_100_disinda": 0,
+        "kullanilan_kapasiteyi_asan": 0
+      },
+      "memory": {
+        "maks_mutlak_fark_pp": 0.0001044683724984452,
+        "yuzde_0_100_disinda": 0,
+        "kullanilan_kapasiteyi_asan": 0
+      },
+      "disk": {
+        "maks_mutlak_fark_pp": 0.00016666666667219943,
+        "yuzde_0_100_disinda": 0,
+        "kullanilan_kapasiteyi_asan": 0
+      }
+    },
+    "olcek": {
+      "api_requests_per_hour": {
+        "min": 68351.2,
+        "medyan": 102947.05,
+        "max": 295558.1,
+        "max_min_orani": 4.324109891267454,
+        "max_medyan_orani": 2.870972019110795,
+        "donem_medyanlari": {
+          "egitim": 94343.9,
+          "dogrulama": 108697.70000000001,
+          "test": 111440.95000000001
+        }
+      },
+      "api_latency_ms": {
+        "min": 71.52,
+        "medyan": 90.73,
+        "max": 1903.63,
+        "max_min_orani": 26.61675055928412,
+        "max_medyan_orani": 20.98126308828392,
+        "donem_medyanlari": {
+          "egitim": 88.89,
+          "dogrulama": 93.295,
+          "test": 94.715
+        }
+      },
+      "error_rate_percent": {
+        "min": 0.0059,
+        "medyan": 0.0513,
+        "max": 44.101,
+        "max_min_orani": 7474.745762711865,
+        "max_medyan_orani": 859.6686159844055,
+        "donem_medyanlari": {
+          "egitim": 0.0515,
+          "dogrulama": 0.0518,
+          "test": 0.0502
+        }
+      },
+      "network_in_mbps": {
+        "min": 519.96,
+        "medyan": 1160.585,
+        "max": 3447.46,
+        "max_min_orani": 6.6302407877529035,
+        "max_medyan_orani": 2.970450247073674,
+        "donem_medyanlari": {
+          "egitim": 1043.01,
+          "dogrulama": 1334.855,
+          "test": 1433.5149999999999
+        }
+      },
+      "network_out_mbps": {
+        "min": 634.13,
+        "medyan": 1541.25,
+        "max": 4330.74,
+        "max_min_orani": 6.829419835049595,
+        "max_medyan_orani": 2.8098880778588806,
+        "donem_medyanlari": {
+          "egitim": 1408.565,
+          "dogrulama": 1915.075,
+          "test": 2076.215
+        }
+      },
+      "vm_count": {
+        "min": 1097.0,
+        "medyan": 1671.5,
+        "max": 2575.0,
+        "max_min_orani": 2.3473108477666362,
+        "max_medyan_orani": 1.5405324558779538,
+        "donem_medyanlari": {
+          "egitim": 1476.0,
+          "dogrulama": 1992.5,
+          "test": 2143.0
+        }
+      }
+    }
+  },
+  "esikler": {
+    "epizot_sayisi": {
+      "vcpu_gunluk_maks": 27,
+      "vcpu_gunluk_ort": 0,
+      "memory_gunluk_maks": 10,
+      "memory_gunluk_ort": 2,
+      "disk_gunluk_maks": 4,
+      "disk_gunluk_ort": 4
+    }
+  },
+  "olaylar": {
+    "olay_sayisi": 101,
+    "tur_sayisi": {
+      "incident": 45,
+      "degradation": 26,
+      "maintenance": 18,
+      "change": 12
+    },
+    "siddet": {
+      "SEV4": 38,
+      "SEV3": 23,
+      "MAINT": 18,
+      "CHANGE": 12,
+      "SEV2": 9,
+      "SEV1": 1
+    },
+    "tekrar_eden_id": 0,
+    "bitis_baslangictan_once": 0,
+    "sure_tutarsiz": 0,
+    "veri_araligi_disinda": 0,
+    "ariza_bozulma": 71,
+    "ariza_bozulma_donem": {
+      "egitim": 44,
+      "dogrulama": 17,
+      "test": 10
+    },
+    "oncul_var": 21,
+    "oncul_once_degil": 0,
+    "oncul_sure_dk": {
+      "min": 23.566666666666666,
+      "medyan": 69.05,
+      "max": 383.45
+    },
+    "incidents_csv": {
+      "satir": 71,
+      "events_ile_ayni_id_kumesi": true
+    },
+    "bakimla_cakisan_ariza": 5
+  },
+  "loglar": {
+    "satir": 770410,
+    "ilk": "2025-01-01 00:00:14.361000",
+    "son": "2026-06-30 23:58:17.100000",
+    "eksik_deger": {
+      "event_id": 629745
+    },
+    "tekrar_eden_satir": 0,
+    "siralimi": true,
+    "seviye": {
+      "WARNING": 596099,
+      "ERROR": 174243,
+      "CRITICAL": 68
+    },
+    "raw_line_zaman_tutarsiz": 0,
+    "raw_line_seviye_tutarsiz": 0,
+    "logsuz_saat": 0,
+    "saatlik_satir": {
+      "min": 13,
+      "medyan": 41.0,
+      "max": 3825
+    },
+    "host_sayisi": {
+      "api": 2,
+      "cmp-a": 48,
+      "cmp-b": 16,
+      "cmp-c": 16,
+      "ctl": 3,
+      "net": 3
+    },
+    "event_id_dolu_satir": 140665,
+    "event_id_dolu_oran": 0.1825845978115549,
+    "event_id_benzersiz": 80,
+    "event_id_events_icinde": 80,
+    "event_id_tur": {
+      "incident": 36,
+      "degradation": 26,
+      "maintenance": 18
+    },
+    "log_features_ham_disi_sutunlar": [
+      "total_log_count",
+      "error_log_ratio"
+    ],
+    "total_log_count_medyan": 135060.0
+  },
+  "parametreler": {
+    "esikler": {
+      "vcpu": 85.0,
+      "memory": 80.0,
+      "disk": 75.0
+    },
+    "yaklasma_pp": 5.0,
+    "robust_z": 5.0,
+    "iqr_k": 3.0
+  }
+}

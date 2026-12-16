@@ -20,6 +20,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from cloudmon import config as C  # noqa: E402
+from cloudmon.sekil import duzenle  # noqa: E402
 from cloudmon.tex import macros, num  # noqa: E402
 
 RUNS = C.STAGE2_DIR / "runs"
@@ -181,7 +182,7 @@ def figures(d: pd.DataFrame, t: pd.DataFrame, A: dict) -> list[str]:
     axes[3].legend(h_, l_, loc="center", fontsize=11, frameon=False)
     fig.tight_layout()
     p = C.FIGURES / "asama2_model_k.png"
-    fig.savefig(p, dpi=200)
+    duzenle(fig).savefig(p, dpi=200)
     plt.close(fig)
     out.append(p.name)
     # 2) ufuk bazında: her kaynağın en iyi modeli vs taban çizgileri
@@ -206,7 +207,7 @@ def figures(d: pd.DataFrame, t: pd.DataFrame, A: dict) -> list[str]:
     axes[3].legend(h_, l_, loc="center", fontsize=11, frameon=False)
     fig.tight_layout()
     p = C.FIGURES / "asama2_ufuk.png"
-    fig.savefig(p, dpi=200)
+    duzenle(fig).savefig(p, dpi=200)
     plt.close(fig)
     out.append(p.name)
     FIG_THESIS.mkdir(parents=True, exist_ok=True)
@@ -224,7 +225,7 @@ def md_report(d, t, P, A, figs) -> str:
     L = ["# Aşama 2 — Özellik Seçimi ve Model × k Karşılaştırması (Doğrulama)", "",
          "> `python -m cloudmon.rapor_asama2` ile otomatik üretilir; elle düzenlemeyin.",
          "> Tüm sayılar DOĞRULAMA dönemindendir (2026-01–03); test dönemine bakılmamıştır.",
-         "> Doğrulama dönemi kapasite değişikliği içerir: 28.01.2026 genişletme, 18–20.02.2026 söküm, 12.03.2026 disk.",
+         "> Veri SENTETİKTİR. Doğrulama döneminde vCPU (08.01.2026) ve bellek (09.01.2026) kapasitesi genişletilmiştir.",
          "", f"- Deney sayısı: {len(d)} (3 kaynak × 2 havuz × 5 model × 4 seçim yöntemi × 4 k); hepsi tamam, "
          "yinelenen (k ≥ havuz) deney yok.",
          "- Birincil metrik: h ∈ {1, 7, 14, 30} gün ufuklarında MASE ortalaması (< 1: eğitimdeki naif hatadan iyi).", "",
@@ -352,6 +353,20 @@ def tex_parts(d, t, P, A) -> None:
         for h in C.H_SELECT:
             ad = {1: "Hbir", 7: "Hyedi", 14: "Hondort", 30: "Hotuz"}[h]
             m[f"Olcek{ad}{rn[r]}"] = num(mase_scale(r, h), 2 if r == "disk" else 0)
+    for r in C.RESOURCES:  # ufuk başına en iyi model ve ETS (LaTeX makro adında rakam olamaz)
+        ets = t[(t.kaynak == r) & (t.yontem == "ets")].iloc[0]
+        for h in C.H_SELECT:
+            ad = {1: "Hbir", 7: "Hyedi", 14: "Hondort", 30: "Hotuz"}[h]
+            m[f"Ets{ad}{rn[r]}"] = f3(ets[f"mase_h{h}"])
+            m[f"EnIyi{ad}{rn[r]}"] = f3(A["best_r"].loc[r][f"mase_h{h}"])
+        m[f"SarimaMase{rn[r]}"] = f3(t[(t.kaynak == r) & (t.yontem == "sarima")].dogrulama_skor.iloc[0])
+    for mo, v in A["fam"].items():
+        m[f"AileOrt{ {'ridge': 'Ridge', 'lasso': 'Lasso', 'lgbm': 'Lgbm', 'xgb': 'Xgb', 'catboost': 'Catboost'}[mo] }".replace(" ", "")] = f3(v)
+    for mo in C.MODELS:  # modele göre en iyi k dağılımı (24 grup: 3 kaynak × 2 havuz × 4 yöntem)
+        q = d[d.model == mo]
+        kk = q.loc[q.groupby(["kaynak", "havuz", "yontem"])["dogrulama_skor"].idxmin(), "k"].value_counts()
+        for k, nm in [("25", "Yirmibes"), ("50", "Elli"), ("100", "Yuz"), ("tumu", "Tumu")]:
+            m[f"KAdet{ {'ridge': 'Ridge', 'lasso': 'Lasso', 'lgbm': 'Lgbm', 'xgb': 'Xgb', 'catboost': 'Catboost'}[mo] }{nm}".replace(" ", "")] = str(int(kk.get(k, 0)))
     for r, v in A["haftalik"].items():
         m[f"HaftasonuSapma{rn[r]}"] = num(abs(v), 1)
     V = A.get("v1")
@@ -362,10 +377,6 @@ def tex_parts(d, t, P, A) -> None:
             m.update({f"VbirEnIyi{R}": f3(x.v1_en_iyi), f"VbirEnIyiModel{R}": M_AD[x.v1_en_iyi_model],
                       f"VbirMedyan{R}": f3(x.v1_medyan), f"VikiMedyan{R}": f3(x.v2_medyan),
                       f"VbirHbir{R}": f3(x.v1_h1)})
-            for h in C.H_SELECT:  # LaTeX makro adında rakam olamaz
-                ad = {1: "Hbir", 7: "Hyedi", 14: "Hondort", 30: "Hotuz"}[h]
-                m[f"Ets{ad}{R}"] = f3(x[f"ets_h{h}"])
-                m[f"EnIyi{ad}{R}"] = f3(x[f"v2_h{h}"])
     (out / "asama2.tex").write_text(macros(m), encoding="utf-8")
 
     hdr = "% OTOMATİK ÜRETİLDİ (python -m cloudmon.rapor_asama2) — elle düzenlemeyin.\n"
@@ -379,7 +390,7 @@ def tex_parts(d, t, P, A) -> None:
         best = A["mk"].loc[r].min().min()
         for i, mo in enumerate(C.MODELS):
             vals = A["mk"].loc[(r, mo)]
-            cells = [("\\textbf{" + f3(v) + "}") if v == best else f3(v) for v in vals]
+            cells = [f3(v) for v in vals]
             lead = f"\\multirow{{5}}{{*}}{{{R_AD[r]}}}" if i == 0 else ""
             rows.append(f"{lead} & {M_AD[mo]} & " + " & ".join(cells) + " \\\\")
         rows.append("\\hline")
@@ -406,7 +417,7 @@ def tex_parts(d, t, P, A) -> None:
     rows = []
     for (r, p), row in A["fk"].iterrows():
         best = row.min()
-        cells = [("\\textbf{" + f3(v) + "}") if v == best else f3(v) for v in row]
+        cells = [f3(v) for v in row]
         rows.append(f"{R_AD[r]} & {H_AD[p]} & " + " & ".join(cells) + " \\\\")
     (out / "tablo_asama2_aile_k.tex").write_text(hdr + "\n".join(rows) + "\n", encoding="utf-8")
     # genel eğilimler

@@ -1,22 +1,21 @@
 % =====================================================================
-% BULGULAR VE TARTIŞMA — Eşiğe kalan süre (TTT) tahmininin sonuçları (Aşama 3)
-% Sayılar uretilen/asama3.tex makrolarından ve tablo_asama3_*.tex dosyalarından gelir
-% (python -m cloudmon.rapor_asama3). KOÜ TYK: başlık dışında kalın/italik yok, madde
-% listesi yok, tablo/şekil açıklamasının sonunda nokta yok.
+% BULGULAR — Eşiğe kalan süre (S1, S2)
+% Sayılar uretilen/asama3.tex ve uretilen/ek.tex makrolarından gelir.
 % =====================================================================
 
 \section{Eşiğe Kalan Süre Tahmininin Sonuçları}
 \label{sec:b-ttt}
 
-Bu bölümde Aşama 2'de seçilen modelin, \autoref{sec:ttt-yontem}'da anlatılan kayan başlangıçlı geriye dönük testteki sonuçları verilmektedir.
-Önce değerlendirmeye giren başlangıç günleri, ardından eşiğe kalan süre tahminlerinin doğruluğu, aşımlardan önceki davranışı ve aralıkların güvenilirliği incelenmektedir.
-Daha sonra S1 ve S2 sorularının önceden belirlenen testlerle yanıtları, log özelliklerinin katkısı, diğer model ailelerinin sonuçları ve verinin son gününden yapılan ileri tahmin sunulmaktadır.
+Bu bölümde, seçilen \NihaiAile{} modelinin kayan başlangıçlı geriye dönük testteki sonuçları verilmektedir.
+Önce değerlendirmeye giren başlangıçlar, ardından tahminlerin doğruluğu ve aralıkların güvenilirliği incelenmekte, S1 ve S2 soruları yanıtlanmakta, son olarak modelin dayandığı bilgiler ve seçenek yöntemler ele alınmaktadır.
 
 \subsection{Değerlendirmeye Giren Başlangıçlar}
 \label{sec:b-ttt-sayilar}
 
-Her kaynakta \BacktestBaslangic{} ile \BacktestSon{} arasındaki \NBaslangicVcpu{} gün başlangıç günü olarak kullanılmıştır.
-Bu başlangıçların değerlendirmedeki durumları \autoref{tab:ttt-sayilar}'de verilmektedir.
+\BacktestBaslangic{} ile \BacktestSon{} arasındaki \NBaslangicVcpu{} başlangıç gününün dağılımı \autoref{tab:ttt-sayilar}'de verilmektedir.
+Kullanımın zaten eşiğin üzerinde olduğu günler çıkarıldığında vCPU için \NSansursuzVcpu{}, bellek için \NSansursuzBellek{}, disk için \NSansursuzDisk{} sansürsüz başlangıç kalmıştır.
+Eşiğe 90 gün içinde ulaşılmayan başlangıçlar yalnızca diskte vardır.
+Bu nedenle yanlış alarm oranı vCPU ve bellek için hesaplanamamaktadır; tablolarda bu hücreler boş bırakılmıştır.
 
 \begin{table}[htbp]
     \centering
@@ -32,17 +31,14 @@ Bu başlangıçların değerlendirmedeki durumları \autoref{tab:ttt-sayilar}'de
     \end{tabular}
 \end{table}
 
-Sansürsüz başlangıç sayısı vCPU'da \NSansursuzVcpu{}, bellekte ve diskte \NSansursuzBellek{}'dir.
-Bu sayılar ilk bakışta yeterli görünse de ardışık başlangıçlar aynı aşım olayına doğru ilerlemektedir; birbirinden bağımsız aşım olayı sayısı çok daha azdır.
-Bellekte aşımlar Aralık 2025 ile Ocak 2026 arasında, diskte ise Temmuz 2025 ve Ocak 2026'da toplanmaktadır.
-Bu nedenle sonuçlar az sayıda olayın davranışını yansıtmaktadır ve hipotez testlerinde ardışık günlerin bağımlılığını hesaba katan blok bootstrap kullanılmıştır.
-Diskte \NHaricDisk{} başlangıcın değerlendirmeden çıkarılmasının nedeni, kapasite genişletmelerinden önceki uzun dönemlerde kullanımın eşik düzeyinin zaten üzerinde olmasıdır.
-Bellek ve diskte verinin sonuna yakın başlangıçların bir bölümü ise 90 gün boyunca gözlenemediği için kısmen sansürlüdür.
+Başlangıç sayısının yüzlerle ifade edilmesi yanıltıcı olmamalıdır.
+Ardışık başlangıçlar aynı aşım olayını farklı uzaklıklardan görmektedir ve bağımsız aşım olaylarının sayısı kaynak başına birkaç tanedir.
+Testlerde blok bootstrap kullanılmasının nedeni budur.
 
 \subsection{Eşiğe Kalan Süre Tahminlerinin Doğruluğu}
 \label{sec:b-ttt-dogruluk}
 
-Eşiğe kalan süre ölçütleri \autoref{tab:ttt-olcut}'da, gerçek ve tahmini sürelerin zaman içindeki seyri \autoref{fig:ttt-zaman}'da verilmektedir.
+Yöntemlerin sonuçları \autoref{tab:ttt-olcut}'da, gerçek ve tahmin edilen sürelerin zaman içindeki seyri \autoref{fig:ttt-zaman}'te verilmektedir.
 
 \begin{table}[htbp]
     \centering
@@ -60,41 +56,82 @@ Eşiğe kalan süre ölçütleri \autoref{tab:ttt-olcut}'da, gerçek ve tahmini 
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth]{asama3_ttt_zaman.png}
+    \includegraphics[width=0.93\textwidth]{asama3_ttt_zaman.png}
     \caption{Gerçek eşiğe kalan süre ile seçilen modelin ve en iyi trend yönteminin tahminleri (``yok'': 90 gün içinde aşım yok)}
     \label{fig:ttt-zaman}
 \end{figure}
 
-vCPU'da seçilen modelin ortalama mutlak hatası \MaeModelVcpu{} gündür; en iyi trend yöntemi olan \EnIyiTrendAdVcpu{} için bu değer \MaeTrendVcpu{}, ETS için \MaeEtsVcpu{}, naif tahmin için \MaeNaifVcpu{} gündür.
-Bellekte seçilen modelin hatası (\MaeModelBellek{} gün) \EnIyiTrendAdBellek{} trendinden (\MaeTrendBellek{} gün) biraz büyük, ETS'den (\MaeEtsBellek{} gün) biraz küçüktür.
-Diskte seçilen model (\MaeModelDisk{} gün), doğrusal trend (\MaeTrendDisk{} gün) ve ETS (\MaeEtsDisk{} gün) birbirine yakındır.
+Modelin ortalama mutlak hatası vCPU'da \MaeModelVcpu{}, bellekte \MaeModelBellek{}, diskte \MaeModelDisk{} gündür.
+En iyi trend yönteminin hatası ise sırasıyla \MaeTrendVcpu{}, \MaeTrendBellek{} ve \MaeTrendDisk{} gündür.
+ETS üç kaynakta da trendden kötü sonuç vermiştir; sönümlü trendi uzun ufuklarda büyümeyi olduğundan yavaş göstermektedir.
+Medyan hata vCPU ve diskte \MedyanHataModelVcpu{}, bellekte \MedyanHataModelBellek{} gündür.
+Medyanın ortalamadan çok küçük olması, tahminlerin çoğunun gerçeğe yakın olduğunu, ortalamayı az sayıda büyük hatanın yükselttiğini göstermektedir.
 
-Tablodaki en dikkat çekici bulgu, bütün yöntemlerin eşiğe kalan süreyi sistematik olarak geç tahmin etmesidir.
-Seçilen modelin geç tahmin oranı vCPU'da \GecModelVcpu{}, bellekte \GecModelBellek{}, diskte \GecModelDisk{}'dir; trend yöntemlerinde bu oran \GecTrendVcpu{}'e kadar çıkmaktadır.
-Medyan hata da bu nedenle pozitif ve büyüktür.
-Hatalar ayrıntılı incelendiğinde bunun bir hesaplama hatasından değil, aşımların oluşma biçiminden kaynaklandığı görülmüştür.
-Eşik aşımları kullanımın düzenli bir eğilimle eşiğe yaklaşmasıyla değil, kısa sürede ortaya çıkan sıçramalarla gerçekleşmektedir.
-vCPU'da aşımlar, günlük en yüksek kullanımın birkaç gün için yükseldiği tepelerden oluşmaktadır.
-Bellekte ise Aralık 2025 ile Ocak 2026 arasında kısa sürede büyük bir artış görülmüştür.
-Geçmiş eğilimi geleceğe taşıyan bir yöntem bu tür sıçramaları ancak gerçekleşmeye başladıktan sonra görebilmektedir.
-\autoref{fig:ttt-zaman}'da da gerçek süre hızla azalırken tahminlerin uzun süre ``90 gün içinde yok'' düzeyinde kaldığı görülmektedir.
+\autoref{fig:ttt-zaman}'te büyük hataların iki durumda toplandığı görülmektedir.
+Birincisi, kapasite genişletildikten hemen sonraki haftalardır.
+Eşik uzaktadır, büyüme hızı düşüktür ve model hızın ileride artacağını henüz görememektedir.
+İkincisi, trendin 90 gün içinde aşım öngörmediği dönemlerdir; model bu dönemlerde çoğunlukla bir tarih verebilmektedir.
+Nitekim kaçırma oranı trend ve ETS'ye göre düşüktür.
 
-Sıralama başarısında (C-indeksi) vCPU'da seçilen model (\CModelVcpu{}) trendden (\CTrendVcpu{}) iyidir.
-Bellekte ise \EnIyiTrendAdBellek{} trendi (\CTrendBellek{}) modelden (\CModelBellek{}) daha iyi sıralama yapmaktadır.
-Diskte bütün yöntemlerin indeksi yüksektir (seçilen model \CModelDisk{}); disk kullanımı düzenli arttığından hangi başlangıcın eşiğe daha yakın olduğunu ayırt etmek kolaydır.
+Bütün yöntemlerde tahminler gerçekten geç kalma eğilimindedir.
+Modelin geç tahmin oranı vCPU'da \GecModelVcpu{}, bellekte \GecModelBellek{}, diskte \GecModelDisk{}'tır.
+Operasyonel açıdan bu, modelin en önemli zayıflığıdır: tahmin edilen güne göre plan yapan bir operatör, başlangıçların yarısından fazlasında olduğundan fazla zamanı varmış gibi davranacaktır.
+Bu nedenle nokta tahmini yerine aralığın alt sınırının kullanılması daha güvenlidir.
+
+\subsection{Dönemlere Göre Doğruluk}
+\label{sec:b-ttt-donem}
+
+Geriye dönük testin doğrulama dönemine düşen bölümü model seçiminde kullanılmış, 2025'in ikinci yarısı ise özellik seçimi ve hiperparametre aramasında görülmüştür.
+Model seçiminden bütünüyle bağımsız olan dönem yalnızca Nisan--Haziran 2026'dır.
+Sonuçlar \autoref{tab:ttt-donem}'da dönemlere ayrılmıştır; bir başlangıç, başlangıç gününün düştüğü döneme yazılmıştır.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Eşiğe kalan süre hatasının başlangıç gününün dönemine göre dağılımı (MAE gün cinsindendir)}
+    \label{tab:ttt-donem}
+    \small
+    \begin{tabular}{llrrrrrr}
+        \hline
+         & & & \multicolumn{3}{c}{MAE} & \multicolumn{2}{c}{Geç tahmin} \\
+        Kaynak & Dönem & $n$ & Model & Trend & ETS & Model & Trend \\
+        \hline
+        \tabloinput{uretilen/tablo_ek_donem.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+Test döneminde model üç kaynakta da trendden daha doğrudur, ancak vCPU ve bellekte hata önceki dönemlere göre büyümüştür.
+vCPU'da hata \DonemDogrModelVcpu{} günden \DonemTestModelVcpu{} güne, bellekte \DonemDogrModelBellek{} günden \DonemTestModelBellek{} güne çıkmıştır.
+Trendin hatası da aynı dönemde büyüdüğünden, artış yalnızca aşırı öğrenmeyle açıklanamaz; dönem bütün yöntemler için zordur.
+Mayıs 2026'da vCPU kullanımı, geçmişte görülenden daha hızlı büyümeye başlamış ve bütün yöntemler bunu geç fark etmiştir.
+Diskte ise test dönemi en iyi sonuçların alındığı dönemdir.
+2025'in ikinci yarısında model vCPU'da trendle aynı düzeyde, diskte trendden biraz kötüdür.
+Yani modelin üstünlüğü eğitim verisi biriktikçe belirginleşmektedir.
+
+Tahminlerin biçimi \autoref{fig:tahmin-yolu}'te her kaynağın test dönemindeki aşımından 30 gün önce yapılan tahminlerle örneklenmektedir.
+Disk örneğinde model eşiği birkaç gün farkla bulmuştur.
+Bellek örneğinde yol doğru yöndedir, ancak tahmin birkaç gün geçtir.
+vCPU örneği ise bir başarısızlıktır: büyüme başlangıçtan iki hafta sonra hızlanmış, model eski hızı sürdürmüş ve gerçekleşen değerler aralığın dışında kalmıştır.
+Bu örnek, aralıkların da modelin geçmişte hiç yapmadığı büyüklükteki bir hatayı gösteremeyeceğini ortaya koymaktadır.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{ek_tahmin_yolu.png}
+    \caption{Test dönemindeki ilk eşik aşımından 30 gün önce yapılan kullanım tahminleri ve yüzde 80'lik aralıkları}
+    \label{fig:tahmin-yolu}
+\end{figure}
 
 \subsection{Aşımlardan Önceki Davranış}
 \label{sec:b-ttt-olay}
 
-Başlangıç düzeyindeki ortalamalar, aşım olaylarının çevresindeki davranışı tek tek göstermez.
-Bu nedenle her aşım olayından 30, 7 ve 1 gün önceki başlangıçlarda yöntemlerin tahminleri \autoref{tab:ttt-olay}'da verilmiştir.
-Bir aşım olayı, kullanımın eşik düzeyini aştığı ve bir önceki gün aşmadığı gündür.
+Her aşım olayından 30, 7 ve 1 gün önceki başlangıçlarda verilen tahminler \autoref{tab:ttt-olay}'de gösterilmektedir.
+Başlangıç günü eşiğin zaten aşıldığı günlere düşen satırlar çıkarılmıştır.
 
 \begin{table}[htbp]
     \centering
     \caption{Aşım olaylarından 30, 7 ve 1 gün önceki başlangıçlarda gerçek ve tahmini eşiğe kalan süreler (gün)}
     \label{tab:ttt-olay}
-    \small
+    \footnotesize
     \begin{tabular}{llrrrrr}
         \hline
         Kaynak & Olay & Önce & Gerçek & Model & Trend & ETS \\
@@ -104,17 +141,16 @@ Bir aşım olayı, kullanımın eşik düzeyini aştığı ve bir önceki gün a
     \end{tabular}
 \end{table}
 
-vCPU olaylarında trend yöntemi ve ETS, olaydan bir gün önce bile çoğunlukla aşım öngörmemektedir.
-Seçilen model ise Ocak 2026'daki iki olaya bir hafta kala aşımın yaklaştığını göstermiş, Kasım ve Aralık 2025'teki olaylarda ise trend gibi geç kalmıştır.
-Haziran 2026'nın sonundaki olayı hiçbir yöntem öngörememiştir.
-Bellekte olaya bir ay kala bütün yöntemler gerçek süreden belirgin biçimde uzun süreler vermekte, olaya bir hafta kala ise tahminler gerçek süreye yaklaşmaktadır.
-Diskte kısa vadede (bir hafta ve bir gün önce) bütün yöntemler aşımı birkaç günlük hatayla öngörmüştür.
-Bu tablo, eşiğe kalan süre tahmininin yakın aşımlarda kullanılabilir olduğunu, ancak bir aydan uzun önceden yapılan uyarılarda güvenilir olmadığını göstermektedir.
+Aşıma bir hafta kaldığında model çoğu olayda birkaç günlük hatayla uyarı vermektedir.
+Otuz gün önce ise sonuçlar olaya göre çok değişmektedir.
+Mart 2026'daki vCPU ve bellek aşımlarında tahmin gerçeğe çok yakınken, Haziran 2026'daki vCPU aşımında model trendden de geç kalmıştır.
+vCPU'da ardışık günlere düşen aşımlar, kullanımın hafta sonunda eşiğin altına inip hafta içinde yeniden aşmasından doğmaktadır.
+Bu durumlardan birinde (18.03.2026) model, aşımdan bir gün önce 41 gün gibi açıkça yanlış bir tahmin üretmiştir.
 
 \subsection{Tahmin Aralıklarının Güvenilirliği}
 \label{sec:b-ttt-aralik}
 
-Yüzde 80 ve yüzde 95 düzeyindeki aralıkların kapsama oranları \autoref{tab:ttt-kapsama}'de verilmektedir.
+Aralıkların kapsama oranları \autoref{tab:ttt-kapsama}'de verilmektedir.
 
 \begin{table}[htbp]
     \centering
@@ -130,27 +166,22 @@ Yüzde 80 ve yüzde 95 düzeyindeki aralıkların kapsama oranları \autoref{tab
     \end{tabular}
 \end{table}
 
-Hiçbir yöntemin aralığı nominal düzeye ulaşmamıştır.
-Seçilen modelin yüzde 80'lik konformal aralığının kapsama oranı vCPU'da \KapsamaModelVcpu{}, diskte \KapsamaModelDisk{}, bellekte ise yalnızca \KapsamaModelBellek{} olmuştur.
-Trend yöntemlerinin bootstrap aralıklarının kapsaması da vCPU'da \KapsamaBootVcpu{}, bellekte \KapsamaBootBellek{}, diskte \KapsamaBootDisk{} düzeyinde kalmıştır.
-Bellekte bootstrap aralığının medyan genişliğinin sıfır olması, bu kaynakta trend penceresinin çoğu başlangıçta düz kalması ve bütün bootstrap yollarının 90 gün içinde eşiği hiç kesmemesinden kaynaklanmaktadır; aralık bu başlangıçlarda ``90 gün içinde aşım yok'' noktasına çökmektedir.
+Modelin yüzde 80'lik aralığı diskte (\KapsamaModelDisk{}) hedefin biraz üzerinde, vCPU'da (\KapsamaModelVcpu{}) ve bellekte (\KapsamaModelBellek{}) belirgin biçimde altındadır.
+Yani iki kaynakta aralıklar olduğundan dardır ve her üç tahminden yaklaşık biri aralığın dışında kalmaktadır.
+Bunun nedeni, konformal aralığın geçmiş hataların gelecektekilere benzediği varsayımına dayanması, büyüme hızının ise dönemden döneme değişmesidir \parencite{gibbs2021}.
+Trend yönteminin blok bootstrap aralığı ise bundan çok daha kötüdür; ortak başlangıçlarda kapsaması vCPU'da \KapsamaOrtakTrendVcpu{}, bellekte \KapsamaOrtakTrendBellek{}, diskte \KapsamaOrtakTrendDisk{} olmuştur.
+Bootstrap yalnızca doğrunun kestirim belirsizliğini yansıtmakta, eğimin ileride değişebileceğini hesaba katmamaktadır.
 
-Kapsamanın nominal düzeyin altında kalması, konformal tahminin dayandığı değiştirilebilirlik varsayımının bu veride geçerli olmadığını göstermektedir \parencite{gibbs2021}.
-Hata dağılımı zaman içinde durağan değildir.
-Kapasite genişletmelerinden ve kullanımdaki sıçramalardan sonra hatalar geçmişteki hataların dağılımından belirgin biçimde büyümektedir.
-Bellekteki düşük kapsama da Aralık 2025 ile Ocak 2026 arasındaki büyük artışın, o güne kadar biriken hata dağılımında hiç benzeri olmamasıyla açıklanabilir.
-Bu sonuç, kurulan aralıkların operatöre ``yüzde 80 olasılıkla'' biçiminde sunulmaması, kaba bir belirsizlik göstergesi olarak kullanılması gerektiğini göstermektedir.
-
-\subsection{Kullanım Tahmininin Doğruluğu ve Model Seçiminin İyimserliği}
+\subsection{Kullanım Tahmininin Doğruluğu}
 \label{sec:b-ttt-mase}
 
-Eşiğe kalan süre, kullanım tahmininden türetildiği için kullanım tahmininin kendisi de değerlendirilmiştir.
-Geriye dönük testin bütün başlangıçlarındaki MASE değerleri \autoref{tab:ttt-mase}'de verilmektedir.
+Kullanım tahmininin kendisine ilişkin MASE değerleri \autoref{tab:ttt-mase}'te verilmektedir.
 
 \begin{table}[htbp]
     \centering
     \caption{Kayan başlangıçlı geriye dönük testte kullanım tahmininin MASE değerleri}
     \label{tab:ttt-mase}
+    \small
     \begin{tabular}{llrrrr}
         \hline
         Kaynak & Yöntem & $h{=}1$ & $h{=}7$ & $h{=}30$ & $h{=}90$ \\
@@ -160,30 +191,21 @@ Geriye dönük testin bütün başlangıçlarındaki MASE değerleri \autoref{ta
     \end{tabular}
 \end{table}
 
-Seçilen model, üç kaynakta da naif tahminden ve trend yöntemlerinden açıkça daha iyidir.
-ETS ile ise genel olarak aynı düzeydedir; 30 günlük ufukta seçilen modelin ve ETS'nin MASE değeri vCPU'da \MaseOtuzModelVcpu{} ve \MaseOtuzEtsVcpu{}, bellekte \MaseOtuzModelBellek{} ve \MaseOtuzEtsBellek{}, diskte \MaseOtuzModelDisk{} ve \MaseOtuzEtsDisk{}'dir.
-
-Aşama 2'de vCPU'da modelin ETS'nin gerisinde kalmasının, modelin doğrulama boyunca yeniden eğitilmemesinden kaynaklanabileceği varsayılmıştı (\autoref{sec:b-taban}).
-Geriye dönük testte model her gün yeniden eğitildiğinden bu varsayım sınanabilmektedir.
-Bunun için geriye dönük testin tahminleri, Aşama 2'nin doğrulama dönemindeki başlangıçlarda ve aynı ölçütle (1, 7, 14 ve 30 günlük ufukların ortalama MASE değeri) yeniden puanlanmıştır.
-ETS'nin bu dönemdeki puanı Aşama 2 ile birebir aynı çıkmıştır (vCPU \DogrIkiEtsVcpu{} ve \DogrKayanEtsVcpu{}, bellek \DogrIkiEtsBellek{} ve \DogrKayanEtsBellek{}, disk \DogrIkiEtsDisk{} ve \DogrKayanEtsDisk{}).
-Bu, iki aşamanın değerlendirme düzeninin tutarlı olduğunu doğrulamaktadır.
-Seçilen modelin puanı ise vCPU'da değişmemiş (\DogrIkiRidgeVcpu{} ve \DogrKayanRidgeVcpu{}), dolayısıyla günlük yeniden eğitim vCPU'daki farkı kapatmamıştır ve varsayım desteklenmemiştir.
-
-Bellekte ve diskte ise seçilen modelin geriye dönük testteki puanı Aşama 2'deki puanından kötüdür (bellek \DogrIkiRidgeBellek{} ve \DogrKayanRidgeBellek{}, disk \DogrIkiRidgeDisk{} ve \DogrKayanRidgeDisk{}).
-Bu fark beklenen bir durumdur.
-Aşama 2'de her kaynak için en iyi model 480 kombinasyon arasından doğrudan doğrulama dönemine bakılarak seçilmiştir; böyle seçilen bir modelin aynı dönemdeki hatası, seçimin kendisi nedeniyle iyimserdir \parencite{cawley2010}.
-Geriye dönük testte ise model her gün o güne kadarki veriyle yeniden kurulduğundan doğrulama dönemindeki sonucu bu seçimden bağımsızdır.
-Bu nedenle Aşama 2'deki doğrulama hatalarının modelin gerçek başarısı değil, iyimser bir üst sınır olarak okunması gerekmektedir.
+Kısa ufuklarda ETS en iyi ya da en iyiye çok yakın yöntemdir.
+Uzun ufuklarda sıralama değişmekte ve model öne geçmektedir.
+30 günlük ufukta modelin ve ETS'nin MASE değeri vCPU için \MaseOtuzModelVcpu{} ve \MaseOtuzEtsVcpu{}, bellek için \MaseOtuzModelBellek{} ve \MaseOtuzEtsBellek{}, disk için \MaseOtuzModelDisk{} ve \MaseOtuzEtsDisk{}'tir.
+Doğrusal trend 90 günde vCPU'da modelle aynı düzeydedir.
+Buna karşın eşiğe kalan sürede trend daha kötü olduğundan, uzak bir ufuktaki ortalama kullanım hatasının eşiğin ne zaman aşılacağını tek başına göstermediği anlaşılmaktadır.
+Planlama sorusu eşiğe kalan süre olduğunda, değerlendirme de bu büyüklük üzerinden yapılmalıdır.
 
 \subsection{Hipotez Testleri}
 \label{sec:b-ttt-hipotez}
 
-S1 sorusunun önceden belirlenen testlerle sonuçları \autoref{tab:ttt-s1}'te verilmektedir.
+S1 sorusunun testi \autoref{tab:ttt-s1}'te verilmektedir.
 
 \begin{table}[htbp]
     \centering
-    \caption{S1 testi: seçilen model ile en iyi trend yönteminin mutlak eşiğe kalan süre hatalarının farkı (gün; negatif değer modelin daha doğru olduğunu gösterir)}
+    \caption{Seçilen model ile en iyi trend yönteminin mutlak eşiğe kalan süre hatalarının farkı (S1 testi, gün; negatif değer modelin daha doğru olduğunu gösterir)}
     \label{tab:ttt-s1}
     \small
     \begin{tabular}{llrrrrll}
@@ -195,17 +217,21 @@ S1 sorusunun önceden belirlenen testlerle sonuçları \autoref{tab:ttt-s1}'te v
     \end{tabular}
 \end{table}
 
-vCPU'da seçilen modelin mutlak hatası \EnIyiTrendAdVcpu{} trendininkinden ortalama \SbirFarkVcpu{} gün daha küçüktür ve fark Holm düzeltmesinden sonra da anlamlıdır ($p = \SbirPVcpu{}$).
-Güvenilirlik ölçütü de bu kaynakta sağlanmıştır: ortak başlangıçlarda yüzde 80'lik aralığın kapsaması model için \KapsamaOrtakModelVcpu{}, trend için \KapsamaOrtakTrendVcpu{}'dir ve modelin geç tahmin oranı trendinkinden yüksek değildir.
-Bellekte model trendden daha doğru değildir (ortalama fark \SbirFarkBellek{} gün, $p = \SbirPBellek{}$) ve aralığının kapsaması (\KapsamaOrtakModelBellek{}) trendinkinden (\KapsamaOrtakTrendBellek{}) belirgin biçimde düşüktür.
-Diskte fark modelin lehinedir (\SbirFarkDisk{} gün), ancak anlamlı değildir ($p = \SbirPDisk{}$); güvenilirlik ölçütü sağlanmıştır.
-Deneylerden önce belirlenen karar kuralına göre S1 sorusunun yanıtı ``\SbirYanit{}'' olmuştur: H1 hipotezi yalnızca vCPU için kabul edilmiş, bellek ve disk için H0 reddedilememiştir.
+Model, trendden vCPU'da ortalama \SbirKazancVcpu{}, bellekte \SbirKazancBellek{}, diskte \SbirKazancDisk{} gün daha az hata yapmaktadır ve fark üç kaynakta da anlamlıdır ($p_{\mathrm{Holm}}$ sırasıyla \SbirPVcpu{}, \SbirPBellek{} ve \SbirPDisk{}).
+Güvenilirlik ölçütü vCPU ve bellekte sağlanmış, diskte sağlanmamıştır.
+Diskte kapsama koşulu yerine gelmiş, ancak modelin geç tahmin oranı (\GecModelDisk{}) trendinkini (\GecTrendDisk{}) az farkla aşmıştır.
 
-S2 sorusunun test sonuçları \autoref{tab:ttt-s2}'te verilmektedir.
+Deneylerden önce yazılan karar kuralı, iki ölçütün birlikte en az iki kaynakta sağlanmasını ve diğer kaynakta kötüleşme olmamasını istemekteydi.
+Kötüleşme, modelin eşiğe kalan süre hatasının trendinkini anlamlı biçimde aşması olarak uygulanmıştır.
+İki ölçüt vCPU ve bellekte sağlandığından ve diskte hata trendinkinden küçük olduğundan S1 sorusunun yanıtı \SbirYanit{}'tir.
+Kötüleşme, geç tahmin oranındaki artışı da kapsayacak biçimde daha sıkı tanımlansaydı, diskteki bir puanlık fark nedeniyle yanıt kısmen olacaktı.
+Bu nedenle S1 yanıtı en sağlam biçimde vCPU ve bellek için geçerlidir.
+
+S2 sorusunun testi \autoref{tab:ttt-s2}'te verilmektedir.
 
 \begin{table}[htbp]
     \centering
-    \caption{S2 testi: metrik ve log havuzuyla kurulan modelin yalnız metrik havuzuyla kurulan modele üstünlüğü (Holm düzeltmeli tek yönlü $p$ değerleri; eşiğe kalan süre farkı gün cinsindendir)}
+    \caption{Metrik ve log havuzuyla kurulan modelin yalnız metrik havuzuyla kurulan modele üstünlüğü (S2 testi; Holm düzeltmeli tek yönlü $p$ değerleri, eşiğe kalan süre farkı gün cinsindendir)}
     \label{tab:ttt-s2}
     \begin{tabular}{lrrrrr}
         \hline
@@ -217,36 +243,71 @@ S2 sorusunun test sonuçları \autoref{tab:ttt-s2}'te verilmektedir.
     \end{tabular}
 \end{table}
 
-Log özellikleri eklenmiş model, hiçbir kaynakta ve hiçbir ufukta yalnız metrik modelinden anlamlı olarak daha iyi değildir.
-Eşiğe kalan süre farkı vCPU ve diskte küçük bir iyileşme yönünde olsa da anlamlı değildir.
-Bu nedenle S2 sorusunun yanıtı ``\SikiYanit{}'' olmuştur ve H0 reddedilememiştir.
+Log özellikleri bellekte hatayı \LogKazancBellek{} gün azaltmıştır ve bu fark anlamlıdır ($p = \LogPBellek{}$).
+vCPU'da \LogKazancVcpu{} günlük azalma anlamlılık sınırının hemen dışında kalmıştır ($p = \LogPVcpu{}$).
+Diskte ise log özellikleri hatayı \LogKazancDisk{} gün artırmıştır.
+Kullanım tahmininde yalnızca bellekte ve 1 günlük ufukta anlamlı bir iyileşme vardır ($p = \DmBirPBellek{}$).
+Katkı üç kaynaktan yalnızca birinde gösterilebildiğinden S2 sorusunun yanıtı \SikiYanit{}'dir.
+
+Bu sonuç ilk bakışta şaşırtıcıdır, çünkü log uyarılarının kullanımdan önce artması veriye bilerek yerleştirilmiştir.
+İlişkinin var olması, modelin ondan yararlanması için yeterli olmamıştır.
+Bunun üç olası nedeni vardır.
+Log sinyalinin öncülüğü yaklaşık iki haftadır; kapasite planlamasında önemli olan daha uzun sürelerde katkısı azalmaktadır.
+Eğitim verisinde kaynak başına az sayıda büyüme dönemi bulunduğundan ilişki az örnekten öğrenilmektedir.
+Diskte seçilen yapılandırma havuzun tümünü kullanmakta ve yüzlerce log özelliğinin getirdiği gürültü sinyalin yararını aşmaktadır.
 
 \subsection{Süre Dilimlerine ve Uyarı Başarısına Göre Ek Analiz}
 \label{sec:b-ttt-ek-analiz}
 
-Bu alt bölümdeki analizler hipotezlerde önceden tanımlanmamıştır; sonuçlar görüldükten sonra, güvenilirliği operatörün bakış açısından göstermek için eklenmiştir ve S1 ile S2'nin yanıtlarını değiştirmez.
+Modelin hatası eşiğe kalan süre uzadıkça artmaktadır (\autoref{tab:ttt-dilim}).
+Eşiğe bir haftadan az kaldığında ortalama hata üç günün altındadır.
+Bir aydan uzun sürelerde ise hata iki haftayı bulmaktadır.
 
-Seçilen modelin hatası gerçek kalan sürenin uzunluğuna göre büyük farklılık göstermektedir.
-Gerçek kalan süre 1--7 gün olan başlangıçlarda ortalama mutlak hata bellekte \DilimBirMaeBellek{}, diskte \DilimBirMaeDisk{} gündür.
-Aynı hata 8--30 gün diliminde bellekte \DilimSekizMaeBellek{}, diskte \DilimSekizMaeDisk{} güne, 31--60 gün diliminde bellekte \DilimOtuzBirMaeBellek{}, diskte \DilimOtuzBirMaeDisk{} güne çıkmaktadır.
-vCPU'da ise kısa vadeli tepeler öngörülemediğinden hata 1--7 gün diliminde bile \DilimBirMaeVcpu{} gündür.
-Bu sonuç, \autoref{sec:b-ttt-olay}'daki gözlemle uyumludur: bellek ve disk için tahmin aşım yaklaştıkça güvenilir hâle gelmektedir.
+\begin{table}[htbp]
+    \centering
+    \caption{Modelin ortalama mutlak hatasının gerçek kalan süreye göre dağılımı (gün; parantez içinde başlangıç sayısı)}
+    \label{tab:ttt-dilim}
+    \begin{tabular}{lrrrr}
+        \hline
+        Kaynak & 1--7 gün & 8--30 gün & 31--60 gün & 61--90 gün \\
+        \hline
+        vCPU & \DilimBirMaeVcpu{} (\DilimBirNVcpu{}) & \DilimSekizMaeVcpu{} (\DilimSekizNVcpu{}) & \DilimOtuzBirMaeVcpu{} (\DilimOtuzBirNVcpu{}) & \DilimAltmisBirMaeVcpu{} (\DilimAltmisBirNVcpu{}) \\
+        Bellek & \DilimBirMaeBellek{} (\DilimBirNBellek{}) & \DilimSekizMaeBellek{} (\DilimSekizNBellek{}) & \DilimOtuzBirMaeBellek{} (\DilimOtuzBirNBellek{}) & \DilimAltmisBirMaeBellek{} (\DilimAltmisBirNBellek{}) \\
+        Disk & \DilimBirMaeDisk{} (\DilimBirNDisk{}) & \DilimSekizMaeDisk{} (\DilimSekizNDisk{}) & \DilimOtuzBirMaeDisk{} (\DilimOtuzBirNDisk{}) & \DilimAltmisBirMaeDisk{} (\DilimAltmisBirNDisk{}) \\
+        \hline
+    \end{tabular}
+\end{table}
 
-Tahmin bir uyarı gibi ele alındığında, ``30 gün içinde eşiğe ulaşılacak'' uyarısının sonuçları kaynaklar arasında belirgin biçimde ayrılmaktadır.
-vCPU'da trend yöntemi ve ETS bu uyarıyı hiç vermemiştir; yakalama oranları \UyariYakalamaTrendVcpu{} ve \UyariYakalamaEtsVcpu{}'dır.
-Seçilen model ise gerçek aşımların \UyariYakalamaModelVcpu{}'ünü önceden uyarmış ve verdiği uyarıların \UyariIsabetModelVcpu{}'sı doğru çıkmıştır.
-Bellekte modelin uyarılarının isabeti \UyariIsabetModelBellek{}, yakalama oranı \UyariYakalamaModelBellek{}'dir; trend ve ETS'nin uyarıları daha az sayıda ve hepsi doğrudur.
-Diskte bütün yöntemlerin uyarıları doğru çıkmıştır; yakalama oranı model için \UyariYakalamaModelDisk{}, ETS için \UyariYakalamaEtsDisk{}'dir.
-Bu bulgular, eşiğe kalan süre tahminlerinin yanlış alarmı az ancak aşımların önemli bir bölümünü kaçıran temkinli uyarılar ürettiğini göstermektedir.
+Tahminin bir uyarı olarak kullanılması durumundaki başarı \autoref{tab:ttt-uyari}'de verilmektedir.
+Model ``30 gün içinde eşiğe ulaşılacak'' dediğinde uyarıların isabet oranı vCPU'da \UyariIsabetModelVcpu{}, bellekte \UyariIsabetModelBellek{}, diskte \UyariIsabetModelDisk{}'tür.
+Gerçekten 30 gün içinde aşılan başlangıçların vCPU'da \UyariYakalamaModelVcpu{}'ü, bellekte \UyariYakalamaModelBellek{}'ü, diskte \UyariYakalamaModelDisk{}'ü yakalanmıştır.
+Bu oranlar üç kaynakta da trend yönteminden yüksek ya da ona eşittir.
+Uyarı verildiğinde çoğunlukla doğrudur, ancak bellekte her dört aşım durumundan yaklaşık biri 30 gün önceden bildirilememektedir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{30 gün içinde aşım uyarısının başarısı (isabet: uyarıların doğru çıkma oranı; yakalama: aşımların önceden bildirilme oranı)}
+    \label{tab:ttt-uyari}
+    \begin{tabular}{lrrrrrrr}
+        \hline
+         & & \multicolumn{2}{c}{Model} & \multicolumn{2}{c}{Doğrusal trend} & \multicolumn{2}{c}{ETS} \\
+        Kaynak & $n$ & İsabet & Yakalama & İsabet & Yakalama & İsabet & Yakalama \\
+        \hline
+        vCPU & \UyariGercekVcpu{} & \UyariIsabetModelVcpu{} & \UyariYakalamaModelVcpu{} & \UyariIsabetTrendVcpu{} & \UyariYakalamaTrendVcpu{} & \UyariIsabetEtsVcpu{} & \UyariYakalamaEtsVcpu{} \\
+        Bellek & \UyariGercekBellek{} & \UyariIsabetModelBellek{} & \UyariYakalamaModelBellek{} & \UyariIsabetTrendBellek{} & \UyariYakalamaTrendBellek{} & \UyariIsabetEtsBellek{} & \UyariYakalamaEtsBellek{} \\
+        Disk & \UyariGercekDisk{} & \UyariIsabetModelDisk{} & \UyariYakalamaModelDisk{} & \UyariIsabetTrendDisk{} & \UyariYakalamaTrendDisk{} & \UyariIsabetEtsDisk{} & \UyariYakalamaEtsDisk{} \\
+        \hline
+    \end{tabular}
+\end{table}
 
 \subsection{Log Özelliklerinin Katkısı ve Açıklanabilirlik}
 \label{sec:b-ttt-shap}
 
-Seçilen modelin 30 günlük ufukta hangi özellik gruplarına dayandığı, Denklem~(\ref{eq:shap}) ile hesaplanan SHAP değerlerinin grup paylarıyla \autoref{tab:ttt-shap}'te verilmektedir.
+Özellik gruplarının 30 günlük ufuktaki SHAP payları \autoref{tab:ttt-shap}'de, en etkili özellikler \autoref{fig:ttt-shap}'da verilmektedir.
 
 \begin{table}[htbp]
     \centering
-    \caption{Kayan başlangıçlı geriye dönük testte 30 günlük ufukta özellik gruplarının ortalama mutlak SHAP payları}
+    \caption{Kayan başlangıçlı geriye dönük testte 30 günlük ufukta özellik gruplarının ortalama mutlak SHAP payları (hedef takvimi: başlangıç ve hedef günün takvim girdileri)}
     \label{tab:ttt-shap}
     \begin{tabular}{llrrrrr}
         \hline
@@ -257,22 +318,31 @@ Seçilen modelin 30 günlük ufukta hangi özellik gruplarına dayandığı, Den
     \end{tabular}
 \end{table}
 
-Metrik ve log havuzuyla kurulan modelde log özelliklerinin SHAP payı vCPU'da yüzde \ShapLogPayiVcpu{}, bellekte yüzde \ShapLogPayiBellek{}, diskte yüzde \ShapLogPayiDisk{}'tür.
-Log özellikleri seçilen özelliklerin de önemli bir bölümünü oluşturmaktadır (vCPU yüzde \LogSecilmePayiVcpu{}, bellek yüzde \LogSecilmePayiBellek{}, disk yüzde \LogSecilmePayiDisk{}).
-Ancak S2 testinin gösterdiği gibi bu katkı tahmin doğruluğuna yansımamaktadır.
-Bunun olası açıklaması, log özelliklerinin büyük ölçüde metriklerin zaten taşıdığı bilgiyi, yani yükün düzeyini ve dalgalanmasını tekrarlamasıdır; model bu durumda bilgiyi iki grup arasında paylaştırmakta, fakat yeni bir bilgi elde etmemektedir.
-Hedef günün takvim girdilerinin payı haftalık döngünün belirgin olduğu vCPU (yüzde \ShapYapisalPayiVcpu{}) ve bellekte (yüzde \ShapYapisalPayiBellek{}) yüksek, diskte (yüzde \ShapYapisalPayiDisk{}) düşüktür.
-Bu dağılım, \autoref{sec:b-takvim}'de takvim girdilerinin etkisi için yapılan yorumla uyumludur.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{ek_shap.png}
+    \caption{Metrik ve log havuzuyla kurulan modelde 30 günlük ufukta en etkili özellikler (ortalama mutlak SHAP değeri)}
+    \label{fig:ttt-shap}
+\end{figure}
+
+Üç kaynakta da en büyük pay metriklerindir.
+Log özelliklerinin payı vCPU'da yüzde \ShapLogPayiVcpu{}, bellekte yüzde \ShapLogPayiBellek{}, diskte yüzde \ShapLogPayiDisk{}'tir.
+Bu sıralama, log özelliklerinin yararıyla örtüşmemektedir: en büyük log payı, log özelliklerinin hatayı artırdığı diskte görülmektedir.
+Bir özelliğin modelde çok kullanılması, tahmini iyileştirdiği anlamına gelmemektedir.
+
+vCPU'da haftanın günü bilgisi tahminin yüzde \ShapYapisalPayiVcpu{}'ini oluşturmaktadır; bu, kullanımdaki haftalık döngünün en belirgin olduğu kaynaktır.
+Etkili log özellikleri anlamlı türlerden gelmektedir: vCPU için zamanlayıcı, bellek için bellek baskısı, disk için disk giriş çıkış uyarıları.
+Model, veriye yerleştirilen ilişkileri doğru log türlerinde bulmuştur.
+Her kaynakta seçilen özelliklerin listesi Ek-\ref{ek:ozellik}'da verilmektedir.
 
 \subsection{Diğer Model Aileleri}
 \label{sec:b-ttt-ek-aile}
 
-Lasso ve ağaç tabanlı modellerin aynı protokoldeki sonuçları \autoref{tab:ttt-ek}'da verilmektedir.
-Bu sonuçlar S1 ve S2'nin yanıtlarına girmemektedir; model ailesi deneylerden önce belirlenen kuralla Aşama 2'de seçilmiştir ve sonuçlar görüldükten sonra değiştirilmemiştir.
+Seçilmeyen dört model ailesinin aynı testteki sonuçları \autoref{tab:ttt-ek}'da verilmektedir.
 
 \begin{table}[htbp]
     \centering
-    \caption{Model ailelerinin eşiğe kalan süre ve kullanım tahmini sonuçları (MAE gün cinsindendir; isabet: ``30 gün içinde aşım'' uyarılarının doğru çıkma oranı)}
+    \caption{Model ailelerinin eşiğe kalan süre ve kullanım tahmini sonuçları (MAE gün cinsindendir; isabet: 30 gün içinde aşım uyarılarının doğru çıkma oranı)}
     \label{tab:ttt-ek}
     \small
     \begin{tabular}{llrrrrrr}
@@ -284,26 +354,17 @@ Bu sonuçlar S1 ve S2'nin yanıtlarına girmemektedir; model ailesi deneylerden 
     \end{tabular}
 \end{table}
 
-Eşiğe kalan süre hatası bakımından en iyi sonuçları ağaç tabanlı modeller vermiştir.
-En küçük hata vCPU'da \EkEnIyiAdVcpu{} (\EkEnIyiMaeVcpu{} gün), bellekte \EkEnIyiAdBellek{} (\EkEnIyiMaeBellek{} gün), diskte \EkEnIyiAdDisk{} (\EkEnIyiMaeDisk{} gün) ile elde edilmiştir.
-Ancak bu üstünlük daha doğru bir kullanım tahmininden gelmemektedir.
-vCPU'da \EkEnIyiAdVcpu{} modelinin 90 günlük ufuktaki MASE değeri \EkEnIyiMaseDoksanVcpu{} iken seçilen modelinki \MaseDoksanModelVcpu{}'dir.
-Ağaç modellerinin uzun ufuklu kullanım tahminleri daha oynaktır ve zaman zaman gerçek kullanımın üzerine çıkmaktadır.
-Bütün yöntemler aşımları sistematik olarak geç tahmin ettiği için, yukarı doğru sapan bir tahmin eşiği daha erken keserek bu gecikmeyi kısmen telafi etmekte ve ortalama mutlak hatayı düşürmektedir.
-Bunun bedeli yanlış alarmdır.
-Aşım olmayan başlangıçlarda \EkEnIyiAdVcpu{} vCPU'da \EkEnIyiYanlisVcpu{}, \EkEnIyiAdBellek{} bellekte \EkEnIyiYanlisBellek{} oranında aşım öngörmüştür; seçilen modelde bu oranlar \YanlisModelVcpu{} ve \YanlisModelBellek{}'dur.
-vCPU'da ``30 gün içinde aşım'' uyarılarının isabeti de \EkEnIyiAdVcpu{} için \EkEnIyiIsabetVcpu{}, seçilen model için \UyariIsabetModelVcpu{}'dır.
-Bu nedenle vCPU ve bellekteki daha düşük hata, ağaç modellerinin daha iyi tahmin yaptığı biçiminde değil, geç kalma eğilimini yanlış alarm pahasına dengelediği biçiminde yorumlanmıştır.
-
-Disk bu genellemenin dışındadır.
-Diskte ağaç modelleri yanlış alarm oranını düşük tutarak (\EkEnIyiAdDisk{} için \EkEnIyiYanlisDisk{}) daha küçük hata vermiş ve kullanım tahmininde de seçilen modele yakın kalmıştır.
-Bu kaynakta ağaç tabanlı modellerin eşiğe kalan süre için gerçek bir üstünlüğü olabileceği, ancak bağımsız aşım olayı sayısının az olması nedeniyle bunun kesin olarak söylenemeyeceği sonucuna varılmıştır.
+Seçilen \NihaiAile{} bellekte en iyi ailedir.
+vCPU'da \EkEnIyiAdVcpu{} (\EkEnIyiMaeVcpu{} gün), diskte \EkEnIyiAdDisk{} (\EkEnIyiMaeDisk{} gün) biraz daha iyi sonuç vermiştir.
+Ailelerin çoğu her kaynakta doğrusal trendden daha doğrudur; tek istisna diskte Lasso'dur.
+Yani S1 sonucu yalnızca seçilen aileye bağlı değildir.
+Doğrusal modeller vCPU'da kullanım tahmininde daha iyi olmalarına karşın daha sık geç kalmaktadır.
+Bu sonuçlar test görüldükten sonra değerlendirildiğinden seçimi değiştirmek için kullanılmamıştır.
 
 \subsection{Sağkalım Modelleriyle Doğrudan Tahmin}
 \label{sec:b-ttt-sagkalim}
 
-Eşiğe kalan süreyi doğrudan modelleyen Cox ve RSF modellerinin sonuçları, seçilen modelle birlikte \autoref{tab:ttt-sagkalim}'de verilmektedir.
-Bu karşılaştırma tamamlayıcıdır ve S1 ile S2'nin yanıtlarını değiştirmez.
+Süreyi doğrudan modelleyen Cox ve RSF yöntemlerinin sonuçları \autoref{tab:ttt-sagkalim}'de verilmektedir.
 
 \begin{table}[htbp]
     \centering
@@ -320,35 +381,23 @@ Bu karşılaştırma tamamlayıcıdır ve S1 ile S2'nin yanıtlarını değişti
     \end{tabular}
 \end{table}
 
-Cox modeli, sansürsüz başlangıçlarda vCPU'da \CoxMaeVcpu{}, bellekte \CoxMaeBellek{}, diskte \CoxMaeDisk{} gün ortalama mutlak hata vermiştir.
-Bu değerler seçilen modelinkilerden (\MaeModelVcpu{}, \MaeModelBellek{} ve \MaeModelDisk{} gün) küçük ya da onlara yakındır.
-RSF'nin hatası ise yalnızca vCPU'da seçilen modelinkinden küçüktür (\RsfMaeVcpu{} gün); bellekte (\RsfMaeBellek{} gün) ve diskte (\RsfMaeDisk{} gün) daha büyüktür.
-Sağkalım modelleri aşımları daha az kaçırmakta, ancak bunun karşılığında çok daha sık yanlış alarm vermektedir.
-Eşiğe 90 gün boyunca ulaşılmayan başlangıçlarda Cox modeli vCPU'da \CoxYanlisVcpu{}, bellekte \CoxYanlisBellek{}, diskte \CoxYanlisDisk{} oranında aşım öngörmüştür; RSF'de bu oranlar \RsfYanlisVcpu{}, \RsfYanlisBellek{} ve \RsfYanlisDisk{}'dür.
-Seçilen modelin yanlış alarm oranları ise \YanlisModelVcpu{}, \YanlisModelBellek{} ve \YanlisModelDisk{}'dır.
-Dolayısıyla \autoref{sec:b-ttt-ek-aile}'da ağaç tabanlı modeller için yapılan yorum burada da geçerlidir: küçük hata, aşımı genel olarak daha erken öngörmenin sonucudur ve tek başına daha iyi bir tahmin anlamına gelmez.
-Diskte Cox modelinin ``30 gün içinde aşım'' uyarılarının \CoxIsabetDisk{} oranında doğru çıkması, bu modelin yakın aşımlarda yararlı olabileceğini düşündürmektedir; buna karşılık aynı oran vCPU'da \CoxIsabetVcpu{}, bellekte \CoxIsabetBellek{}'tür.
+RSF vCPU'da bütün yöntemler arasında en küçük hatayı vermiş (\RsfMaeVcpu{} gün) ve daha az geç kalmıştır.
+Bellek ve diskte ise dolaylı yöntemin gerisindedir.
+Cox modeli üç kaynakta da RSF'den kötüdür ve aralıkları çok dardır; yüzde 80'lik aralığının kapsaması bellekte yalnızca \CoxKapsamaBellek{}'dur.
+İki sağkalım modeli de diskte 90 gün boyunca aşım olmayan bütün başlangıçlarda aşım öngörmüştür.
+Eğitim verisinde aşım olmayan başlangıç çok az olduğundan modeller bu durumu öğrenememiştir.
+Sonuç olarak doğrudan yaklaşım umut vericidir, ancak dolaylı yaklaşımın yerini alacak kadar tutarlı değildir.
 
-Tablodaki en belirgin bulgu, doğrulama ile geriye dönük testin tamamı arasındaki farktır.
-Ayarlar seçilirken C-indeksi Cox modelinde vCPU için \CoxCDogrVcpu{}, bellek için \CoxCDogrBellek{}, disk için \CoxCDogrDisk{} iken testin bütününde \CoxCVcpu{}, \CoxCBellek{} ve \CoxCDisk{} olmuştur.
-RSF'de vCPU ve bellek için elde edilen değerler (\RsfCVcpu{} ve \RsfCBellek{}) rastgele sıralamanın bile altındadır.
-Bunun iki nedeni olduğu değerlendirilmektedir.
-Birincisi, doğrulama döneminde bellekte yalnızca \SagkalimOlayDogrBellek{}, vCPU'da \SagkalimOlayDogrVcpu{} sansürsüz başlangıç bulunmakta ve bunlar birkaç aşım olayında toplanmaktadır; bu kadar az sayıda olayı doğru sıralamak kolaydır ve modelin genel başarısını göstermez.
-İkincisi, sağkalım modelleri geçmişteki aşımların koşullarını öğrenmektedir; kapasite genişletmelerinden sonra aynı kullanım düzeyi artık aynı riski taşımadığından, öğrenilen ilişki sonraki döneme taşınmamaktadır.
-
-Aralıkların kapsaması da güvenilir değildir.
-Cox modelinin yüzde 80'lik aralıkları vCPU'da \CoxKapsamaVcpu{}, bellekte \CoxKapsamaBellek{}, diskte \CoxKapsamaDisk{} oranında kapsamıştır; model kendi tahminine olduğundan çok daha fazla güvenmektedir.
-RSF'nin vCPU'daki yüksek kapsaması (\RsfKapsamaVcpu{}) ise aralıkların medyan genişliğinin \RsfGenislikVcpu{} güne ulaşmasından, yani neredeyse bütün ufku içermesinden kaynaklanmaktadır ve operatöre bilgi sağlamamaktadır.
-Bu sonuçlar, sansürlü gözlemleri eğitimde kullanmanın tek başına yeterli olmadığını, bağımsız aşım olayı sayısının azlığının doğrudan yaklaşımı dolaylı yaklaşımdan daha çok sınırladığını göstermektedir.
-
-\subsection{Verinin Son Gününden İleri Tahmin}
+\subsection{Operasyonel Tahmin Örnekleri}
 \label{sec:b-ttt-ileri}
 
-Seçilen modelin verinin son günü olan 30.06.2026'dan yaptığı ileri tahmin \autoref{tab:ttt-ileri}'te verilmektedir.
+Verinin son gününde (30.06.2026) kullanım üç kaynakta da eşiğin üzerindedir: vCPU yüzde \IleriDolulukVcpu{}, bellek yüzde \IleriDolulukBellek{}, disk yüzde \IleriDolulukDisk{}.
+Bu nedenle son günden ileri tahmin bütün yöntemlerde bir gündür (\autoref{tab:ttt-ileri}) ve yöntemleri ayırt etmemektedir.
+Operatör açısından sonuç açıktır: üç kaynak için de genişletme kararı artık gecikmiştir.
 
 \begin{table}[htbp]
     \centering
-    \caption{Verinin son gününden (30.06.2026) seçilen modelle eşiğe kalan süre tahmini (gün; trend uzatması doğrulanmamış bir uzatmadır)}
+    \caption{Verinin son gününden (30.06.2026) seçilen modelle eşiğe kalan süre tahmini (gün)}
     \label{tab:ttt-ileri}
     \small
     \begin{tabular}{lrrrrrr}
@@ -360,49 +409,31 @@ Seçilen modelin verinin son günü olan 30.06.2026'dan yaptığı ileri tahmin 
     \end{tabular}
 \end{table}
 
-Bellek kullanımı son gün kapasitenin yüzde \IleriDolulukBellek{}'si düzeyindedir ve model eşiğe \IleriTttBellek{} gün sonra, \IleriTarihBellek{} tarihinde ulaşılacağını öngörmektedir.
-Diskte doluluk yüzde \IleriDolulukDisk{}, tahmin \IleriTttDisk{} gün (\IleriTarihDisk{}) olmuştur.
-vCPU'da doluluk eşiğin hemen altında (yüzde \IleriDolulukVcpu{}) olmasına karşın model 90 gün içinde aşım öngörmemektedir; ancak aralığın alt sınırı \IleriAltSeksenVcpu{} gündür.
-vCPU'da aşımlar kısa süreli tepelerle oluştuğu için bu durum, eşiğin her an kısa bir süre için aşılabileceği biçiminde okunmalıdır.
-
-Bu tahminler yorumlanırken geriye dönük testin iki bulgusu dikkate alınmalıdır.
-Birincisi, model geçmişte aşımları sistematik olarak geç tahmin etmiştir; dolayısıyla gerçek aşım tarihinin tahmin edilenden önce olması daha olasıdır.
-İkincisi, aralıkların kapsaması nominal düzeyin altında kalmıştır; özellikle bellekte aralığın geçmişteki kapsama oranı yalnızca \KapsamaModelBellek{} olmuştur.
-
-Karşılaştırma için geriye dönük testteki bütün yöntemlerin aynı günden yaptığı tahminler \autoref{tab:ttt-ileri-tum}'da verilmektedir.
+Daha bilgilendirici örnekler, öneri katmanındaki senaryoların karar günlerinden gelmektedir.
+\autoref{tab:ttt-ornek}, test dönemindeki bu günlerde eşik henüz aşılmamışken operatöre gösterilecek tahminleri ve sonradan gerçekleşen süreleri vermektedir.
+\OrnekToplam{} tahminin \OrnekKapsanan{}'unda gerçek süre yüzde 80'lik aralığın içindedir; ortalama hata \OrnekMae{} gündür ve \OrnekGec{} tahmin geç kalmıştır.
+Örneğin diskte 01.06.2026 tarihinde yapılan tahmin gerçekleşen 23 günle aynıdır.
+vCPU'da 03.05.2026 tarihinde ise 80 gün denmiş, eşik 39 gün sonra aşılmıştır.
 
 \begin{table}[htbp]
     \centering
-    \caption{Verinin son gününden (30.06.2026) bütün yöntemlerin eşiğe kalan süre tahminleri ve geriye dönük testteki başarıları (tahmin ve MAE gün cinsindendir; MAE ve yanlış alarm oranı geriye dönük testten alınmıştır)}
-    \label{tab:ttt-ileri-tum}
+    \caption{Test dönemindeki karar günlerinde verilen eşiğe kalan süre tahminleri ve gerçekleşen süreler (gün)}
+    \label{tab:ttt-ornek}
     \footnotesize
-    \begin{tabular}{llrlrrr}
+    \begin{tabular}{llrrrrl}
         \hline
-        Kaynak & Yöntem & Tahmin & Tarih & \%80 aralık & MAE & Y. alarm \\
+        Kaynak & Gün & Doluluk & Tahmin & \%80 aralık & Gerçek & Aralıkta \\
         \hline
-        \tabloinput{uretilen/tablo_asama3_ileri_tum.tex}
+        \tabloinput{uretilen/tablo_ek_ornek.tex}
         \hline
     \end{tabular}
 \end{table}
 
-Bellekte naif tahmin dışındaki bütün yöntemler 90 gün içinde aşım öngörmektedir.
-Tahminler \IleriTumEnKisaBellek{} ile \IleriTumEnUzunBellek{} gün arasında değişmekte, öğrenen modeller daha kısa, trend yöntemleri ve ETS daha uzun süreler vermektedir.
-Diskte yalnızca Ridge modelinin iki biçimi 90 gün içinde aşım öngörmekte, diğer yöntemlerin aralıklarının alt sınırları ise yaklaşık iki ayı göstermektedir.
-vCPU'da yöntemler ayrışmaktadır.
-XGBoost ve CatBoost \IleriTumEnKisaVcpu{} gün içinde aşım öngörürken diğer yöntemlerin çoğu 90 gün içinde aşım görmemektedir.
-Bu iki modelin geriye dönük testte aşım olmayan başlangıçlarda sık yanlış alarm verdiği (\autoref{sec:b-ttt-ek-aile}) göz önüne alındığında, bu tahmin tek başına bir kanıt olarak değil, eşiğe çok yakın bir kullanımın işareti olarak değerlendirilmelidir.
-Yöntemlerin bellek için birbirine yakın tarihler vermesi ve en acil kaynağın bellek olduğu konusunda uzlaşması ise ileri tahminin en sağlam bulgusudur.
-
 \subsection{Eşiğe Kalan Süre Bulgularının Değerlendirmesi}
 \label{sec:b-ttt-degerlendirme}
 
-Kayan başlangıçlı geriye dönük test, Aşama 2'de seçilen modelin eşiğe kalan süreyi vCPU'da basit trend yöntemlerinden anlamlı olarak daha doğru ve en az onlar kadar güvenilir biçimde tahmin ettiğini göstermiştir.
-Bellek ve diskte ise model trend yöntemlerinden anlamlı olarak daha iyi değildir; bellekte aralıklarının güvenilirliği trendin gerisindedir.
-Eşiğe kalan süreyi doğrudan hedef alan sağkalım modelleri de yüksek yanlış alarm oranları ve düşük kapsama nedeniyle daha güvenilir bir seçenek sunmamıştır.
-Log özellikleri ne kullanım tahminine ne de eşiğe kalan süre tahminine anlamlı bir katkı sağlamıştır.
-
-Bütün yöntemler için ortak olan sonuç, eşik aşımlarının sistematik olarak geç tahmin edilmesidir.
-Bu veride aşımlar kullanımın düzenli artışıyla değil, kısa süreli tepeler ve ani sıçramalarla gerçekleşmektedir; geçmiş eğilime dayanan yöntemler bu sıçramaları ancak başladıktan sonra görebilmektedir.
-Tahmin aralıklarının nominal kapsamaya ulaşmaması da hata dağılımının kapasite değişiklikleri ve sıçramalarla zaman içinde değiştiğini göstermektedir.
-Eşiğe kalan süre tahmini bu nedenle aşım yaklaştığında, bellek ve diskte bir haftalık ufukta birkaç günlük hatayla kullanılabilir; bir aydan uzun önceden yapılan tahminler ise kaba bir yön göstergesi olarak ele alınmalıdır.
-Kullanım sıçramalarının kendisinin log kayıtlarındaki öncül işaretlerden sezilip sezilemeyeceği bu çalışmada sınanmamıştır; logların arızalar için öncül bilgi taşıyıp taşımadığı \autoref{sec:b-ariza}'da incelenmektedir.
+Özellik kullanan model, eşiğe kalan süreyi üç kaynakta da basit trend yöntemlerinden daha doğru tahmin etmiştir.
+Kazanç en çok bellekte, en az disktedir ve seçimden bağımsız test döneminde de sürmektedir.
+Bununla birlikte üç zayıflık açıkça görülmektedir.
+Tahminler çoğunlukla geç kalmakta, vCPU ve bellek aralıkları gereğinden dar olmakta ve büyüme hızının aniden arttığı dönemlerde model trendden yalnızca biraz daha iyi sonuç vermektedir.
+Uygulamada bu üç zayıflığa karşı, planlamanın aralığın alt sınırına göre yapılması ve tahminin her hafta yenilenmesi önerilebilir.

@@ -1,5 +1,83 @@
-% SONUÇLAR VE ÖNERİLER (TASLAK — henüz yazılmadı)
+% =====================================================================
+% SONUÇLAR VE ÖNERİLER
+% =====================================================================
+
 \chapter{SONUÇLAR VE ÖNERİLER}
 \label{ch:sonuclar}
 
-\textit{Taslak notu: Bu bölüm bütün aşamalar tamamlandıktan sonra yazılacaktır. Her araştırma sorusu (S1--S4) için deneylerden önce belirlenen kurala göre ``evet / hayır / kısmen'' yanıtı ve kanıtı, sınırlılıklar (test döneminde eşik aşımı bulunmaması, az sayıda arıza olayı, saat dilimi varsayımı, kapasite sipariş kayıtlarındaki bellek ayırma oranı farkı) ve gelecek çalışmalar burada yer alacaktır.}
+Bu tezde, bulut altyapısında kapasite tükenmesini ve arızaları önceden haber veren, bu bilgileri operatör için önerilere dönüştüren üç bileşenli bir sistem geliştirilmiş ve 18 aylık sentetik veriyle değerlendirilmiştir.
+Hipotezler ve karar kuralları deneylerden önce yazılmış, her bileşen basit yöntemlerle aynı koşullarda karşılaştırılmıştır.
+Araştırma sorularının yanıtları \autoref{tab:yanitlar}'de özetlenmektedir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Araştırma sorularının yanıtları ve dayandıkları kanıtlar}
+    \label{tab:yanitlar}
+    \small
+    \begin{tabular}{l>{\raggedright\arraybackslash}p{4.3cm}l>{\raggedright\arraybackslash}p{6.3cm}}
+        \hline
+        Soru & Konu & Yanıt & Kanıt \\
+        \hline
+        S1 & Eşiğe kalan sürenin trendden doğru ve güvenilir tahmini & \SbirYanit{} & Hata üç kaynakta anlamlı biçimde küçük; güvenilirlik vCPU ve bellekte sağlandı, diskte sağlanmadı \\
+        S2 & Log özelliklerinin kapasite tahminine katkısı & \SikiYanit{} & Yalnızca bellekte anlamlı katkı ($p = \LogPBellek{}$) \\
+        S3 & Loglardan arıza öncesi erken uyarı & \UcYanit{} & \ArizaTestOlay{} olayın \ArizaTestYakalanan{}'si yakalandı, günde \ArizaTestYanlis{} yanlış alarm \\
+        S4 & Dil modeliyle olgulara dayalı ve yararlı öneri & \DortYanit{} & Uydurma oranı \UydurmaMetin{}, kararlılık \OneriJaccard{}; kural motorunu kapsama \OneriKapsama{} ile yetersiz \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Sonuçlar}
+\label{sec:s-sonuclar}
+
+Eşiğe kalan süre tahmininde, metrik ve log özelliklerini kullanan \NihaiAile{} modelinin ortalama mutlak hatası vCPU'da \MaeModelVcpu{}, bellekte \MaeModelBellek{}, diskte \MaeModelDisk{} gün olmuştur.
+En iyi trend yönteminin hatası sırasıyla \MaeTrendVcpu{}, \MaeTrendBellek{} ve \MaeTrendDisk{} gündür.
+Üstünlük, model seçiminde kullanılmayan test döneminde de sürmüştür.
+Bununla birlikte tahminlerin yarısından fazlası gerçekten geç kalmış, vCPU ve bellekte yüzde 80'lik aralıklar gerçek süreyi \KapsamaModelVcpu{} ve \KapsamaModelBellek{} oranında kapsamıştır.
+Model trendden iyidir, ancak verdiği tarih tek başına güvenli bir plan tarihi değildir.
+
+Log özellikleri doğrulama döneminde üç kaynakta da hatayı azaltmış, geriye dönük testte ise anlamlı katkı yalnızca bellekte görülmüştür.
+Veride loglar ile gelecekteki büyüme arasında güçlü bir ilişki bulunmasına rağmen katkının sınırlı kalması, bir sinyalin var olmasının onun tahmini iyileştireceği anlamına gelmediğini göstermektedir.
+
+Arıza öngörüsünde basit bir lojistik regresyon, test dönemindeki olayların dörtte üçünü medyan \OnculMedyan{} saat önceden yakalamıştır.
+Yakalanan olayların biri dışında hepsi önceden belirti veren olaylardır.
+Öngörünün sınırını model değil, arızaların loglarda iz bırakıp bırakmaması belirlemiştir.
+
+Öneri katmanında dil modeli, yapılandırılmış bir girdiyle çalıştığında neredeyse hiç uydurma bilgi üretmemiş ve aynı girdiye kararlı öneriler vermiştir.
+Ancak kural motorunun önerilerinin yalnızca yarısını kapsadığından daha yararlı olduğu gösterilememiştir.
+Dil modeli kural motoruna göre daha temkinli davranmakta ve kapasite genişletmeyi daha erken önermektedir.
+
+Dört bulgu birlikte değerlendirildiğinde, önerilen yapı denetimli koşullarda aranan ilişkileri bulabilmektedir.
+Aynı yöntemin bu ilişkileri içermeyen önceki veri kümesinde olumsuz sonuç vermesi, yöntemin olmayan bir ilişkiyi varmış gibi göstermediğini desteklemektedir.
+
+\section{Sınırlılıklar}
+\label{sec:s-sinir}
+
+Sonuçlar sentetik veriyle elde edilmiştir ve gerçek bir platformdaki başarımı göstermez.
+Loglar ile kullanım arasındaki gecikme, öncül belirtilerin oranı ve arızalar arasındaki en kısa süre veriye tasarımla yerleştirilmiştir; bu özelliklerin farklı olduğu bir ortamda sonuçlar da farklı olacaktır.
+Arızalar arasındaki en kısa sürenin arıza modeline sağladığı kolaylık \autoref{sec:b-ariza-neden}'te ölçülmüştür.
+
+Bağımsız olay sayısı azdır: eşik kaynak başına birkaç kez aşılmış, test döneminde \ArizaTestOlay{} arıza ve yalnızca \BelirtiSayisi{} yanıltıcı belirti bulunmuştur.
+Kapasite modelinin ayarları doğrulama dönemine göre seçilmiştir ve eğitim içi çapraz doğrulamanın bu seçimi güvenilir biçimde yönlendirmediği görülmüştür.
+Öneri katmanı tek bir dil modeli ve \OneriSenaryo{} senaryoyla sınanmış, önerilerin uygulanabilirliği uzmanlarca değerlendirilmemiştir.
+Arıza modelinin senaryo girdilerinde verilen güvenilirlik bilgisi de test döneminin tamamından hesaplanmıştır.
+
+\section{Öneriler}
+\label{sec:s-oneri}
+
+Uygulama için öneriler, \autoref{sec:b-tartisma-uygulama}'de tartışılan bulgulara dayanmaktadır.
+Kapasite planlaması tahminin kendisine göre değil, aralığın alt sınırına göre yapılmalı ve tahmin en az haftada bir yenilenmelidir.
+Arıza öngörüsü, başlamış olayları bildiren bir anomali yöntemiyle birlikte çalıştırılmalıdır.
+Dil modeli, kurallarla üretilen zorunlu uyarıların yerine değil, onları açıklamak için kullanılmalı ve çıktısı otomatik olgu denetiminden geçirilmelidir.
+
+Gelecek çalışmalar için ilk öneri, yöntemin gerçek bir bulut platformunun verisiyle ve değiştirilmeden sınanmasıdır.
+Bunun için önce geçmiş arızaların ne kadarının loglarda önceden iz bıraktığı ve log uyarılarının kullanım artışından ne kadar önce çoğaldığı ölçülmelidir.
+
+İkinci öneri, tahmin aralıklarının iyileştirilmesidir.
+Dağılım değişimine uyarlanan konformal yöntemler \parencite{gibbs2021} dar kalan aralıkları genişletebilir.
+Geç kalan tahminleri erken kalanlardan daha ağır cezalandıran asimetrik bir kayıp fonksiyonu da geç kalma eğilimini azaltabilir.
+
+Üçüncü öneri, rastgele sağkalım ormanının vCPU'da elde ettiği sonuca dayanmaktadır; doğrudan ve dolaylı yaklaşımların birleştirilmesi incelenmeye değerdir.
+
+Dördüncü öneri, öneri katmanının uzman değerlendirmesiyle ve birden çok dil modeliyle sınanmasıdır.
+Hazırlanan kör değerlendirme formu bu çalışmanın başlangıç noktası olabilir.
+Böylece kural motorundan farklı önerilerin gerçekten daha yararlı olup olmadığı yanıtlanabilecektir.

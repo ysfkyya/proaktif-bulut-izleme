@@ -10,6 +10,7 @@ import json
 import pandas as pd
 
 from cloudmon import config as C
+from cloudmon.sekil import duzenle  # noqa: E402
 from cloudmon.audit import PERIOD_TR, fmt, load_events
 
 
@@ -35,7 +36,8 @@ def figure_new_templates() -> str:
     import matplotlib.pyplot as plt
     import matplotlib.dates as mdates
 
-    X = pd.read_parquet(C.FEATURES_DAILY, columns=["l_sablon_yeni__deger", "l_sablon_nadir__deger"])
+    X = pd.read_parquet(C.FEATURES_DAILY)
+    X = X.reindex(columns=["l_sablon_yeni__deger", "l_sablon_nadir__deger"]).fillna(0)   # nadir şablon olmayabilir
     e = load_events()
     fails = e[e["kind"].isin(["incident", "degradation"])]
     fig, axs = plt.subplots(2, 1, figsize=(7.5, 4.2), sharex=True)
@@ -55,7 +57,7 @@ def figure_new_templates() -> str:
                 transform=axs[1].transAxes, ha="right", fontsize=8, color="#666666")
     fig.tight_layout()
     f = C.FIGURES / "asama1_yeni_sablon.png"
-    fig.savefig(f, dpi=150); plt.close(fig)
+    duzenle(fig).savefig(f, dpi=150); plt.close(fig)
     return f.name
 
 

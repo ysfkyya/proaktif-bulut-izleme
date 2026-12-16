@@ -16,10 +16,11 @@ Tahminler saatlik özellik havuzuyla (\autoref{sec:ozellik}) her saatin sonunda 
 $s_1, \ldots, s_m$ arıza ve bozulmaların başlangıç zamanlarını göstersin.
 $t$ karar anının $H$ saatlik etiketi,
 \begin{equation}
-    y_t^{(H)} = \mathbb{1}\left[ \exists\, i : t < s_i \leq t + H \right]
+    y_t^{(H)} = \mathbf{1}\left[ \exists\, i : t < s_i \leq t + H \right]
     \label{eq:ariza-etiket}
 \end{equation}
 olarak tanımlanmıştır.
+Örneğin saat 10.00'da verilen bir karar için, ertesi gün saat 08.00'de bir arıza başlıyorsa Denklem~(\ref{eq:ariza-etiket}) 24 saatlik ufukta 1, 6 saatlik ufukta 0 değerini verir.
 Ana ufuk, deneylerden önce belirlendiği gibi 24 saattir; 6 ve 72 saatlik ufuklar ikincil olarak incelenmiştir.
 
 Bir arıza ya da bozulmanın sürdüğü saatler eğitimden ve değerlendirmeden çıkarılmıştır.
@@ -31,7 +32,7 @@ Bu saatlerde loglar zaten hata iletileriyle doludur; negatif etiketlenirlerse mo
 
 Öğrenen modellerin karşılaştırılacağı üç anomali yöntemi kullanılmıştır.
 Hepsi, log sayımlarının önceki bir haftanın medyanına göre hesaplanan robust z-skorlarına (\autoref{sec:ozellik-donusum}) dayanmaktadır; böylece sabit bir sayım eşiği gerekmemektedir.
-Birinci yöntem olan robust z-skor, toplam, seviye, servis, sunucu grubu, nadir şablon ve yeni şablon serilerinin z-skorlarından en büyüğünü anomali skoru olarak alır.
+Birinci yöntem olan robust z-skor, toplam, seviye, servis ve sunucu grubu serilerinin z-skorlarından en büyüğünü anomali skoru olarak alır.
 İkincisi olan Isolation Forest \parencite{liu2008}, bütün log serilerinin z-skorlarını birlikte değerlendirir ve rastgele bölmelerle kolayca ayrılabilen saatlere yüksek skor verir.
 Üçüncüsü zincirleme bozulmayı arar: z-skoru eğitim döneminin yüzde 99'luk yüzdeliğini aşan servislerin sayısıdır.
 
@@ -48,7 +49,7 @@ S3 sorusu ham loglarla ilgili olduğundan ana sonuç log ve takvim özelliklerin
 Sayım ve z-skorlarının dağılımı çok çarpık olduğu için lojistik regresyonda özelliklere önce işaretli logaritma dönüşümü, ardından standartlaştırma uygulanmıştır.
 Arızalı saatlerin az olmasından doğan sınıf dengesizliği, sınıf ağırlığının hiperparametre olarak aranmasıyla ele alınmıştır.
 
-Seçim protokolü Aşama 2 ile aynıdır.
+Seçim protokolü kapasite modellerindekiyle aynıdır (\autoref{sec:model-secim}).
 Ön eleme ve dört seçim yöntemi (Pearson, karşılıklı bilgi, Lasso, LightGBM önemi) yalnızca ilgili eğitim verisinde uygulanmış, 25, 50, 100 ve bütün özelliklerle \ArizaDeney{} deney yapılmıştır.
 Her deneyde aynı 20 hiperparametre adayı, 2025'in Mayıs--Aralık döneminde üç bloklu zaman serisi çapraz doğrulamasıyla karşılaştırılmıştır.
 Eğitim satırlarının etiket penceresi, değerlendirme bloğu başlamadan bitmektedir.
@@ -66,7 +67,7 @@ Ardışık uyarı saatleri tek bir uyarı epizodu olarak birleştirilmiş, $H$ s
 Deneylerden önce S3 için dört koşul belirlenmiştir: duyarlılığın en az 0,5, yanlış alarmın günde en çok 1, medyan öncül sürenin en az 1 saat olması ve olay düzeyindeki PR-AUC değerinin robust z-skor yönteminden yüksek olması.
 PR-AUC farkı, olaylar üzerinde 2000 yinelemeli eşleştirilmiş bootstrap ile sınanmıştır.
 
-Bu koşulların bir açığı, hiçbir S3 sonucu görülmeden önce fark edilmiştir.
+Bu koşulların bir açığı, önceki veri kümesinde henüz hiçbir S3 sonucu görülmeden fark edilmiştir.
 Ardışık saatler tek epizot sayıldığında sürekli uyarı veren bir yöntem, bütün olayları yakalamış ve neredeyse hiç yanlış alarm vermemiş görünmektedir.
 Bu nedenle ölçütler yalnızca sıkılaştırma yönünde iki kuralla tamamlanmıştır.
 Birincisinde, $H$ saatten uzun epizotlar $H$ saatlik parçalara bölünmüştür.
@@ -74,10 +75,15 @@ Birincisinde, $H$ saatten uzun epizotlar $H$ saatlik parçalara bölünmüştür
 Bunun için uyarı dizisi zaman içinde rastgele miktarlarda 2000 kez dairesel olarak kaydırılmış ve kaydırılan dizilerin duyarlılığının gözlenen değere ulaşma oranı p değeri olarak alınmıştır.
 Bu test, uyarıların sayısını ve süresini korur; yalnızca olaylarla olan zaman ilişkisini bozar.
 
-Uyarı eşiği doğrulama döneminde, yanlış alarm koşulunu sağlayan eşikler arasından olay düzeyindeki F1 değerini en büyük yapan eşik olarak seçilecekti.
-Bu kural 24 saatlik ufukta bütün yöntemlerde neredeyse sürekli uyarı veren eşikler seçmiştir.
-Bunun üzerine, doğrulama sonuçları görüldükten sonra ancak test dönemine bakılmadan, seçilecek eşiğin doğrulamada kaydırma testini de geçmesi ($p < 0{,}05$) koşulu eklenmiştir.
+Uyarı eşiği doğrulama döneminde, yanlış alarm koşulunu sağlayan eşikler arasından olay düzeyindeki F1 değerini en büyük yapan eşik olarak seçilmektedir.
+Önceki veri kümesinde bu kural tek başına neredeyse sürekli uyarı veren eşikler seçmiş, bu nedenle eşiğin doğrulamada kaydırma testini de geçmesi ($p < 0{,}05$) koşulu eklenmişti.
+Bu tezdeki veri üretildiğinde kuralların tamamı bu son hâliyle yazılmış durumdaydı ve değiştirilmeden uygulanmıştır.
 Doğrulamada çok sayıda eşik denendiği için bu p değerleri iyimserdir; asıl kanıt test dönemidir.
-İlk kuralla seçilen eşiğin sonucu da ayrıca raporlanmıştır.
+Ek koşul olmadan, ilk kuralla seçilen eşiğin sonucu da ayrıca raporlanmıştır.
 
 Model, özellik sayısı, hiperparametreler ve uyarı eşiği dondurulduktan sonra model eğitim ve doğrulama verisinin birleşimiyle yeniden eğitilmiş ve test dönemi bir kez değerlendirilmiştir.
+
+Sonuçlar görüldükten sonra iki tanımlayıcı inceleme yapılmıştır.
+Birincisinde yakalanan olaylar, veride öncül belirti kaydı bulunan ve bulunmayan olaylar olarak ayrılmıştır.
+İkincisinde yanlış uyarı epizotlarının ne kadarının yanıltıcı belirtilerden kaynaklandığı, tasarım dosyasına bakılarak sayılmıştır.
+Bu incelemeler S3 sorusunun yanıtını değiştirmez.

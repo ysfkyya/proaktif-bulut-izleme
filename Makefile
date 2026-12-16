@@ -16,8 +16,10 @@ help:
 	@echo "make durum  -> arka plan koşularının durumu"
 	@echo "make audit  -> Aşama 0: veri denetimi (results/denetim_raporu.md)"
 	@echo "make features -> Aşama 1: Drain log ayrıştırma + özellik havuzları (results/asama1_raporu.md)"
-	@echo "make all    -> tüm hat (aşamalar eklendikçe genişler)"
-	@echo "make tez    -> LaTeX tezini derle"
+	@echo "make asama4 -> Aşama 4: arıza öngörüsü"
+	@echo "make asama5 -> Aşama 5: LLM önerileri (kayıtlı yanıtlar varsa API çağrılmaz)"
+	@echo "make all    -> tüm hat"
+	@echo "make tez    -> tez tablolarını/şekillerini üret, LaTeX tezini derle ve denetle"
 
 setup:
 	python3 -m venv .venv
@@ -44,6 +46,10 @@ features: logparse
 tez:
 	$(PY) -m cloudmon.tex
 	$(PY) -m cloudmon.rapor_asama2
+	$(PY) -m cloudmon.rapor_asama3
+	$(PY) -m cloudmon.rapor_asama4
+	$(PY) -m cloudmon.rapor_asama5
+	$(PY) -m cloudmon.rapor_ek
 	cd kou-fbe-latex-tez && latexmk -pdf -interaction=nonstopmode -halt-on-error tez.tex
 	$(PY) scripts/ek_denetimi.py kou-fbe-latex-tez/tez.pdf
 

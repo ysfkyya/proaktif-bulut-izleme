@@ -1,7 +1,7 @@
 kaynak,havuz,baslangic,eksik_elenen,sabit_elenen,korelasyon_elenen,kalan,satir
-vcpu,metrik,299,0,0,135,164,320
-vcpu,metrik_log,712,0,9,282,421,320
-memory,metrik,299,0,0,133,166,320
-memory,metrik_log,712,0,9,281,422,320
-disk,metrik,299,0,0,134,165,320
-disk,metrik_log,712,0,9,281,422,320
+vcpu,metrik,299,0,0,141,158,320
+vcpu,metrik_log,685,0,6,244,435,320
+memory,metrik,299,0,0,139,160,320
+memory,metrik_log,685,0,6,241,438,320
+disk,metrik,299,0,0,138,161,320
+disk,metrik_log,685,0,6,242,437,320

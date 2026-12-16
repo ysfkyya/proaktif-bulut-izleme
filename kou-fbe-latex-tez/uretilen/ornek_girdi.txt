@@ -1,0 +1,141 @@
+{
+ "karar_ani": "2026-06-20 06:00",
+ "karar_ani_gun_adi": "cumartesi",
+ "kapasite_verisi_gunu": "2026-06-19",
+ "kapasite_verisi_gun_adi": "cuma",
+ "tahmin_ufku_gun": 90,
+ "kapasite": {
+  "vcpu": {
+   "kullanim": 9829.6,
+   "kurulu_kapasite": 11136.0,
+   "birim": "vCPU",
+   "doluluk_yuzde": 88.3,
+   "esik_yuzde": 85.0,
+   "esige_kalan_yuzde_puan": -3.3,
+   "esik_asildi": true,
+   "tahmini_esige_kalan_gun": null,
+   "tahmini_asim_tarihi": null,
+   "aralik_yuzde80": null,
+   "tahmini_doluluk_yuzde": {
+    "1_gun_sonra": 87.6,
+    "7_gun_sonra": 90.2,
+    "30_gun_sonra": 95.6
+   },
+   "gecmis_tahmin_basarisi": {
+    "asimi_gerceklesen_baslangic": 233,
+    "ortalama_mutlak_hata_gun": 11.0,
+    "gec_tahmin_yuzde": 59.2
+   }
+  },
+  "memory": {
+   "kullanim": 67489.8,
+   "kurulu_kapasite": 78336.0,
+   "birim": "GB",
+   "doluluk_yuzde": 86.2,
+   "esik_yuzde": 80.0,
+   "esige_kalan_yuzde_puan": -6.2,
+   "esik_asildi": true,
+   "tahmini_esige_kalan_gun": null,
+   "tahmini_asim_tarihi": null,
+   "aralik_yuzde80": null,
+   "tahmini_doluluk_yuzde": {
+    "1_gun_sonra": 86.1,
+    "7_gun_sonra": 88.4,
+    "30_gun_sonra": 95.4
+   },
+   "gecmis_tahmin_basarisi": {
+    "asimi_gerceklesen_baslangic": 214,
+    "ortalama_mutlak_hata_gun": 9.2,
+    "gec_tahmin_yuzde": 65.4
+   }
+  },
+  "disk": {
+   "kullanim": 872.3,
+   "kurulu_kapasite": 1180.0,
+   "birim": "TB",
+   "doluluk_yuzde": 73.9,
+   "esik_yuzde": 75.0,
+   "esige_kalan_yuzde_puan": 1.1,
+   "esik_asildi": false,
+   "tahmini_esige_kalan_gun": 8,
+   "tahmini_asim_tarihi": "2026-06-27",
+   "aralik_yuzde80": {
+    "en_erken_gun": 5,
+    "en_gec_gun": 10
+   },
+   "tahmini_doluluk_yuzde": {
+    "1_gun_sonra": 74.1,
+    "7_gun_sonra": 75.0,
+    "30_gun_sonra": 79.0
+   },
+   "gecmis_tahmin_basarisi": {
+    "asimi_gerceklesen_baslangic": 160,
+    "ortalama_mutlak_hata_gun": 17.2,
+    "gec_tahmin_yuzde": 60.6
+   }
+  }
+ },
+ "tahmini_etkileyen_ozellikler": {
+  "vcpu": {
+   "ilk_ozellikler": [
+    "m_disk_used_tb_max__egim90",
+    "m_memory_used_gb_max__egim90",
+    "m_memory_used_gb_max__gecikme1"
+   ],
+   "grup_payi_yuzde": {
+    "kapasite": 5.5,
+    "log": 7.4,
+    "metrik": 48.7,
+    "takvim": 0.7,
+    "takvim_yapisal": 31.0,
+    "ufuk": 6.6
+   }
+  },
+  "memory": {
+   "ilk_ozellikler": [
+    "m_vm_count_mean__gecikme1",
+    "l_sablon41__ort7",
+    "m_vm_count_max__gecikme1"
+   ],
+   "grup_payi_yuzde": {
+    "kapasite": 4.3,
+    "log": 13.7,
+    "metrik": 66.8,
+    "takvim": 0.3,
+    "takvim_yapisal": 11.3,
+    "ufuk": 3.4
+   }
+  },
+  "disk": {
+   "ilk_ozellikler": [
+    "m_memory_used_gb_max__egim90",
+    "l_sablon15__ort7",
+    "m_memory_used_gb_max__egim30"
+   ],
+   "grup_payi_yuzde": {
+    "kapasite": 5.6,
+    "log": 25.0,
+    "metrik": 59.0,
+    "takvim": 0.8,
+    "takvim_yapisal": 4.6,
+    "ufuk": 5.0
+   }
+  }
+ },
+ "log_anomalileri": {
+  "pencere_saat": 6,
+  "robust_z_esigi": 6.8,
+  "kayitlar": []
+ },
+ "ariza_olasiligi": {
+  "ufuk_saat": 24,
+  "olasilik_yuzde": 72.6,
+  "uyari_esigi_yuzde": 69.1,
+  "uyari": true,
+  "guvenilirlik": {
+   "testte_yakalanan_olay": 22,
+   "testteki_olay": 29,
+   "rastgele_uyaridan_iyi": true
+  }
+ }
+}

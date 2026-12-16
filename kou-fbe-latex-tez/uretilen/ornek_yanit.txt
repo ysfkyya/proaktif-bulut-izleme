@@ -1,0 +1,27 @@
+[1] İzleme: platform
+24 saatlik arıza uyarısı için yakın izleme
+Gerekçe: Arıza olasılığı %72,6 ile %69,1 uyarı eşiğinin üzerinde ve model testte 29 olayın 22'sini yakalamış, rastgele uyarıdan iyi. Etkin log anomalisi olmadığından uyarı belirli bir bileşene bağlanamıyor.
+Aksiyon 1: Önümüzdeki 24 saat için tüm servis ve sunucularda uyarıları sıkılaştır.
+Aksiyon 2: Log anomalisi ortaya çıkarsa hemen olay yönetimine geçmeye hazır ol.
+Aksiyon 3: Nöbet devrinde uyarıyı bildir ve müdahale ekibini haberdar et.
+
+[2] Kapasite genişletme: bellek
+Bellek eşiği aşıldı, kapasite ekle
+Gerekçe: Bellek doluluğu %86,2 ile %80 eşiğinin üzerinde ve 30 gün sonra %95,4 bekleniyor. Geçmiş tahminlerin %65,4'ü geç kaldığı için artış daha hızlı olabilir.
+Aksiyon 1: Bellek kapasitesi genişletme talebini acil olarak başlat.
+Aksiyon 2: Genişletme tamamlanana kadar yeni büyük bellekli VM taleplerini denetle.
+Aksiyon 3: Bellek doluluğunu günlük olarak takip et.
+
+[3] Kapasite genişletme: vCPU
+vCPU eşiği aşıldı, kapasite ekle
+Gerekçe: vCPU doluluğu iş günü olan cuma verisinde %88,3 ile %85 eşiğinin üzerinde ve 30 gün sonra %95,6 bekleniyor. Geçmiş tahminlerin %59,2'si geç kaldığından artış beklenenden erken gelebilir.
+Aksiyon 1: vCPU kapasitesi genişletmesini bellek genişletmesiyle birlikte planla.
+Aksiyon 2: Hafta sonu düşük kullanımı yanıltıcı sayma, iş günü zirvelerini esas al.
+Aksiyon 3: Genişletmeye kadar yeni vCPU tahsislerini önceliklendir.
+
+[4] Kapasite genişletme: disk
+Disk eşiğine yaklaşılıyor, genişletmeyi hazırla
+Gerekçe: Disk doluluğu %73,9 ile %75 eşiğine yakın ve aşım 2026-06-27 için, %80 aralıkta 5 ile 10 gün arasında öngörülüyor. Ortalama mutlak hata 17,2 gün ve tahminlerin %60,6'sı geç kaldığından tahmin güvenilirliği düşük, aşım daha erken olabilir.
+Aksiyon 1: Disk genişletme talebini şimdiden başlat, tahmin tarihini kesin sayma.
+Aksiyon 2: Disk doluluğu için eşik öncesi uyarı kur ve günlük izle.
+Aksiyon 3: Atıl disk kaynaklarını belirleyip boşaltma olanaklarını değerlendir.

@@ -1,0 +1,561 @@
+ozellik,grup,temel_seri,donusum,aciklama
+m_vcpu_used__deger,metrik,vcpu_used,deger,vcpu_used: o anki değer
+m_vcpu_used__gecikme1,metrik,vcpu_used,gecikme1,vcpu_used: 1 saat önceki değer
+m_vcpu_used__gecikme24,metrik,vcpu_used,gecikme24,vcpu_used: 24 saat önceki değer
+m_vcpu_used__ort6,metrik,vcpu_used,ort6,vcpu_used: son 6 saat ortalaması
+m_vcpu_used__ort24,metrik,vcpu_used,ort24,vcpu_used: son 24 saat ortalaması
+m_vcpu_used__std6,metrik,vcpu_used,std6,vcpu_used: son 6 saat standart sapması
+m_vcpu_used__std24,metrik,vcpu_used,std24,vcpu_used: son 24 saat standart sapması
+m_vcpu_used__egim24,metrik,vcpu_used,egim24,vcpu_used: son 24 saat doğrusal eğimi
+m_vcpu_used__fark1,metrik,vcpu_used,fark1,vcpu_used: bir önceki adıma göre değişim
+m_vcpu_used__rz168,metrik,vcpu_used,rz168,vcpu_used: önceki 168 saat medyanına göre robust z-skoru
+m_memory_used_gb__deger,metrik,memory_used_gb,deger,memory_used_gb: o anki değer
+m_memory_used_gb__gecikme1,metrik,memory_used_gb,gecikme1,memory_used_gb: 1 saat önceki değer
+m_memory_used_gb__gecikme24,metrik,memory_used_gb,gecikme24,memory_used_gb: 24 saat önceki değer
+m_memory_used_gb__ort6,metrik,memory_used_gb,ort6,memory_used_gb: son 6 saat ortalaması
+m_memory_used_gb__ort24,metrik,memory_used_gb,ort24,memory_used_gb: son 24 saat ortalaması
+m_memory_used_gb__std6,metrik,memory_used_gb,std6,memory_used_gb: son 6 saat standart sapması
+m_memory_used_gb__std24,metrik,memory_used_gb,std24,memory_used_gb: son 24 saat standart sapması
+m_memory_used_gb__egim24,metrik,memory_used_gb,egim24,memory_used_gb: son 24 saat doğrusal eğimi
+m_memory_used_gb__fark1,metrik,memory_used_gb,fark1,memory_used_gb: bir önceki adıma göre değişim
+m_memory_used_gb__rz168,metrik,memory_used_gb,rz168,memory_used_gb: önceki 168 saat medyanına göre robust z-skoru
+m_disk_used_tb__deger,metrik,disk_used_tb,deger,disk_used_tb: o anki değer
+m_disk_used_tb__gecikme1,metrik,disk_used_tb,gecikme1,disk_used_tb: 1 saat önceki değer
+m_disk_used_tb__gecikme24,metrik,disk_used_tb,gecikme24,disk_used_tb: 24 saat önceki değer
+m_disk_used_tb__ort6,metrik,disk_used_tb,ort6,disk_used_tb: son 6 saat ortalaması
+m_disk_used_tb__ort24,metrik,disk_used_tb,ort24,disk_used_tb: son 24 saat ortalaması
+m_disk_used_tb__std6,metrik,disk_used_tb,std6,disk_used_tb: son 6 saat standart sapması
+m_disk_used_tb__std24,metrik,disk_used_tb,std24,disk_used_tb: son 24 saat standart sapması
+m_disk_used_tb__egim24,metrik,disk_used_tb,egim24,disk_used_tb: son 24 saat doğrusal eğimi
+m_disk_used_tb__fark1,metrik,disk_used_tb,fark1,disk_used_tb: bir önceki adıma göre değişim
+m_disk_used_tb__rz168,metrik,disk_used_tb,rz168,disk_used_tb: önceki 168 saat medyanına göre robust z-skoru
+m_vcpu_usage_percent__deger,metrik,vcpu_usage_percent,deger,vcpu_usage_percent: o anki değer
+m_vcpu_usage_percent__gecikme1,metrik,vcpu_usage_percent,gecikme1,vcpu_usage_percent: 1 saat önceki değer
+m_vcpu_usage_percent__gecikme24,metrik,vcpu_usage_percent,gecikme24,vcpu_usage_percent: 24 saat önceki değer
+m_vcpu_usage_percent__ort6,metrik,vcpu_usage_percent,ort6,vcpu_usage_percent: son 6 saat ortalaması
+m_vcpu_usage_percent__ort24,metrik,vcpu_usage_percent,ort24,vcpu_usage_percent: son 24 saat ortalaması
+m_vcpu_usage_percent__std6,metrik,vcpu_usage_percent,std6,vcpu_usage_percent: son 6 saat standart sapması
+m_vcpu_usage_percent__std24,metrik,vcpu_usage_percent,std24,vcpu_usage_percent: son 24 saat standart sapması
+m_vcpu_usage_percent__egim24,metrik,vcpu_usage_percent,egim24,vcpu_usage_percent: son 24 saat doğrusal eğimi
+m_vcpu_usage_percent__fark1,metrik,vcpu_usage_percent,fark1,vcpu_usage_percent: bir önceki adıma göre değişim
+m_vcpu_usage_percent__rz168,metrik,vcpu_usage_percent,rz168,vcpu_usage_percent: önceki 168 saat medyanına göre robust z-skoru
+m_memory_usage_percent__deger,metrik,memory_usage_percent,deger,memory_usage_percent: o anki değer
+m_memory_usage_percent__gecikme1,metrik,memory_usage_percent,gecikme1,memory_usage_percent: 1 saat önceki değer
+m_memory_usage_percent__gecikme24,metrik,memory_usage_percent,gecikme24,memory_usage_percent: 24 saat önceki değer
+m_memory_usage_percent__ort6,metrik,memory_usage_percent,ort6,memory_usage_percent: son 6 saat ortalaması
+m_memory_usage_percent__ort24,metrik,memory_usage_percent,ort24,memory_usage_percent: son 24 saat ortalaması
+m_memory_usage_percent__std6,metrik,memory_usage_percent,std6,memory_usage_percent: son 6 saat standart sapması
+m_memory_usage_percent__std24,metrik,memory_usage_percent,std24,memory_usage_percent: son 24 saat standart sapması
+m_memory_usage_percent__egim24,metrik,memory_usage_percent,egim24,memory_usage_percent: son 24 saat doğrusal eğimi
+m_memory_usage_percent__fark1,metrik,memory_usage_percent,fark1,memory_usage_percent: bir önceki adıma göre değişim
+m_memory_usage_percent__rz168,metrik,memory_usage_percent,rz168,memory_usage_percent: önceki 168 saat medyanına göre robust z-skoru
+m_disk_usage_percent__deger,metrik,disk_usage_percent,deger,disk_usage_percent: o anki değer
+m_disk_usage_percent__gecikme1,metrik,disk_usage_percent,gecikme1,disk_usage_percent: 1 saat önceki değer
+m_disk_usage_percent__gecikme24,metrik,disk_usage_percent,gecikme24,disk_usage_percent: 24 saat önceki değer
+m_disk_usage_percent__ort6,metrik,disk_usage_percent,ort6,disk_usage_percent: son 6 saat ortalaması
+m_disk_usage_percent__ort24,metrik,disk_usage_percent,ort24,disk_usage_percent: son 24 saat ortalaması
+m_disk_usage_percent__std6,metrik,disk_usage_percent,std6,disk_usage_percent: son 6 saat standart sapması
+m_disk_usage_percent__std24,metrik,disk_usage_percent,std24,disk_usage_percent: son 24 saat standart sapması
+m_disk_usage_percent__egim24,metrik,disk_usage_percent,egim24,disk_usage_percent: son 24 saat doğrusal eğimi
+m_disk_usage_percent__fark1,metrik,disk_usage_percent,fark1,disk_usage_percent: bir önceki adıma göre değişim
+m_disk_usage_percent__rz168,metrik,disk_usage_percent,rz168,disk_usage_percent: önceki 168 saat medyanına göre robust z-skoru
+m_api_requests_per_hour__deger,metrik,api_requests_per_hour,deger,api_requests_per_hour: o anki değer
+m_api_requests_per_hour__gecikme1,metrik,api_requests_per_hour,gecikme1,api_requests_per_hour: 1 saat önceki değer
+m_api_requests_per_hour__gecikme24,metrik,api_requests_per_hour,gecikme24,api_requests_per_hour: 24 saat önceki değer
+m_api_requests_per_hour__ort6,metrik,api_requests_per_hour,ort6,api_requests_per_hour: son 6 saat ortalaması
+m_api_requests_per_hour__ort24,metrik,api_requests_per_hour,ort24,api_requests_per_hour: son 24 saat ortalaması
+m_api_requests_per_hour__std6,metrik,api_requests_per_hour,std6,api_requests_per_hour: son 6 saat standart sapması
+m_api_requests_per_hour__std24,metrik,api_requests_per_hour,std24,api_requests_per_hour: son 24 saat standart sapması
+m_api_requests_per_hour__egim24,metrik,api_requests_per_hour,egim24,api_requests_per_hour: son 24 saat doğrusal eğimi
+m_api_requests_per_hour__fark1,metrik,api_requests_per_hour,fark1,api_requests_per_hour: bir önceki adıma göre değişim
+m_api_requests_per_hour__rz168,metrik,api_requests_per_hour,rz168,api_requests_per_hour: önceki 168 saat medyanına göre robust z-skoru
+m_api_latency_ms__deger,metrik,api_latency_ms,deger,api_latency_ms: o anki değer
+m_api_latency_ms__gecikme1,metrik,api_latency_ms,gecikme1,api_latency_ms: 1 saat önceki değer
+m_api_latency_ms__gecikme24,metrik,api_latency_ms,gecikme24,api_latency_ms: 24 saat önceki değer
+m_api_latency_ms__ort6,metrik,api_latency_ms,ort6,api_latency_ms: son 6 saat ortalaması
+m_api_latency_ms__ort24,metrik,api_latency_ms,ort24,api_latency_ms: son 24 saat ortalaması
+m_api_latency_ms__std6,metrik,api_latency_ms,std6,api_latency_ms: son 6 saat standart sapması
+m_api_latency_ms__std24,metrik,api_latency_ms,std24,api_latency_ms: son 24 saat standart sapması
+m_api_latency_ms__egim24,metrik,api_latency_ms,egim24,api_latency_ms: son 24 saat doğrusal eğimi
+m_api_latency_ms__fark1,metrik,api_latency_ms,fark1,api_latency_ms: bir önceki adıma göre değişim
+m_api_latency_ms__rz168,metrik,api_latency_ms,rz168,api_latency_ms: önceki 168 saat medyanına göre robust z-skoru
+m_error_rate_percent__deger,metrik,error_rate_percent,deger,error_rate_percent: o anki değer
+m_error_rate_percent__gecikme1,metrik,error_rate_percent,gecikme1,error_rate_percent: 1 saat önceki değer
+m_error_rate_percent__gecikme24,metrik,error_rate_percent,gecikme24,error_rate_percent: 24 saat önceki değer
+m_error_rate_percent__ort6,metrik,error_rate_percent,ort6,error_rate_percent: son 6 saat ortalaması
+m_error_rate_percent__ort24,metrik,error_rate_percent,ort24,error_rate_percent: son 24 saat ortalaması
+m_error_rate_percent__std6,metrik,error_rate_percent,std6,error_rate_percent: son 6 saat standart sapması
+m_error_rate_percent__std24,metrik,error_rate_percent,std24,error_rate_percent: son 24 saat standart sapması
+m_error_rate_percent__egim24,metrik,error_rate_percent,egim24,error_rate_percent: son 24 saat doğrusal eğimi
+m_error_rate_percent__fark1,metrik,error_rate_percent,fark1,error_rate_percent: bir önceki adıma göre değişim
+m_error_rate_percent__rz168,metrik,error_rate_percent,rz168,error_rate_percent: önceki 168 saat medyanına göre robust z-skoru
+m_network_in_mbps__deger,metrik,network_in_mbps,deger,network_in_mbps: o anki değer
+m_network_in_mbps__gecikme1,metrik,network_in_mbps,gecikme1,network_in_mbps: 1 saat önceki değer
+m_network_in_mbps__gecikme24,metrik,network_in_mbps,gecikme24,network_in_mbps: 24 saat önceki değer
+m_network_in_mbps__ort6,metrik,network_in_mbps,ort6,network_in_mbps: son 6 saat ortalaması
+m_network_in_mbps__ort24,metrik,network_in_mbps,ort24,network_in_mbps: son 24 saat ortalaması
+m_network_in_mbps__std6,metrik,network_in_mbps,std6,network_in_mbps: son 6 saat standart sapması
+m_network_in_mbps__std24,metrik,network_in_mbps,std24,network_in_mbps: son 24 saat standart sapması
+m_network_in_mbps__egim24,metrik,network_in_mbps,egim24,network_in_mbps: son 24 saat doğrusal eğimi
+m_network_in_mbps__fark1,metrik,network_in_mbps,fark1,network_in_mbps: bir önceki adıma göre değişim
+m_network_in_mbps__rz168,metrik,network_in_mbps,rz168,network_in_mbps: önceki 168 saat medyanına göre robust z-skoru
+m_network_out_mbps__deger,metrik,network_out_mbps,deger,network_out_mbps: o anki değer
+m_network_out_mbps__gecikme1,metrik,network_out_mbps,gecikme1,network_out_mbps: 1 saat önceki değer
+m_network_out_mbps__gecikme24,metrik,network_out_mbps,gecikme24,network_out_mbps: 24 saat önceki değer
+m_network_out_mbps__ort6,metrik,network_out_mbps,ort6,network_out_mbps: son 6 saat ortalaması
+m_network_out_mbps__ort24,metrik,network_out_mbps,ort24,network_out_mbps: son 24 saat ortalaması
+m_network_out_mbps__std6,metrik,network_out_mbps,std6,network_out_mbps: son 6 saat standart sapması
+m_network_out_mbps__std24,metrik,network_out_mbps,std24,network_out_mbps: son 24 saat standart sapması
+m_network_out_mbps__egim24,metrik,network_out_mbps,egim24,network_out_mbps: son 24 saat doğrusal eğimi
+m_network_out_mbps__fark1,metrik,network_out_mbps,fark1,network_out_mbps: bir önceki adıma göre değişim
+m_network_out_mbps__rz168,metrik,network_out_mbps,rz168,network_out_mbps: önceki 168 saat medyanına göre robust z-skoru
+m_vm_count__deger,metrik,vm_count,deger,vm_count: o anki değer
+m_vm_count__gecikme1,metrik,vm_count,gecikme1,vm_count: 1 saat önceki değer
+m_vm_count__gecikme24,metrik,vm_count,gecikme24,vm_count: 24 saat önceki değer
+m_vm_count__ort6,metrik,vm_count,ort6,vm_count: son 6 saat ortalaması
+m_vm_count__ort24,metrik,vm_count,ort24,vm_count: son 24 saat ortalaması
+m_vm_count__std6,metrik,vm_count,std6,vm_count: son 6 saat standart sapması
+m_vm_count__std24,metrik,vm_count,std24,vm_count: son 24 saat standart sapması
+m_vm_count__egim24,metrik,vm_count,egim24,vm_count: son 24 saat doğrusal eğimi
+m_vm_count__fark1,metrik,vm_count,fark1,vm_count: bir önceki adıma göre değişim
+m_vm_count__rz168,metrik,vm_count,rz168,vm_count: önceki 168 saat medyanına göre robust z-skoru
+c_vcpu__kapasite,kapasite,vcpu,kapasite,vcpu kurulu kapasitesi (saat sonu)
+c_vcpu__esige_pay,kapasite,vcpu,esige_pay,kapasite × eşik (%85) − kullanılan (saatlik); eşiğe kalan mutlak pay
+c_memory__kapasite,kapasite,memory,kapasite,memory kurulu kapasitesi (saat sonu)
+c_memory__esige_pay,kapasite,memory,esige_pay,kapasite × eşik (%80) − kullanılan (saatlik); eşiğe kalan mutlak pay
+c_disk__kapasite,kapasite,disk,kapasite,disk kurulu kapasitesi (saat sonu)
+c_disk__esige_pay,kapasite,disk,esige_pay,kapasite × eşik (%75) − kullanılan (saatlik); eşiğe kalan mutlak pay
+t_haftanin_gunu,takvim,haftanin_gunu,,haftanın günü (0 = pazartesi)
+t_hafta_sonu,takvim,hafta_sonu,,hafta sonu mu (1/0)
+t_resmi_tatil,takvim,resmi_tatil,,Türkiye resmî tatili mi (1/0)
+t_saat,takvim,saat,,günün saati (0–23)
+l_sablon_yeni__deger,log,sablon_yeni,deger,şablon -1 sayısı «<eğitimde görülmemiş şablon>»: o anki değer
+l_sablon_yeni__ort24,log,sablon_yeni,ort24,şablon -1 sayısı «<eğitimde görülmemiş şablon>»: son 24 saat ortalaması
+l_sablon_yeni__rz168,log,sablon_yeni,rz168,şablon -1 sayısı «<eğitimde görülmemiş şablon>»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon1__deger,log,sablon1,deger,şablon 1 sayısı «Slow request: <*> /v3/auth/tokens took <NUM>»: o anki değer
+l_sablon1__ort24,log,sablon1,ort24,şablon 1 sayısı «Slow request: <*> /v3/auth/tokens took <NUM>»: son 24 saat ortalaması
+l_sablon1__rz168,log,sablon1,rz168,şablon 1 sayısı «Slow request: <*> /v3/auth/tokens took <NUM>»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon2__deger,log,sablon2,deger,şablon 2 sayısı «[instance: <UUID>] Disk vda latency high: avg write latency <NUM> ms over last <»: o anki değer
+l_sablon2__ort24,log,sablon2,ort24,şablon 2 sayısı «[instance: <UUID>] Disk vda latency high: avg write latency <NUM> ms over last <»: son 24 saat ortalaması
+l_sablon2__rz168,log,sablon2,rz168,şablon 2 sayısı «[instance: <UUID>] Disk vda latency high: avg write latency <NUM> ms over last <»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon3__deger,log,sablon3,deger,şablon 3 sayısı «Timed out waiting for port <UUID> to become ACTIVE after binding on host <HOST>»: o anki değer
+l_sablon3__ort24,log,sablon3,ort24,şablon 3 sayısı «Timed out waiting for port <UUID> to become ACTIVE after binding on host <HOST>»: son 24 saat ortalaması
+l_sablon3__rz168,log,sablon3,rz168,şablon 3 sayısı «Timed out waiting for port <UUID> to become ACTIVE after binding on host <HOST>»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon4__deger,log,sablon4,deger,şablon 4 sayısı «Got no allocation candidates from the Placement API. This could be due to insuff»: o anki değer
+l_sablon4__ort24,log,sablon4,ort24,şablon 4 sayısı «Got no allocation candidates from the Placement API. This could be due to insuff»: son 24 saat ortalaması
+l_sablon4__rz168,log,sablon4,rz168,şablon 4 sayısı «Got no allocation candidates from the Placement API. This could be due to insuff»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon5__deger,log,sablon5,deger,şablon 5 sayısı «[instance: <UUID>] Took <NUM> seconds to spawn the instance on the hypervisor.»: o anki değer
+l_sablon5__ort24,log,sablon5,ort24,şablon 5 sayısı «[instance: <UUID>] Took <NUM> seconds to spawn the instance on the hypervisor.»: son 24 saat ortalaması
+l_sablon5__rz168,log,sablon5,rz168,şablon 5 sayısı «[instance: <UUID>] Took <NUM> seconds to spawn the instance on the hypervisor.»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon6__deger,log,sablon6,deger,şablon 6 sayısı «Failed to validate token: The request you have made requires authentication.»: o anki değer
+l_sablon6__ort24,log,sablon6,ort24,şablon 6 sayısı «Failed to validate token: The request you have made requires authentication.»: son 24 saat ortalaması
+l_sablon6__rz168,log,sablon6,rz168,şablon 6 sayısı «Failed to validate token: The request you have made requires authentication.»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon7__deger,log,sablon7,deger,şablon 7 sayısı «Function <*> run outlasted interval by <NUM> sec»: o anki değer
+l_sablon7__ort24,log,sablon7,ort24,şablon 7 sayısı «Function <*> run outlasted interval by <NUM> sec»: son 24 saat ortalaması
+l_sablon7__rz168,log,sablon7,rz168,şablon 7 sayısı «Function <*> run outlasted interval by <NUM> sec»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon8__deger,log,sablon8,deger,"şablon 8 sayısı «[<UUID>] A recoverable connection/channel error occurred, trying to reconnect: [»: o anki değer"
+l_sablon8__ort24,log,sablon8,ort24,"şablon 8 sayısı «[<UUID>] A recoverable connection/channel error occurred, trying to reconnect: [»: son 24 saat ortalaması"
+l_sablon8__rz168,log,sablon8,rz168,"şablon 8 sayısı «[<UUID>] A recoverable connection/channel error occurred, trying to reconnect: [»: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon9__deger,log,sablon9,deger,"şablon 9 sayısı «DB error, retrying: (pymysql.err.OperationalError) (<NUM>, 'Deadlock found when »: o anki değer"
+l_sablon9__ort24,log,sablon9,ort24,"şablon 9 sayısı «DB error, retrying: (pymysql.err.OperationalError) (<NUM>, 'Deadlock found when »: son 24 saat ortalaması"
+l_sablon9__rz168,log,sablon9,rz168,"şablon 9 sayısı «DB error, retrying: (pymysql.err.OperationalError) (<NUM>, 'Deadlock found when »: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon10__deger,log,sablon10,deger,şablon 10 sayısı «Backup id <UUID>: create failed: rbd.Timeout: [errno <NUM>] RBD operation timeou»: o anki değer
+l_sablon10__ort24,log,sablon10,ort24,şablon 10 sayısı «Backup id <UUID>: create failed: rbd.Timeout: [errno <NUM>] RBD operation timeou»: son 24 saat ortalaması
+l_sablon10__rz168,log,sablon10,rz168,şablon 10 sayısı «Backup id <UUID>: create failed: rbd.Timeout: [errno <NUM>] RBD operation timeou»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon11__deger,log,sablon11,deger,şablon 11 sayısı «[instance: <UUID>] Setting instance to ERROR state.: nova.exception.MaxRetriesEx»: o anki değer
+l_sablon11__ort24,log,sablon11,ort24,şablon 11 sayısı «[instance: <UUID>] Setting instance to ERROR state.: nova.exception.MaxRetriesEx»: son 24 saat ortalaması
+l_sablon11__rz168,log,sablon11,rz168,şablon 11 sayısı «[instance: <UUID>] Setting instance to ERROR state.: nova.exception.MaxRetriesEx»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon12__deger,log,sablon12,deger,"şablon 12 sayısı «QueuePool overflow in use: <NUM>/<NUM> connections (pool_size=<NUM>, checked out»: o anki değer"
+l_sablon12__ort24,log,sablon12,ort24,"şablon 12 sayısı «QueuePool overflow in use: <NUM>/<NUM> connections (pool_size=<NUM>, checked out»: son 24 saat ortalaması"
+l_sablon12__rz168,log,sablon12,rz168,"şablon 12 sayısı «QueuePool overflow in use: <NUM>/<NUM> connections (pool_size=<NUM>, checked out»: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon13__deger,log,sablon13,deger,şablon 13 sayısı «Seems service nova-compute on host <HOST> is down. Last heartbeat was <NUM>-<NUM»: o anki değer
+l_sablon13__ort24,log,sablon13,ort24,şablon 13 sayısı «Seems service nova-compute on host <HOST> is down. Last heartbeat was <NUM>-<NUM»: son 24 saat ortalaması
+l_sablon13__rz168,log,sablon13,rz168,şablon 13 sayısı «Seems service nova-compute on host <HOST> is down. Last heartbeat was <NUM>-<NUM»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon14__deger,log,sablon14,deger,"şablon 14 sayısı «<IP> <*> <*> HTTP/<NUM>"" status: <NUM> len: <NUM> time: <NUM>»: o anki değer"
+l_sablon14__ort24,log,sablon14,ort24,"şablon 14 sayısı «<IP> <*> <*> HTTP/<NUM>"" status: <NUM> len: <NUM> time: <NUM>»: son 24 saat ortalaması"
+l_sablon14__rz168,log,sablon14,rz168,"şablon 14 sayısı «<IP> <*> <*> HTTP/<NUM>"" status: <NUM> len: <NUM> time: <NUM>»: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon15__deger,log,sablon15,deger,"şablon 15 sayısı «Ceph cluster <UUID> is HEALTH_WARN: <NUM> slow ops, oldest one blocked for <NUM>»: o anki değer"
+l_sablon15__ort24,log,sablon15,ort24,"şablon 15 sayısı «Ceph cluster <UUID> is HEALTH_WARN: <NUM> slow ops, oldest one blocked for <NUM>»: son 24 saat ortalaması"
+l_sablon15__rz168,log,sablon15,rz168,"şablon 15 sayısı «Ceph cluster <UUID> is HEALTH_WARN: <NUM> slow ops, oldest one blocked for <NUM>»: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon16__deger,log,sablon16,deger,şablon 16 sayısı «[instance: <UUID>] RBD clone of image <UUID> for instance took <NUM>»: o anki değer
+l_sablon16__ort24,log,sablon16,ort24,şablon 16 sayısı «[instance: <UUID>] RBD clone of image <UUID> for instance took <NUM>»: son 24 saat ortalaması
+l_sablon16__rz168,log,sablon16,rz168,şablon 16 sayısı «[instance: <UUID>] RBD clone of image <UUID> for instance took <NUM>»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon17__deger,log,sablon17,deger,şablon 17 sayısı «[instance: <UUID>] Rescheduling instance <UUID> after build failure on <HOST>: a»: o anki değer
+l_sablon17__ort24,log,sablon17,ort24,şablon 17 sayısı «[instance: <UUID>] Rescheduling instance <UUID> after build failure on <HOST>: a»: son 24 saat ortalaması
+l_sablon17__rz168,log,sablon17,rz168,şablon 17 sayısı «[instance: <UUID>] Rescheduling instance <UUID> after build failure on <HOST>: a»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon18__deger,log,sablon18,deger,"şablon 18 sayısı «Only <NUM> allocation candidates returned for flavor <*> (requested <NUM> VCPU, »: o anki değer"
+l_sablon18__ort24,log,sablon18,ort24,"şablon 18 sayısı «Only <NUM> allocation candidates returned for flavor <*> (requested <NUM> VCPU, »: son 24 saat ortalaması"
+l_sablon18__rz168,log,sablon18,rz168,"şablon 18 sayısı «Only <NUM> allocation candidates returned for flavor <*> (requested <NUM> VCPU, »: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon19__deger,log,sablon19,deger,"şablon 19 sayısı «Connection pool is full, discarding connection: <*> Connection pool size: <NUM>»: o anki değer"
+l_sablon19__ort24,log,sablon19,ort24,"şablon 19 sayısı «Connection pool is full, discarding connection: <*> Connection pool size: <NUM>»: son 24 saat ortalaması"
+l_sablon19__rz168,log,sablon19,rz168,"şablon 19 sayısı «Connection pool is full, discarding connection: <*> Connection pool size: <NUM>»: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon20__deger,log,sablon20,deger,"şablon 20 sayısı «Lock ""compute_resources"" acquired by ""nova.compute.resource_tracker.ResourceTrac»: o anki değer"
+l_sablon20__ort24,log,sablon20,ort24,"şablon 20 sayısı «Lock ""compute_resources"" acquired by ""nova.compute.resource_tracker.ResourceTrac»: son 24 saat ortalaması"
+l_sablon20__rz168,log,sablon20,rz168,"şablon 20 sayısı «Lock ""compute_resources"" acquired by ""nova.compute.resource_tracker.ResourceTrac»: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon21__deger,log,sablon21,deger,şablon 21 sayısı «Authorization failed. The request you have made requires authentication. from <I»: o anki değer
+l_sablon21__ort24,log,sablon21,ort24,şablon 21 sayısı «Authorization failed. The request you have made requires authentication. from <I»: son 24 saat ortalaması
+l_sablon21__rz168,log,sablon21,rz168,şablon 21 sayısı «Authorization failed. The request you have made requires authentication. from <I»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon22__deger,log,sablon22,deger,şablon 22 sayısı «VolumeLimitExceeded: Maximum number of volumes allowed (<NUM>) exceeded for quot»: o anki değer
+l_sablon22__ort24,log,sablon22,ort24,şablon 22 sayısı «VolumeLimitExceeded: Maximum number of volumes allowed (<NUM>) exceeded for quot»: son 24 saat ortalaması
+l_sablon22__rz168,log,sablon22,rz168,şablon 22 sayısı «VolumeLimitExceeded: Maximum number of volumes allowed (<NUM>) exceeded for quot»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon23__deger,log,sablon23,deger,şablon 23 sayısı «Backup <UUID> of volume <UUID> is progressing slowly: <NUM> MB/s (expected >= <N»: o anki değer
+l_sablon23__ort24,log,sablon23,ort24,şablon 23 sayısı «Backup <UUID> of volume <UUID> is progressing slowly: <NUM> MB/s (expected >= <N»: son 24 saat ortalaması
+l_sablon23__rz168,log,sablon23,rz168,şablon 23 sayısı «Backup <UUID> of volume <UUID> is progressing slowly: <NUM> MB/s (expected >= <N»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon24__deger,log,sablon24,deger,"şablon 24 sayısı «Number of call queues is <NUM>, greater than warning threshold: <*> There could »: o anki değer"
+l_sablon24__ort24,log,sablon24,ort24,"şablon 24 sayısı «Number of call queues is <NUM>, greater than warning threshold: <*> There could »: son 24 saat ortalaması"
+l_sablon24__rz168,log,sablon24,rz168,"şablon 24 sayısı «Number of call queues is <NUM>, greater than warning threshold: <*> There could »: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon25__deger,log,sablon25,deger,şablon 25 sayısı «[instance: <UUID>] Failed to detach volume <UUID> from /dev/vdb: nova.exception.»: o anki değer
+l_sablon25__ort24,log,sablon25,ort24,şablon 25 sayısı «[instance: <UUID>] Failed to detach volume <UUID> from /dev/vdb: nova.exception.»: son 24 saat ortalaması
+l_sablon25__rz168,log,sablon25,rz168,şablon 25 sayısı «[instance: <UUID>] Failed to detach volume <UUID> from /dev/vdb: nova.exception.»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon26__deger,log,sablon26,deger,şablon 26 sayısı «Scheduling took <NUM> for request <UUID>; placement returned <NUM> allocation ca»: o anki değer
+l_sablon26__ort24,log,sablon26,ort24,şablon 26 sayısı «Scheduling took <NUM> for request <UUID>; placement returned <NUM> allocation ca»: son 24 saat ortalaması
+l_sablon26__rz168,log,sablon26,rz168,şablon 26 sayısı «Scheduling took <NUM> for request <UUID>; placement returned <NUM> allocation ca»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon27__deger,log,sablon27,deger,şablon 27 sayısı «Database connection was found disconnected; reconnecting: oslo_db.exception.DBCo»: o anki değer
+l_sablon27__ort24,log,sablon27,ort24,şablon 27 sayısı «Database connection was found disconnected; reconnecting: oslo_db.exception.DBCo»: son 24 saat ortalaması
+l_sablon27__rz168,log,sablon27,rz168,şablon 27 sayısı «Database connection was found disconnected; reconnecting: oslo_db.exception.DBCo»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon28__deger,log,sablon28,deger,şablon 28 sayısı «Filtering removed all hosts for the request with instance ID '<UUID>'. Filter re»: o anki değer
+l_sablon28__ort24,log,sablon28,ort24,şablon 28 sayısı «Filtering removed all hosts for the request with instance ID '<UUID>'. Filter re»: son 24 saat ortalaması
+l_sablon28__rz168,log,sablon28,rz168,şablon 28 sayısı «Filtering removed all hosts for the request with instance ID '<UUID>'. Filter re»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon29__deger,log,sablon29,deger,"şablon 29 sayısı «(pymysql.err.OperationalError) (<NUM>, ""MySQL server has gone away (BrokenPipeEr»: o anki değer"
+l_sablon29__ort24,log,sablon29,ort24,"şablon 29 sayısı «(pymysql.err.OperationalError) (<NUM>, ""MySQL server has gone away (BrokenPipeEr»: son 24 saat ortalaması"
+l_sablon29__rz168,log,sablon29,rz168,"şablon 29 sayısı «(pymysql.err.OperationalError) (<NUM>, ""MySQL server has gone away (BrokenPipeEr»: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon30__deger,log,sablon30,deger,şablon 30 sayısı «Failed reporting state!: oslo_messaging.exceptions.MessagingTimeout: Timed out w»: o anki değer
+l_sablon30__ort24,log,sablon30,ort24,şablon 30 sayısı «Failed reporting state!: oslo_messaging.exceptions.MessagingTimeout: Timed out w»: son 24 saat ortalaması
+l_sablon30__rz168,log,sablon30,rz168,şablon 30 sayısı «Failed reporting state!: oslo_messaging.exceptions.MessagingTimeout: Timed out w»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon31__deger,log,sablon31,deger,"şablon 31 sayısı «Memcache client pool exhausted: <NUM>/<NUM> connections in use, waiting for a fr»: o anki değer"
+l_sablon31__ort24,log,sablon31,ort24,"şablon 31 sayısı «Memcache client pool exhausted: <NUM>/<NUM> connections in use, waiting for a fr»: son 24 saat ortalaması"
+l_sablon31__rz168,log,sablon31,rz168,"şablon 31 sayısı «Memcache client pool exhausted: <NUM>/<NUM> connections in use, waiting for a fr»: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon32__deger,log,sablon32,deger,şablon 32 sayısı «POST failed.: neutron_lib.exceptions.OverQuota: Quota exceeded for resources: <*»: o anki değer
+l_sablon32__ort24,log,sablon32,ort24,şablon 32 sayısı «POST failed.: neutron_lib.exceptions.OverQuota: Quota exceeded for resources: <*»: son 24 saat ortalaması
+l_sablon32__rz168,log,sablon32,rz168,şablon 32 sayısı «POST failed.: neutron_lib.exceptions.OverQuota: Quota exceeded for resources: <*»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon33__deger,log,sablon33,deger,şablon 33 sayısı «Failed to retrieve allocation candidates from placement API for filters: {'resou»: o anki değer
+l_sablon33__ort24,log,sablon33,ort24,şablon 33 sayısı «Failed to retrieve allocation candidates from placement API for filters: {'resou»: son 24 saat ortalaması
+l_sablon33__rz168,log,sablon33,rz168,şablon 33 sayısı «Failed to retrieve allocation candidates from placement API for filters: {'resou»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon34__deger,log,sablon34,deger,şablon 34 sayısı «[instance: <UUID>] Error from last host: <HOST> (node <HOST>.cloud.internal): ['»: o anki değer
+l_sablon34__ort24,log,sablon34,ort24,şablon 34 sayısı «[instance: <UUID>] Error from last host: <HOST> (node <HOST>.cloud.internal): ['»: son 24 saat ortalaması
+l_sablon34__rz168,log,sablon34,rz168,şablon 34 sayısı «[instance: <UUID>] Error from last host: <HOST> (node <HOST>.cloud.internal): ['»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon35__deger,log,sablon35,deger,şablon 35 sayısı «Agent healthcheck: found <NUM> dead agents out of <NUM>: Open vSwitch agent last»: o anki değer
+l_sablon35__ort24,log,sablon35,ort24,şablon 35 sayısı «Agent healthcheck: found <NUM> dead agents out of <NUM>: Open vSwitch agent last»: son 24 saat ortalaması
+l_sablon35__rz168,log,sablon35,rz168,şablon 35 sayısı «Agent healthcheck: found <NUM> dead agents out of <NUM>: Open vSwitch agent last»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon36__deger,log,sablon36,deger,şablon 36 sayısı «Failed to copy image <UUID> to volume: <UUID>»: o anki değer
+l_sablon36__ort24,log,sablon36,ort24,şablon 36 sayısı «Failed to copy image <UUID> to volume: <UUID>»: son 24 saat ortalaması
+l_sablon36__rz168,log,sablon36,rz168,şablon 36 sayısı «Failed to copy image <UUID> to volume: <UUID>»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon37__deger,log,sablon37,deger,şablon 37 sayısı «Could not find user: <*>»: o anki değer
+l_sablon37__ort24,log,sablon37,ort24,şablon 37 sayısı «Could not find user: <*>»: son 24 saat ortalaması
+l_sablon37__rz168,log,sablon37,rz168,şablon 37 sayısı «Could not find user: <*>»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon38__deger,log,sablon38,deger,şablon 38 sayısı «Unable to validate token: Identity server rejected authorization necessary to fe»: o anki değer
+l_sablon38__ort24,log,sablon38,ort24,şablon 38 sayısı «Unable to validate token: Identity server rejected authorization necessary to fe»: son 24 saat ortalaması
+l_sablon38__rz168,log,sablon38,rz168,şablon 38 sayısı «Unable to validate token: Identity server rejected authorization necessary to fe»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon39__deger,log,sablon39,deger,"şablon 39 sayısı «Unable to submit allocation for instance <UUID> (<NUM> {""errors"": [{""status"": <N»: o anki değer"
+l_sablon39__ort24,log,sablon39,ort24,"şablon 39 sayısı «Unable to submit allocation for instance <UUID> (<NUM> {""errors"": [{""status"": <N»: son 24 saat ortalaması"
+l_sablon39__rz168,log,sablon39,rz168,"şablon 39 sayısı «Unable to submit allocation for instance <UUID> (<NUM> {""errors"": [{""status"": <N»: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon40__deger,log,sablon40,deger,şablon 40 sayısı «Failed to <*> <*> <*> Timed out waiting for a reply to message ID <HEX>»: o anki değer
+l_sablon40__ort24,log,sablon40,ort24,şablon 40 sayısı «Failed to <*> <*> <*> Timed out waiting for a reply to message ID <HEX>»: son 24 saat ortalaması
+l_sablon40__rz168,log,sablon40,rz168,şablon 40 sayısı «Failed to <*> <*> <*> Timed out waiting for a reply to message ID <HEX>»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon41__deger,log,sablon41,deger,şablon 41 sayısı «Unable to enable dhcp for <UUID>.»: o anki değer
+l_sablon41__ort24,log,sablon41,ort24,şablon 41 sayısı «Unable to enable dhcp for <UUID>.»: son 24 saat ortalaması
+l_sablon41__rz168,log,sablon41,rz168,şablon 41 sayısı «Unable to enable dhcp for <UUID>.»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon42__deger,log,sablon42,deger,şablon 42 sayısı «User <HEX> is disabled. from <IP>»: o anki değer
+l_sablon42__ort24,log,sablon42,ort24,şablon 42 sayısı «User <HEX> is disabled. from <IP>»: son 24 saat ortalaması
+l_sablon42__rz168,log,sablon42,rz168,şablon 42 sayısı «User <HEX> is disabled. from <IP>»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon43__deger,log,sablon43,deger,şablon 43 sayısı «Caught error: <class 'oslo_db.exception.DBConnectionError'> (pymysql.err.Operati»: o anki değer
+l_sablon43__ort24,log,sablon43,ort24,şablon 43 sayısı «Caught error: <class 'oslo_db.exception.DBConnectionError'> (pymysql.err.Operati»: son 24 saat ortalaması
+l_sablon43__rz168,log,sablon43,rz168,şablon 43 sayısı «Caught error: <class 'oslo_db.exception.DBConnectionError'> (pymysql.err.Operati»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon44__deger,log,sablon44,deger,şablon 44 sayısı «Failed to process compatible router: <UUID>»: o anki değer
+l_sablon44__ort24,log,sablon44,ort24,şablon 44 sayısı «Failed to process compatible router: <UUID>»: son 24 saat ortalaması
+l_sablon44__rz168,log,sablon44,rz168,şablon 44 sayısı «Failed to process compatible router: <UUID>»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon45__deger,log,sablon45,deger,"şablon 45 sayısı «Quota exceeded for <HEX>, tried to create <*> volume <*> of <*> already consumed»: o anki değer"
+l_sablon45__ort24,log,sablon45,ort24,"şablon 45 sayısı «Quota exceeded for <HEX>, tried to create <*> volume <*> of <*> already consumed»: son 24 saat ortalaması"
+l_sablon45__rz168,log,sablon45,rz168,"şablon 45 sayısı «Quota exceeded for <HEX>, tried to create <*> volume <*> of <*> already consumed»: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon46__deger,log,sablon46,deger,şablon 46 sayısı «[instance: <UUID>] Driver failed to attach volume <UUID> at /dev/vdb: libvirt.li»: o anki değer
+l_sablon46__ort24,log,sablon46,ort24,şablon 46 sayısı «[instance: <UUID>] Driver failed to attach volume <UUID> at /dev/vdb: libvirt.li»: son 24 saat ortalaması
+l_sablon46__rz168,log,sablon46,rz168,şablon 46 sayısı «[instance: <UUID>] Driver failed to attach volume <UUID> at /dev/vdb: libvirt.li»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon47__deger,log,sablon47,deger,şablon 47 sayısı «Failed synchronizing routers due to RPC error: oslo_messaging.exceptions.Messagi»: o anki değer
+l_sablon47__ort24,log,sablon47,ort24,şablon 47 sayısı «Failed synchronizing routers due to RPC error: oslo_messaging.exceptions.Messagi»: son 24 saat ortalaması
+l_sablon47__rz168,log,sablon47,rz168,şablon 47 sayısı «Failed synchronizing routers due to RPC error: oslo_messaging.exceptions.Messagi»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon48__deger,log,sablon48,deger,şablon 48 sayısı «DB exceeded retry limit.: oslo_db.exception.DBDeadlock: (pymysql.err.Operational»: o anki değer
+l_sablon48__ort24,log,sablon48,ort24,şablon 48 sayısı «DB exceeded retry limit.: oslo_db.exception.DBDeadlock: (pymysql.err.Operational»: son 24 saat ortalaması
+l_sablon48__rz168,log,sablon48,rz168,şablon 48 sayısı «DB exceeded retry limit.: oslo_db.exception.DBDeadlock: (pymysql.err.Operational»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon49__deger,log,sablon49,deger,şablon 49 sayısı «[instance: <UUID>] Failed to allocate network(s): nova.exception.VirtualInterfac»: o anki değer
+l_sablon49__ort24,log,sablon49,ort24,şablon 49 sayısı «[instance: <UUID>] Failed to allocate network(s): nova.exception.VirtualInterfac»: son 24 saat ortalaması
+l_sablon49__rz168,log,sablon49,rz168,şablon 49 sayısı «[instance: <UUID>] Failed to allocate network(s): nova.exception.VirtualInterfac»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon50__deger,log,sablon50,deger,şablon 50 sayısı «Unexpected exception in API method: oslo_messaging.exceptions.MessagingTimeout: »: o anki değer
+l_sablon50__ort24,log,sablon50,ort24,şablon 50 sayısı «Unexpected exception in API method: oslo_messaging.exceptions.MessagingTimeout: »: son 24 saat ortalaması
+l_sablon50__rz168,log,sablon50,rz168,şablon 50 sayısı «Unexpected exception in API method: oslo_messaging.exceptions.MessagingTimeout: »: önceki 168 saat medyanına göre robust z-skoru
+l_sablon51__deger,log,sablon51,deger,şablon 51 sayısı «[instance: <UUID>] Timeout waiting for ['network-vif-plugged-<UUID>'] for instan»: o anki değer
+l_sablon51__ort24,log,sablon51,ort24,şablon 51 sayısı «[instance: <UUID>] Timeout waiting for ['network-vif-plugged-<UUID>'] for instan»: son 24 saat ortalaması
+l_sablon51__rz168,log,sablon51,rz168,şablon 51 sayısı «[instance: <UUID>] Timeout waiting for ['network-vif-plugged-<UUID>'] for instan»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon52__deger,log,sablon52,deger,şablon 52 sayısı «Unable to retrieve volume stats for backend rbd-ceph: rados.TimedOut: [errno <NU»: o anki değer
+l_sablon52__ort24,log,sablon52,ort24,şablon 52 sayısı «Unable to retrieve volume stats for backend rbd-ceph: rados.TimedOut: [errno <NU»: son 24 saat ortalaması
+l_sablon52__rz168,log,sablon52,rz168,şablon 52 sayısı «Unable to retrieve volume stats for backend rbd-ceph: rados.TimedOut: [errno <NU»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon53__deger,log,sablon53,deger,şablon 53 sayısı «Unable to validate token: Request to https://keystone-int.cloud.internal:<NUM>/v»: o anki değer
+l_sablon53__ort24,log,sablon53,ort24,şablon 53 sayısı «Unable to validate token: Request to https://keystone-int.cloud.internal:<NUM>/v»: son 24 saat ortalaması
+l_sablon53__rz168,log,sablon53,rz168,şablon 53 sayısı «Unable to validate token: Request to https://keystone-int.cloud.internal:<NUM>/v»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon54__deger,log,sablon54,deger,şablon 54 sayısı «Failed to bind port <UUID> on host <HOST> for vnic_type normal using segments [{»: o anki değer
+l_sablon54__ort24,log,sablon54,ort24,şablon 54 sayısı «Failed to bind port <UUID> on host <HOST> for vnic_type normal using segments [{»: son 24 saat ortalaması
+l_sablon54__rz168,log,sablon54,rz168,şablon 54 sayısı «Failed to bind port <UUID> on host <HOST> for vnic_type normal using segments [{»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon55__deger,log,sablon55,deger,şablon 55 sayısı «[instance: <UUID>] Failed to start libvirt guest: libvirt.libvirtError: Timed ou»: o anki değer
+l_sablon55__ort24,log,sablon55,ort24,şablon 55 sayısı «[instance: <UUID>] Failed to start libvirt guest: libvirt.libvirtError: Timed ou»: son 24 saat ortalaması
+l_sablon55__rz168,log,sablon55,rz168,şablon 55 sayısı «[instance: <UUID>] Failed to start libvirt guest: libvirt.libvirtError: Timed ou»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon56__deger,log,sablon56,deger,şablon 56 sayısı «Error connecting to ceph cluster.»: o anki değer
+l_sablon56__ort24,log,sablon56,ort24,şablon 56 sayısı «Error connecting to ceph cluster.»: son 24 saat ortalaması
+l_sablon56__rz168,log,sablon56,rz168,şablon 56 sayısı «Error connecting to ceph cluster.»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon57__deger,log,sablon57,deger,şablon 57 sayısı «Unable to delete busy volume <UUID>: rbd.ImageBusy: [errno <NUM>] RBD image is b»: o anki değer
+l_sablon57__ort24,log,sablon57,ort24,şablon 57 sayısı «Unable to delete busy volume <UUID>: rbd.ImageBusy: [errno <NUM>] RBD image is b»: son 24 saat ortalaması
+l_sablon57__rz168,log,sablon57,rz168,şablon 57 sayısı «Unable to delete busy volume <UUID>: rbd.ImageBusy: [errno <NUM>] RBD image is b»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon58__deger,log,sablon58,deger,şablon 58 sayısı «Error while processing VIF ports: RuntimeError: ovs-vsctl: unix:/run/openvswitch»: o anki değer
+l_sablon58__ort24,log,sablon58,ort24,şablon 58 sayısı «Error while processing VIF ports: RuntimeError: ovs-vsctl: unix:/run/openvswitch»: son 24 saat ortalaması
+l_sablon58__rz168,log,sablon58,rz168,şablon 58 sayısı «Error while processing VIF ports: RuntimeError: ovs-vsctl: unix:/run/openvswitch»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon59__deger,log,sablon59,deger,şablon 59 sayısı «[instance: <UUID>] Instance failed to spawn: nova.exception.PortBindingFailed: B»: o anki değer
+l_sablon59__ort24,log,sablon59,ort24,şablon 59 sayısı «[instance: <UUID>] Instance failed to spawn: nova.exception.PortBindingFailed: B»: son 24 saat ortalaması
+l_sablon59__rz168,log,sablon59,rz168,şablon 59 sayısı «[instance: <UUID>] Instance failed to spawn: nova.exception.PortBindingFailed: B»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon60__deger,log,sablon60,deger,şablon 60 sayısı «Error updating resources for node <HOST>.: oslo_messaging.exceptions.MessagingTi»: o anki değer
+l_sablon60__ort24,log,sablon60,ort24,şablon 60 sayısı «Error updating resources for node <HOST>.: oslo_messaging.exceptions.MessagingTi»: son 24 saat ortalaması
+l_sablon60__rz168,log,sablon60,rz168,şablon 60 sayısı «Error updating resources for node <HOST>.: oslo_messaging.exceptions.MessagingTi»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon61__deger,log,sablon61,deger,şablon 61 sayısı «An unexpected error prevented the server from fulfilling your request: timed out»: o anki değer
+l_sablon61__ort24,log,sablon61,ort24,şablon 61 sayısı «An unexpected error prevented the server from fulfilling your request: timed out»: son 24 saat ortalaması
+l_sablon61__rz168,log,sablon61,rz168,şablon 61 sayısı «An unexpected error prevented the server from fulfilling your request: timed out»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon62__deger,log,sablon62,deger,şablon 62 sayısı «Ceph cluster <UUID> is HEALTH_WARN: <NUM> osds down; <*> (<HOST>) is down»: o anki değer
+l_sablon62__ort24,log,sablon62,ort24,şablon 62 sayısı «Ceph cluster <UUID> is HEALTH_WARN: <NUM> osds down; <*> (<HOST>) is down»: son 24 saat ortalaması
+l_sablon62__rz168,log,sablon62,rz168,şablon 62 sayısı «Ceph cluster <UUID> is HEALTH_WARN: <NUM> osds down; <*> (<HOST>) is down»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon63__deger,log,sablon63,deger,şablon 63 sayısı «Ceph cluster <UUID> is HEALTH_WARN: Degraded data redundancy: <NUM>/<NUM> object»: o anki değer
+l_sablon63__ort24,log,sablon63,ort24,şablon 63 sayısı «Ceph cluster <UUID> is HEALTH_WARN: Degraded data redundancy: <NUM>/<NUM> object»: son 24 saat ortalaması
+l_sablon63__rz168,log,sablon63,rz168,şablon 63 sayısı «Ceph cluster <UUID> is HEALTH_WARN: Degraded data redundancy: <NUM>/<NUM> object»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon64__deger,log,sablon64,deger,şablon 64 sayısı «[instance: <UUID>] Failed to snapshot image: rbd.Timeout: [errno <NUM>] RBD oper»: o anki değer
+l_sablon64__ort24,log,sablon64,ort24,şablon 64 sayısı «[instance: <UUID>] Failed to snapshot image: rbd.Timeout: [errno <NUM>] RBD oper»: son 24 saat ortalaması
+l_sablon64__rz168,log,sablon64,rz168,şablon 64 sayısı «[instance: <UUID>] Failed to snapshot image: rbd.Timeout: [errno <NUM>] RBD oper»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon65__deger,log,sablon65,deger,şablon 65 sayısı «Volume <UUID>: create failed: rados.TimedOut: [errno <NUM>] RADOS timed out (err»: o anki değer
+l_sablon65__ort24,log,sablon65,ort24,şablon 65 sayısı «Volume <UUID>: create failed: rados.TimedOut: [errno <NUM>] RADOS timed out (err»: son 24 saat ortalaması
+l_sablon65__rz168,log,sablon65,rz168,şablon 65 sayısı «Volume <UUID>: create failed: rados.TimedOut: [errno <NUM>] RADOS timed out (err»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon66__deger,log,sablon66,deger,şablon 66 sayısı «Unhandled error: rados.TimedOut: [errno <NUM>] RADOS timed out (error connecting»: o anki değer
+l_sablon66__ort24,log,sablon66,ort24,şablon 66 sayısı «Unhandled error: rados.TimedOut: [errno <NUM>] RADOS timed out (error connecting»: son 24 saat ortalaması
+l_sablon66__rz168,log,sablon66,rz168,şablon 66 sayısı «Unhandled error: rados.TimedOut: [errno <NUM>] RADOS timed out (error connecting»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon67__deger,log,sablon67,deger,şablon 67 sayısı «Lost connection to nova-conductor for reporting service status.»: o anki değer
+l_sablon67__ort24,log,sablon67,ort24,şablon 67 sayısı «Lost connection to nova-conductor for reporting service status.»: son 24 saat ortalaması
+l_sablon67__rz168,log,sablon67,rz168,şablon 67 sayısı «Lost connection to nova-conductor for reporting service status.»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon68__deger,log,sablon68,deger,şablon 68 sayısı «OVS is dead. OVSNeutronAgent will keep running and checking OVS status periodica»: o anki değer
+l_sablon68__ort24,log,sablon68,ort24,şablon 68 sayısı «OVS is dead. OVSNeutronAgent will keep running and checking OVS status periodica»: son 24 saat ortalaması
+l_sablon68__rz168,log,sablon68,rz168,şablon 68 sayısı «OVS is dead. OVSNeutronAgent will keep running and checking OVS status periodica»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon69__deger,log,sablon69,deger,şablon 69 sayısı «[instance: <UUID>] Timed out waiting for compute <HOST> to acknowledge build_and»: o anki değer
+l_sablon69__ort24,log,sablon69,ort24,şablon 69 sayısı «[instance: <UUID>] Timed out waiting for compute <HOST> to acknowledge build_and»: son 24 saat ortalaması
+l_sablon69__rz168,log,sablon69,rz168,şablon 69 sayısı «[instance: <UUID>] Timed out waiting for compute <HOST> to acknowledge build_and»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon70__deger,log,sablon70,deger,şablon 70 sayısı «Error updating resources for node <HOST>.: libvirt.libvirtError: Timed out durin»: o anki değer
+l_sablon70__ort24,log,sablon70,ort24,şablon 70 sayısı «Error updating resources for node <HOST>.: libvirt.libvirtError: Timed out durin»: son 24 saat ortalaması
+l_sablon70__rz168,log,sablon70,rz168,şablon 70 sayısı «Error updating resources for node <HOST>.: libvirt.libvirtError: Timed out durin»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon71__deger,log,sablon71,deger,"şablon 71 sayısı «Port <UUID> on network <UUID> not bound, no agent of type Open vSwitch agent reg»: o anki değer"
+l_sablon71__ort24,log,sablon71,ort24,"şablon 71 sayısı «Port <UUID> on network <UUID> not bound, no agent of type Open vSwitch agent reg»: son 24 saat ortalaması"
+l_sablon71__rz168,log,sablon71,rz168,"şablon 71 sayısı «Port <UUID> on network <UUID> not bound, no agent of type Open vSwitch agent reg»: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon72__deger,log,sablon72,deger,şablon 72 sayısı «[<UUID>] AMQP server on <IP> is unreachable: [Errno <NUM>] ECONNREFUSED. Trying »: o anki değer
+l_sablon72__ort24,log,sablon72,ort24,şablon 72 sayısı «[<UUID>] AMQP server on <IP> is unreachable: [Errno <NUM>] ECONNREFUSED. Trying »: son 24 saat ortalaması
+l_sablon72__rz168,log,sablon72,rz168,şablon 72 sayısı «[<UUID>] AMQP server on <IP> is unreachable: [Errno <NUM>] ECONNREFUSED. Trying »: önceki 168 saat medyanına göre robust z-skoru
+l_sablon73__deger,log,sablon73,deger,şablon 73 sayısı «Unexpected error while reporting service status: oslo_messaging.exceptions.Messa»: o anki değer
+l_sablon73__ort24,log,sablon73,ort24,şablon 73 sayısı «Unexpected error while reporting service status: oslo_messaging.exceptions.Messa»: son 24 saat ortalaması
+l_sablon73__rz168,log,sablon73,rz168,şablon 73 sayısı «Unexpected error while reporting service status: oslo_messaging.exceptions.Messa»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon74__deger,log,sablon74,deger,şablon 74 sayısı «[<UUID>] AMQP server on <IP> is unreachable: [Errno <NUM>] Connection reset by p»: o anki değer
+l_sablon74__ort24,log,sablon74,ort24,şablon 74 sayısı «[<UUID>] AMQP server on <IP> is unreachable: [Errno <NUM>] Connection reset by p»: son 24 saat ortalaması
+l_sablon74__rz168,log,sablon74,rz168,şablon 74 sayısı «[<UUID>] AMQP server on <IP> is unreachable: [Errno <NUM>] Connection reset by p»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon75__deger,log,sablon75,deger,şablon 75 sayısı «volume service is down. (host: <HOST>@rbd-ceph)»: o anki değer
+l_sablon75__ort24,log,sablon75,ort24,şablon 75 sayısı «volume service is down. (host: <HOST>@rbd-ceph)»: son 24 saat ortalaması
+l_sablon75__rz168,log,sablon75,rz168,şablon 75 sayısı «volume service is down. (host: <HOST>@rbd-ceph)»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon76__deger,log,sablon76,deger,şablon 76 sayısı «Timed out waiting for nova-conductor. Is it running? Or did this service start b»: o anki değer
+l_sablon76__ort24,log,sablon76,ort24,şablon 76 sayısı «Timed out waiting for nova-conductor. Is it running? Or did this service start b»: son 24 saat ortalaması
+l_sablon76__rz168,log,sablon76,rz168,şablon 76 sayısı «Timed out waiting for nova-conductor. Is it running? Or did this service start b»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon77__deger,log,sablon77,deger,şablon 77 sayısı «Unhandled error: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting f»: o anki değer
+l_sablon77__ort24,log,sablon77,ort24,şablon 77 sayısı «Unhandled error: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting f»: son 24 saat ortalaması
+l_sablon77__rz168,log,sablon77,rz168,şablon 77 sayısı «Unhandled error: oslo_messaging.exceptions.MessagingTimeout: Timed out waiting f»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon78__deger,log,sablon78,deger,"şablon 78 sayısı «Over capacity for MEMORY_MB on resource provider <UUID>. Needed: <NUM>, Used: <N»: o anki değer"
+l_sablon78__ort24,log,sablon78,ort24,"şablon 78 sayısı «Over capacity for MEMORY_MB on resource provider <UUID>. Needed: <NUM>, Used: <N»: son 24 saat ortalaması"
+l_sablon78__rz168,log,sablon78,rz168,"şablon 78 sayısı «Over capacity for MEMORY_MB on resource provider <UUID>. Needed: <NUM>, Used: <N»: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon79__deger,log,sablon79,deger,"şablon 79 sayısı «Free memory on <HOST> is <NUM> MB (<NUM> of <NUM> MB, reserved_host_memory_mb=<N»: o anki değer"
+l_sablon79__ort24,log,sablon79,ort24,"şablon 79 sayısı «Free memory on <HOST> is <NUM> MB (<NUM> of <NUM> MB, reserved_host_memory_mb=<N»: son 24 saat ortalaması"
+l_sablon79__rz168,log,sablon79,rz168,"şablon 79 sayısı «Free memory on <HOST> is <NUM> MB (<NUM> of <NUM> MB, reserved_host_memory_mb=<N»: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon80__deger,log,sablon80,deger,"şablon 80 sayısı «[instance: <UUID>] Guest memory balloon target not reached: target <NUM> KiB, ac»: o anki değer"
+l_sablon80__ort24,log,sablon80,ort24,"şablon 80 sayısı «[instance: <UUID>] Guest memory balloon target not reached: target <NUM> KiB, ac»: son 24 saat ortalaması"
+l_sablon80__rz168,log,sablon80,rz168,"şablon 80 sayısı «[instance: <UUID>] Guest memory balloon target not reached: target <NUM> KiB, ac»: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon81__deger,log,sablon81,deger,"şablon 81 sayısı «Host <HOST> under memory pressure: ksmd sharing <NUM> pages, kswapd active, MemA»: o anki değer"
+l_sablon81__ort24,log,sablon81,ort24,"şablon 81 sayısı «Host <HOST> under memory pressure: ksmd sharing <NUM> pages, kswapd active, MemA»: son 24 saat ortalaması"
+l_sablon81__rz168,log,sablon81,rz168,"şablon 81 sayısı «Host <HOST> under memory pressure: ksmd sharing <NUM> pages, kswapd active, MemA»: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon82__deger,log,sablon82,deger,şablon 82 sayısı «Unhandled error: libvirt.libvirtError: Failed to connect socket to '/var/run/lib»: o anki değer
+l_sablon82__ort24,log,sablon82,ort24,şablon 82 sayısı «Unhandled error: libvirt.libvirtError: Failed to connect socket to '/var/run/lib»: son 24 saat ortalaması
+l_sablon82__rz168,log,sablon82,rz168,şablon 82 sayısı «Unhandled error: libvirt.libvirtError: Failed to connect socket to '/var/run/lib»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon83__deger,log,sablon83,deger,şablon 83 sayısı «Unable to authenticate application credential <HEX>: Application credential has »: o anki değer
+l_sablon83__ort24,log,sablon83,ort24,şablon 83 sayısı «Unable to authenticate application credential <HEX>: Application credential has »: son 24 saat ortalaması
+l_sablon83__rz168,log,sablon83,rz168,şablon 83 sayısı «Unable to authenticate application credential <HEX>: Application credential has »: önceki 168 saat medyanına göre robust z-skoru
+l_sablon84__deger,log,sablon84,deger,şablon 84 sayısı «POST failed.: neutron_lib.exceptions.IpAddressGenerationFailure: No more IP addr»: o anki değer
+l_sablon84__ort24,log,sablon84,ort24,şablon 84 sayısı «POST failed.: neutron_lib.exceptions.IpAddressGenerationFailure: No more IP addr»: son 24 saat ortalaması
+l_sablon84__rz168,log,sablon84,rz168,şablon 84 sayısı «POST failed.: neutron_lib.exceptions.IpAddressGenerationFailure: No more IP addr»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon85__deger,log,sablon85,deger,şablon 85 sayısı «Router <UUID> transition to master failed: keepalived process for router exited »: o anki değer
+l_sablon85__ort24,log,sablon85,ort24,şablon 85 sayısı «Router <UUID> transition to master failed: keepalived process for router exited »: son 24 saat ortalaması
+l_sablon85__rz168,log,sablon85,rz168,şablon 85 sayısı «Router <UUID> transition to master failed: keepalived process for router exited »: önceki 168 saat medyanına göre robust z-skoru
+l_sablon86__deger,log,sablon86,deger,"şablon 86 sayısı «Router <UUID> transitioned to backup, VRRP master lost on <HOST>»: o anki değer"
+l_sablon86__ort24,log,sablon86,ort24,"şablon 86 sayısı «Router <UUID> transitioned to backup, VRRP master lost on <HOST>»: son 24 saat ortalaması"
+l_sablon86__rz168,log,sablon86,rz168,"şablon 86 sayısı «Router <UUID> transitioned to backup, VRRP master lost on <HOST>»: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon87__deger,log,sablon87,deger,şablon 87 sayısı «[instance: <UUID>] Build of instance <UUID> was re-scheduled: Insufficient compu»: o anki değer
+l_sablon87__ort24,log,sablon87,ort24,şablon 87 sayısı «[instance: <UUID>] Build of instance <UUID> was re-scheduled: Insufficient compu»: son 24 saat ortalaması
+l_sablon87__rz168,log,sablon87,rz168,şablon 87 sayısı «[instance: <UUID>] Build of instance <UUID> was re-scheduled: Insufficient compu»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon88__deger,log,sablon88,deger,şablon 88 sayısı «[instance: <UUID>] Setting instance to ERROR state.: nova.exception.NoValidHost:»: o anki değer
+l_sablon88__ort24,log,sablon88,ort24,şablon 88 sayısı «[instance: <UUID>] Setting instance to ERROR state.: nova.exception.NoValidHost:»: son 24 saat ortalaması
+l_sablon88__rz168,log,sablon88,rz168,şablon 88 sayısı «[instance: <UUID>] Setting instance to ERROR state.: nova.exception.NoValidHost:»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon89__deger,log,sablon89,deger,şablon 89 sayısı «Failed to schedule instances: nova.exception_Remote.NoValidHost_Remote: No valid»: o anki değer
+l_sablon89__ort24,log,sablon89,ort24,şablon 89 sayısı «Failed to schedule instances: nova.exception_Remote.NoValidHost_Remote: No valid»: son 24 saat ortalaması
+l_sablon89__rz168,log,sablon89,rz168,şablon 89 sayısı «Failed to schedule instances: nova.exception_Remote.NoValidHost_Remote: No valid»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon90__deger,log,sablon90,deger,şablon 90 sayısı «Project <HEX> is at <NUM> of its ram quota (<NUM>/<NUM> MB)»: o anki değer
+l_sablon90__ort24,log,sablon90,ort24,şablon 90 sayısı «Project <HEX> is at <NUM> of its ram quota (<NUM>/<NUM> MB)»: son 24 saat ortalaması
+l_sablon90__rz168,log,sablon90,rz168,şablon 90 sayısı «Project <HEX> is at <NUM> of its ram quota (<NUM>/<NUM> MB)»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon91__deger,log,sablon91,deger,şablon 91 sayısı «Project <HEX> is at <NUM> of its <*> quota <*>»: o anki değer
+l_sablon91__ort24,log,sablon91,ort24,şablon 91 sayısı «Project <HEX> is at <NUM> of its <*> quota <*>»: son 24 saat ortalaması
+l_sablon91__rz168,log,sablon91,rz168,şablon 91 sayısı «Project <HEX> is at <NUM> of its <*> quota <*>»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon92__deger,log,sablon92,deger,şablon 92 sayısı «Compute service nova-compute on host <HOST> reported down; instances on it are u»: o anki değer
+l_sablon92__ort24,log,sablon92,ort24,şablon 92 sayısı «Compute service nova-compute on host <HOST> reported down; instances on it are u»: son 24 saat ortalaması
+l_sablon92__rz168,log,sablon92,rz168,şablon 92 sayısı «Compute service nova-compute on host <HOST> reported down; instances on it are u»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon93__deger,log,sablon93,deger,şablon 93 sayısı «[instance: <UUID>] Error trying to reschedule: nova.exception.InstanceNotRunning»: o anki değer
+l_sablon93__ort24,log,sablon93,ort24,şablon 93 sayısı «[instance: <UUID>] Error trying to reschedule: nova.exception.InstanceNotRunning»: son 24 saat ortalaması
+l_sablon93__rz168,log,sablon93,rz168,şablon 93 sayısı «[instance: <UUID>] Error trying to reschedule: nova.exception.InstanceNotRunning»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon94__deger,log,sablon94,deger,şablon 94 sayısı «[instance: <UUID>] Failed to evacuate instance from host <HOST>: nova.exception.»: o anki değer
+l_sablon94__ort24,log,sablon94,ort24,şablon 94 sayısı «[instance: <UUID>] Failed to evacuate instance from host <HOST>: nova.exception.»: son 24 saat ortalaması
+l_sablon94__rz168,log,sablon94,rz168,şablon 94 sayısı «[instance: <UUID>] Failed to evacuate instance from host <HOST>: nova.exception.»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon95__deger,log,sablon95,deger,şablon 95 sayısı «Ceph pool 'volumes' is at <NUM> of usable capacity (nearfull_ratio=<NUM>)»: o anki değer
+l_sablon95__ort24,log,sablon95,ort24,şablon 95 sayısı «Ceph pool 'volumes' is at <NUM> of usable capacity (nearfull_ratio=<NUM>)»: son 24 saat ortalaması
+l_sablon95__rz168,log,sablon95,rz168,şablon 95 sayısı «Ceph pool 'volumes' is at <NUM> of usable capacity (nearfull_ratio=<NUM>)»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon96__deger,log,sablon96,deger,şablon 96 sayısı «Bad response code while validating token: <NUM>»: o anki değer
+l_sablon96__ort24,log,sablon96,ort24,şablon 96 sayısı «Bad response code while validating token: <NUM>»: son 24 saat ortalaması
+l_sablon96__rz168,log,sablon96,rz168,şablon 96 sayısı «Bad response code while validating token: <NUM>»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon97__deger,log,sablon97,deger,şablon 97 sayısı «Marking memcached server <IP> dead for <NUM> seconds»: o anki değer
+l_sablon97__ort24,log,sablon97,ort24,şablon 97 sayısı «Marking memcached server <IP> dead for <NUM> seconds»: son 24 saat ortalaması
+l_sablon97__rz168,log,sablon97,rz168,şablon 97 sayısı «Marking memcached server <IP> dead for <NUM> seconds»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon98__deger,log,sablon98,deger,"şablon 98 sayısı «Quota exceeded for <*> Requested <NUM>, but already used <NUM> of <NUM> <*>»: o anki değer"
+l_sablon98__ort24,log,sablon98,ort24,"şablon 98 sayısı «Quota exceeded for <*> Requested <NUM>, but already used <NUM> of <NUM> <*>»: son 24 saat ortalaması"
+l_sablon98__rz168,log,sablon98,rz168,"şablon 98 sayısı «Quota exceeded for <*> Requested <NUM>, but already used <NUM> of <NUM> <*>»: önceki 168 saat medyanına göre robust z-skoru"
+l_sablon99__deger,log,sablon99,deger,şablon 99 sayısı «Unhandled error: oslo_db.exception.DBError: (pymysql.err.ProgrammingError) (<NUM»: o anki değer
+l_sablon99__ort24,log,sablon99,ort24,şablon 99 sayısı «Unhandled error: oslo_db.exception.DBError: (pymysql.err.ProgrammingError) (<NUM»: son 24 saat ortalaması
+l_sablon99__rz168,log,sablon99,rz168,şablon 99 sayısı «Unhandled error: oslo_db.exception.DBError: (pymysql.err.ProgrammingError) (<NUM»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon100__deger,log,sablon100,deger,şablon 100 sayısı «DB exceeded retry limit.: oslo_db.exception.DBConnectionError: (pymysql.err.Oper»: o anki değer
+l_sablon100__ort24,log,sablon100,ort24,şablon 100 sayısı «DB exceeded retry limit.: oslo_db.exception.DBConnectionError: (pymysql.err.Oper»: son 24 saat ortalaması
+l_sablon100__rz168,log,sablon100,rz168,şablon 100 sayısı «DB exceeded retry limit.: oslo_db.exception.DBConnectionError: (pymysql.err.Oper»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon101__deger,log,sablon101,deger,şablon 101 sayısı «Unhandled error: oslo_db.exception.DBError: (pymysql.err.OperationalError) (<NUM»: o anki değer
+l_sablon101__ort24,log,sablon101,ort24,şablon 101 sayısı «Unhandled error: oslo_db.exception.DBError: (pymysql.err.OperationalError) (<NUM»: son 24 saat ortalaması
+l_sablon101__rz168,log,sablon101,rz168,şablon 101 sayısı «Unhandled error: oslo_db.exception.DBError: (pymysql.err.OperationalError) (<NUM»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon102__deger,log,sablon102,deger,şablon 102 sayısı «Error from libvirt while getting domain info for <*> [Error Code <NUM>] internal»: o anki değer
+l_sablon102__ort24,log,sablon102,ort24,şablon 102 sayısı «Error from libvirt while getting domain info for <*> [Error Code <NUM>] internal»: son 24 saat ortalaması
+l_sablon102__rz168,log,sablon102,rz168,şablon 102 sayısı «Error from libvirt while getting domain info for <*> [Error Code <NUM>] internal»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon103__deger,log,sablon103,deger,şablon 103 sayısı «Error updating resources for node <HOST>.: libvirt.libvirtError: Cannot recv dat»: o anki değer
+l_sablon103__ort24,log,sablon103,ort24,şablon 103 sayısı «Error updating resources for node <HOST>.: libvirt.libvirtError: Cannot recv dat»: son 24 saat ortalaması
+l_sablon103__rz168,log,sablon103,rz168,şablon 103 sayısı «Error updating resources for node <HOST>.: libvirt.libvirtError: Cannot recv dat»: önceki 168 saat medyanına göre robust z-skoru
+l_sablon_nadir__deger,log,sablon_nadir,deger,nadir şablonların (eğitimde < 5 gün görülen) toplam sayısı: o anki değer
+l_sablon_nadir__fark1,log,sablon_nadir,fark1,nadir şablonların (eğitimde < 5 gün görülen) toplam sayısı: bir önceki adıma göre değişim
+l_sablon_nadir__ort6,log,sablon_nadir,ort6,nadir şablonların (eğitimde < 5 gün görülen) toplam sayısı: son 6 saat ortalaması
+l_sablon_nadir__ort24,log,sablon_nadir,ort24,nadir şablonların (eğitimde < 5 gün görülen) toplam sayısı: son 24 saat ortalaması
+l_sablon_nadir__std24,log,sablon_nadir,std24,nadir şablonların (eğitimde < 5 gün görülen) toplam sayısı: son 24 saat standart sapması
+l_sablon_nadir__rz168,log,sablon_nadir,rz168,nadir şablonların (eğitimde < 5 gün görülen) toplam sayısı: önceki 168 saat medyanına göre robust z-skoru
+l_sablon_nadir__oran,log,sablon_nadir,oran,nadir şablonların (eğitimde < 5 gün görülen) toplam sayısı: toplam log satırı içindeki payı
+l_servis_cinder__deger,log,servis_cinder,deger,servis cinder log satırı sayısı: o anki değer
+l_servis_cinder__fark1,log,servis_cinder,fark1,servis cinder log satırı sayısı: bir önceki adıma göre değişim
+l_servis_cinder__ort6,log,servis_cinder,ort6,servis cinder log satırı sayısı: son 6 saat ortalaması
+l_servis_cinder__ort24,log,servis_cinder,ort24,servis cinder log satırı sayısı: son 24 saat ortalaması
+l_servis_cinder__std24,log,servis_cinder,std24,servis cinder log satırı sayısı: son 24 saat standart sapması
+l_servis_cinder__rz168,log,servis_cinder,rz168,servis cinder log satırı sayısı: önceki 168 saat medyanına göre robust z-skoru
+l_servis_cinder__oran,log,servis_cinder,oran,servis cinder log satırı sayısı: toplam log satırı içindeki payı
+l_servis_keystone__deger,log,servis_keystone,deger,servis keystone log satırı sayısı: o anki değer
+l_servis_keystone__fark1,log,servis_keystone,fark1,servis keystone log satırı sayısı: bir önceki adıma göre değişim
+l_servis_keystone__ort6,log,servis_keystone,ort6,servis keystone log satırı sayısı: son 6 saat ortalaması
+l_servis_keystone__ort24,log,servis_keystone,ort24,servis keystone log satırı sayısı: son 24 saat ortalaması
+l_servis_keystone__std24,log,servis_keystone,std24,servis keystone log satırı sayısı: son 24 saat standart sapması
+l_servis_keystone__rz168,log,servis_keystone,rz168,servis keystone log satırı sayısı: önceki 168 saat medyanına göre robust z-skoru
+l_servis_keystone__oran,log,servis_keystone,oran,servis keystone log satırı sayısı: toplam log satırı içindeki payı
+l_servis_neutron__deger,log,servis_neutron,deger,servis neutron log satırı sayısı: o anki değer
+l_servis_neutron__fark1,log,servis_neutron,fark1,servis neutron log satırı sayısı: bir önceki adıma göre değişim
+l_servis_neutron__ort6,log,servis_neutron,ort6,servis neutron log satırı sayısı: son 6 saat ortalaması
+l_servis_neutron__ort24,log,servis_neutron,ort24,servis neutron log satırı sayısı: son 24 saat ortalaması
+l_servis_neutron__std24,log,servis_neutron,std24,servis neutron log satırı sayısı: son 24 saat standart sapması
+l_servis_neutron__rz168,log,servis_neutron,rz168,servis neutron log satırı sayısı: önceki 168 saat medyanına göre robust z-skoru
+l_servis_neutron__oran,log,servis_neutron,oran,servis neutron log satırı sayısı: toplam log satırı içindeki payı
+l_servis_nova_api__deger,log,servis_nova_api,deger,servis nova api log satırı sayısı: o anki değer
+l_servis_nova_api__fark1,log,servis_nova_api,fark1,servis nova api log satırı sayısı: bir önceki adıma göre değişim
+l_servis_nova_api__ort6,log,servis_nova_api,ort6,servis nova api log satırı sayısı: son 6 saat ortalaması
+l_servis_nova_api__ort24,log,servis_nova_api,ort24,servis nova api log satırı sayısı: son 24 saat ortalaması
+l_servis_nova_api__std24,log,servis_nova_api,std24,servis nova api log satırı sayısı: son 24 saat standart sapması
+l_servis_nova_api__rz168,log,servis_nova_api,rz168,servis nova api log satırı sayısı: önceki 168 saat medyanına göre robust z-skoru
+l_servis_nova_api__oran,log,servis_nova_api,oran,servis nova api log satırı sayısı: toplam log satırı içindeki payı
+l_servis_nova_compute__deger,log,servis_nova_compute,deger,servis nova compute log satırı sayısı: o anki değer
+l_servis_nova_compute__fark1,log,servis_nova_compute,fark1,servis nova compute log satırı sayısı: bir önceki adıma göre değişim
+l_servis_nova_compute__ort6,log,servis_nova_compute,ort6,servis nova compute log satırı sayısı: son 6 saat ortalaması
+l_servis_nova_compute__ort24,log,servis_nova_compute,ort24,servis nova compute log satırı sayısı: son 24 saat ortalaması
+l_servis_nova_compute__std24,log,servis_nova_compute,std24,servis nova compute log satırı sayısı: son 24 saat standart sapması
+l_servis_nova_compute__rz168,log,servis_nova_compute,rz168,servis nova compute log satırı sayısı: önceki 168 saat medyanına göre robust z-skoru
+l_servis_nova_compute__oran,log,servis_nova_compute,oran,servis nova compute log satırı sayısı: toplam log satırı içindeki payı
+l_servis_nova_scheduler__deger,log,servis_nova_scheduler,deger,servis nova scheduler log satırı sayısı: o anki değer
+l_servis_nova_scheduler__fark1,log,servis_nova_scheduler,fark1,servis nova scheduler log satırı sayısı: bir önceki adıma göre değişim
+l_servis_nova_scheduler__ort6,log,servis_nova_scheduler,ort6,servis nova scheduler log satırı sayısı: son 6 saat ortalaması
+l_servis_nova_scheduler__ort24,log,servis_nova_scheduler,ort24,servis nova scheduler log satırı sayısı: son 24 saat ortalaması
+l_servis_nova_scheduler__std24,log,servis_nova_scheduler,std24,servis nova scheduler log satırı sayısı: son 24 saat standart sapması
+l_servis_nova_scheduler__rz168,log,servis_nova_scheduler,rz168,servis nova scheduler log satırı sayısı: önceki 168 saat medyanına göre robust z-skoru
+l_servis_nova_scheduler__oran,log,servis_nova_scheduler,oran,servis nova scheduler log satırı sayısı: toplam log satırı içindeki payı
+l_seviye_critical__deger,log,seviye_critical,deger,seviye critical log satırı sayısı: o anki değer
+l_seviye_critical__fark1,log,seviye_critical,fark1,seviye critical log satırı sayısı: bir önceki adıma göre değişim
+l_seviye_critical__ort6,log,seviye_critical,ort6,seviye critical log satırı sayısı: son 6 saat ortalaması
+l_seviye_critical__ort24,log,seviye_critical,ort24,seviye critical log satırı sayısı: son 24 saat ortalaması
+l_seviye_critical__std24,log,seviye_critical,std24,seviye critical log satırı sayısı: son 24 saat standart sapması
+l_seviye_critical__rz168,log,seviye_critical,rz168,seviye critical log satırı sayısı: önceki 168 saat medyanına göre robust z-skoru
+l_seviye_critical__oran,log,seviye_critical,oran,seviye critical log satırı sayısı: toplam log satırı içindeki payı
+l_seviye_error__deger,log,seviye_error,deger,seviye error log satırı sayısı: o anki değer
+l_seviye_error__fark1,log,seviye_error,fark1,seviye error log satırı sayısı: bir önceki adıma göre değişim
+l_seviye_error__ort6,log,seviye_error,ort6,seviye error log satırı sayısı: son 6 saat ortalaması
+l_seviye_error__ort24,log,seviye_error,ort24,seviye error log satırı sayısı: son 24 saat ortalaması
+l_seviye_error__std24,log,seviye_error,std24,seviye error log satırı sayısı: son 24 saat standart sapması
+l_seviye_error__rz168,log,seviye_error,rz168,seviye error log satırı sayısı: önceki 168 saat medyanına göre robust z-skoru
+l_seviye_error__oran,log,seviye_error,oran,seviye error log satırı sayısı: toplam log satırı içindeki payı
+l_seviye_warning__deger,log,seviye_warning,deger,seviye warning log satırı sayısı: o anki değer
+l_seviye_warning__fark1,log,seviye_warning,fark1,seviye warning log satırı sayısı: bir önceki adıma göre değişim
+l_seviye_warning__ort6,log,seviye_warning,ort6,seviye warning log satırı sayısı: son 6 saat ortalaması
+l_seviye_warning__ort24,log,seviye_warning,ort24,seviye warning log satırı sayısı: son 24 saat ortalaması
+l_seviye_warning__std24,log,seviye_warning,std24,seviye warning log satırı sayısı: son 24 saat standart sapması
+l_seviye_warning__rz168,log,seviye_warning,rz168,seviye warning log satırı sayısı: önceki 168 saat medyanına göre robust z-skoru
+l_seviye_warning__oran,log,seviye_warning,oran,seviye warning log satırı sayısı: toplam log satırı içindeki payı
+l_host_api__deger,log,host_api,deger,host api log satırı sayısı: o anki değer
+l_host_api__fark1,log,host_api,fark1,host api log satırı sayısı: bir önceki adıma göre değişim
+l_host_api__ort6,log,host_api,ort6,host api log satırı sayısı: son 6 saat ortalaması
+l_host_api__ort24,log,host_api,ort24,host api log satırı sayısı: son 24 saat ortalaması
+l_host_api__std24,log,host_api,std24,host api log satırı sayısı: son 24 saat standart sapması
+l_host_api__rz168,log,host_api,rz168,host api log satırı sayısı: önceki 168 saat medyanına göre robust z-skoru
+l_host_api__oran,log,host_api,oran,host api log satırı sayısı: toplam log satırı içindeki payı
+l_host_cmp_a__deger,log,host_cmp_a,deger,host cmp a log satırı sayısı: o anki değer
+l_host_cmp_a__fark1,log,host_cmp_a,fark1,host cmp a log satırı sayısı: bir önceki adıma göre değişim
+l_host_cmp_a__ort6,log,host_cmp_a,ort6,host cmp a log satırı sayısı: son 6 saat ortalaması
+l_host_cmp_a__ort24,log,host_cmp_a,ort24,host cmp a log satırı sayısı: son 24 saat ortalaması
+l_host_cmp_a__std24,log,host_cmp_a,std24,host cmp a log satırı sayısı: son 24 saat standart sapması
+l_host_cmp_a__rz168,log,host_cmp_a,rz168,host cmp a log satırı sayısı: önceki 168 saat medyanına göre robust z-skoru
+l_host_cmp_a__oran,log,host_cmp_a,oran,host cmp a log satırı sayısı: toplam log satırı içindeki payı
+l_host_cmp_b__deger,log,host_cmp_b,deger,host cmp b log satırı sayısı: o anki değer
+l_host_cmp_b__fark1,log,host_cmp_b,fark1,host cmp b log satırı sayısı: bir önceki adıma göre değişim
+l_host_cmp_b__ort6,log,host_cmp_b,ort6,host cmp b log satırı sayısı: son 6 saat ortalaması
+l_host_cmp_b__ort24,log,host_cmp_b,ort24,host cmp b log satırı sayısı: son 24 saat ortalaması
+l_host_cmp_b__std24,log,host_cmp_b,std24,host cmp b log satırı sayısı: son 24 saat standart sapması
+l_host_cmp_b__rz168,log,host_cmp_b,rz168,host cmp b log satırı sayısı: önceki 168 saat medyanına göre robust z-skoru
+l_host_cmp_b__oran,log,host_cmp_b,oran,host cmp b log satırı sayısı: toplam log satırı içindeki payı
+l_host_cmp_c__deger,log,host_cmp_c,deger,host cmp c log satırı sayısı: o anki değer
+l_host_cmp_c__fark1,log,host_cmp_c,fark1,host cmp c log satırı sayısı: bir önceki adıma göre değişim
+l_host_cmp_c__ort6,log,host_cmp_c,ort6,host cmp c log satırı sayısı: son 6 saat ortalaması
+l_host_cmp_c__ort24,log,host_cmp_c,ort24,host cmp c log satırı sayısı: son 24 saat ortalaması
+l_host_cmp_c__std24,log,host_cmp_c,std24,host cmp c log satırı sayısı: son 24 saat standart sapması
+l_host_cmp_c__rz168,log,host_cmp_c,rz168,host cmp c log satırı sayısı: önceki 168 saat medyanına göre robust z-skoru
+l_host_cmp_c__oran,log,host_cmp_c,oran,host cmp c log satırı sayısı: toplam log satırı içindeki payı
+l_host_ctl__deger,log,host_ctl,deger,host ctl log satırı sayısı: o anki değer
+l_host_ctl__fark1,log,host_ctl,fark1,host ctl log satırı sayısı: bir önceki adıma göre değişim
+l_host_ctl__ort6,log,host_ctl,ort6,host ctl log satırı sayısı: son 6 saat ortalaması
+l_host_ctl__ort24,log,host_ctl,ort24,host ctl log satırı sayısı: son 24 saat ortalaması
+l_host_ctl__std24,log,host_ctl,std24,host ctl log satırı sayısı: son 24 saat standart sapması
+l_host_ctl__rz168,log,host_ctl,rz168,host ctl log satırı sayısı: önceki 168 saat medyanına göre robust z-skoru
+l_host_ctl__oran,log,host_ctl,oran,host ctl log satırı sayısı: toplam log satırı içindeki payı
+l_host_net__deger,log,host_net,deger,host net log satırı sayısı: o anki değer
+l_host_net__fark1,log,host_net,fark1,host net log satırı sayısı: bir önceki adıma göre değişim
+l_host_net__ort6,log,host_net,ort6,host net log satırı sayısı: son 6 saat ortalaması
+l_host_net__ort24,log,host_net,ort24,host net log satırı sayısı: son 24 saat ortalaması
+l_host_net__std24,log,host_net,std24,host net log satırı sayısı: son 24 saat standart sapması
+l_host_net__rz168,log,host_net,rz168,host net log satırı sayısı: önceki 168 saat medyanına göre robust z-skoru
+l_host_net__oran,log,host_net,oran,host net log satırı sayısı: toplam log satırı içindeki payı
+l_toplam__deger,log,toplam,deger,toplam WARNING/ERROR/CRITICAL log satırı: o anki değer
+l_toplam__fark1,log,toplam,fark1,toplam WARNING/ERROR/CRITICAL log satırı: bir önceki adıma göre değişim
+l_toplam__ort6,log,toplam,ort6,toplam WARNING/ERROR/CRITICAL log satırı: son 6 saat ortalaması
+l_toplam__ort24,log,toplam,ort24,toplam WARNING/ERROR/CRITICAL log satırı: son 24 saat ortalaması
+l_toplam__std24,log,toplam,std24,toplam WARNING/ERROR/CRITICAL log satırı: son 24 saat standart sapması
+l_toplam__rz168,log,toplam,rz168,toplam WARNING/ERROR/CRITICAL log satırı: önceki 168 saat medyanına göre robust z-skoru

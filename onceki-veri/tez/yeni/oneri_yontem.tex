@@ -1,0 +1,78 @@
+% =====================================================================
+% MALZEME VE YÖNTEM — LLM destekli öneri katmanı (Aşama 5, S4)
+% Sayılar uretilen/asama5.tex makrolarından gelir (python -m cloudmon.rapor_asama5).
+% =====================================================================
+
+\section{Büyük Dil Modeli Destekli Öneri Katmanı}
+\label{sec:oneri-yontem}
+
+Tezin üçüncü bileşeni, önceki iki bileşenin çıktılarını operatörün uygulayabileceği önerilere dönüştürmektedir.
+Bu bölümde büyük dil modeline (LLM) verilen girdi, öneri biçimi, karşılaştırma için kurulan kural motoru, senaryolar ve S4 sorusunun ölçütleri anlatılmaktadır.
+
+\subsection{Girdi ve Öneri Biçimi}
+\label{sec:oneri-girdi}
+
+Girdi, bir karar anındaki durumu özetleyen yapılandırılmış bir JSON belgesidir.
+Belgede her kaynağın doluluğu, eşiği, tahmini eşiğe kalan süresi, yüzde 80'lik tahmin aralığı ve aynı yöntemin o güne kadarki başarısı; tahmini en çok etkileyen özellikler; son \OneriPencere{} saatteki log anomalileri ve 24 saatlik arıza olasılığı bulunmaktadır.
+Ham log satırları modele gönderilmemektedir.
+Eşiğe kalan süre, karar anından önceki son tamamlanmış günün verisiyle hesaplanmıştır.
+Arıza olasılığı, \autoref{sec:b-ariza}'teki olumsuz sonuç nedeniyle modelin ölçülmüş güvenilirliğiyle birlikte verilmiştir.
+
+Dil modelinden her öneri için öncelik, tür, bileşen, başlık, gerekçe, kanıt alanları ve en çok üç aksiyon istenmiştir.
+Tür ve bileşen kapalı birer sözlükten seçilmekte, çıktı biçimi bir JSON şemasıyla zorunlu kılınmaktadır.
+Kanıt alanları, gerekçenin dayandığı girdi alanının yolunu ve değerini içerir.
+İstemde yalnızca girdideki sayı, tarih ve bileşenlerin kullanılması, yeni sayı hesaplanmaması ve gerek yoksa öneri yazılmaması istenmiştir.
+
+Deneyde Anthropic firmasının \OneriModel{} modeli kullanılmıştır.
+İstem, doğrulama döneminden seçilen ve değerlendirmeye girmeyen bir senaryoda bir kez denenmiş, girdiye haftanın günleri eklendikten sonra dondurulmuştur.
+
+\subsection{Kural Motoru}
+\label{sec:oneri-kural}
+
+Karşılaştırma için aynı girdiyi kullanan kural tabanlı bir motor geliştirilmiştir.
+Kurallardaki eşikler önceki aşamalarda belirlenen değerlerdir.
+Eşik aşılmışsa ya da eşiğe en çok 30 gün kaldığı tahmin ediliyorsa kapasite genişletme önerilir.
+Eşiğin 31--90 gün içinde aşılacağı tahmin ediliyorsa, tahmin aralığının alt sınırı 30 günün altındaysa ya da doluluk eşiğe 5 yüzde puandan yakınsa izleme önerilir.
+Anomali eşiğini aşan her servis ve sunucu grubu için inceleme, en az iki servis birlikte aşmışsa olay yönetimi önerilir.
+Arıza olasılığı uyarı eşiğini geçtiğinde platformun izlenmesi önerilir.
+
+\subsection{Senaryolar}
+\label{sec:oneri-senaryo}
+
+Değerlendirme, test döneminden seçilen \OneriSenaryo{} karar anında yapılmıştır.
+Üç senaryo sakin, üçü bir kaynağın eşiğine yakın, üçü bir arızadan hemen önceki, ikisi arıza sırasındaki bir saattir; sonuncusu verinin son saatidir.
+Sakin ve eşiğe yakın saatler, 72 saat çevresinde hiçbir olay ya da bakım bulunmayan ve anomali içermeyen saatlerden rastgele seçilmiştir.
+Arıza öncesi senaryolar, olayın başladığı saatten önceki son saatin sonunda kurulmuştur.
+Arıza sırasındaki senaryolar, \autoref{sec:b-ariza-tespit}'te görüldüğü gibi log bilgisinin asıl olay başladıktan sonra oluşması nedeniyle eklenmiştir.
+Senaryo türü ve olay kaydı modele verilmemiştir.
+Her senaryo \OneriTekrar{} kez çalıştırılmış, böylece \OneriYanit{} yanıt elde edilmiştir.
+
+\subsection{Değerlendirme Ölçütleri}
+\label{sec:oneri-olcut}
+
+S4 sorusu için deneylerden önce üç koşul belirlenmiştir.
+Birinci koşul (H1a) olgu tutarlılığıdır.
+Başlık, gerekçe ve aksiyonlardaki her sayı, tarih, saat ve bileşen adı otomatik olarak çıkarılmış ve girdide aranmıştır.
+Yuvarlanmış değerler kabul edilmiş, girdideki değerlerden hesaplanmış yeni sayılar ise uydurma sayılmıştır.
+Uydurma oranı, girdide karşılığı bulunmayan iddiaların bütün iddialara oranıdır.
+Kanıt alanlarında ise belirtilen yolun girdide bulunması ve yazılan değerin o yoldaki değere eşit olması aranmıştır.
+Her iki oranın da en çok yüzde 5 olması gerekmektedir.
+Denetleyicinin kendisi, doğru bulunan sayılar rastgele yüzde 5--50 oranında değiştirildiğinde bunları ne ölçüde yakaladığıyla sınanmıştır.
+
+İkinci koşul (H1b) kararlılıktır.
+$A_i$ ve $A_j$ aynı senaryonun iki tekrarındaki öneri kümelerini gösterdiğinde Jaccard benzerliği,
+\begin{equation}
+    J(A_i, A_j) = \frac{|A_i \cap A_j|}{|A_i \cup A_j|}
+    \label{eq:jaccard}
+\end{equation}
+biçiminde hesaplanmış ve bütün tekrar çiftlerinin ortalamasının en az 0,8 olması istenmiştir.
+Aynı öneri farklı sözcüklerle yazılabileceğinden kümelerin ögeleri serbest başlıklar değil, tür ve bileşen çiftleridir; başlıklardaki sözcüklerin benzerliği ayrıca raporlanmıştır.
+
+Üçüncü koşul (H1c) yararlılıktır.
+Dil modelinin kural motorundaki önerileri kapsama oranının en az 0,8 olması ve senaryo başına ortalama en az bir, kural motorunda bulunmayan ve olgu tutarlılığı tam olan ek öneri üretmesi gerekmektedir.
+Üç koşul da sağlanırsa yanıt evet, yalnızca birinci koşul sağlanırsa ya da birinciyle birlikte diğerlerinden biri sağlanırsa kısmen, birinci koşul sağlanmazsa hayırdır.
+
+Deney öncesi planda sıcaklık parametresinin sıfır olması öngörülmüştü.
+Kullanılan arayüz artık bu parametreyi kabul etmediğinden tekrarlar modelin varsayılan örneklemesiyle yapılmış, kararlılık koşulunun sınırı değiştirilmemiştir.
+Tür ve bileşen sözlüğü, senaryolar ve kural motoru, dil modelinin hiçbir yanıtı görülmeden belirlenmiştir.
+Güven aralıkları, senaryolar üzerinde 2000 yinelemeli bootstrap ile hesaplanmıştır.

@@ -16,6 +16,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from cloudmon import config as C  # noqa: E402
+from cloudmon.sekil import duzenle  # noqa: E402
 from cloudmon.rapor_asama2 import FIG_THESIS  # noqa: E402
 from cloudmon.rapor_asama3 import f1, f2, pval, yuzde  # noqa: E402
 from cloudmon.tex import esc, macros, num  # noqa: E402
@@ -122,7 +123,7 @@ def main() -> None:
 
 
 def kaydet(fig, ad: str) -> None:
-    fig.savefig(C.FIGURES / ad, dpi=200, bbox_inches="tight")
+    duzenle(fig).savefig(C.FIGURES / ad, dpi=200, bbox_inches="tight")
     plt.close(fig)
     shutil.copy(C.FIGURES / ad, FIG_THESIS / ad)
 

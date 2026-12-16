@@ -1,0 +1,18 @@
+% OTOMATİK ÜRETİLDİ (python -m cloudmon.rapor_asama3) — elle düzenlemeyin.
+\multirow{5}{*}{vCPU} & Ridge (yalnız metrik) & 43,0 & \%97 & \%1 & \%86 & 0,40 & 0,61 \\
+ & Lasso (yalnız metrik) & 43,8 & \%97 & \%3 & \%89 & 0,39 & 0,67 \\
+ & LightGBM (yalnız metrik) & 40,5 & \%78 & \%33 & \%37 & 0,69 & 2,88 \\
+ & XGBoost (yalnız metrik) & 32,3 & \%68 & \%42 & \%53 & 0,74 & 2,44 \\
+ & CatBoost (yalnız metrik) & 34,0 & \%67 & \%37 & \%48 & 0,69 & 2,64 \\
+\hline
+\multirow{5}{*}{Bellek} & Ridge (yalnız metrik) & 33,0 & \%96 & \%30 & \%89 & 0,64 & 1,14 \\
+ & Lasso (yalnız metrik) & 31,3 & \%91 & \%30 & \%100 & 0,58 & 1,04 \\
+ & LightGBM (yalnız metrik) & 32,2 & \%96 & \%19 & \%100 & 0,62 & 1,04 \\
+ & XGBoost (yalnız metrik) & 30,4 & \%97 & \%32 & \%100 & 0,56 & 1,04 \\
+ & CatBoost (yalnız metrik) & 21,5 & \%71 & \%49 & \%67 & 0,62 & 1,39 \\
+\hline
+\multirow{5}{*}{Disk} & Ridge (metrik + log) & 21,0 & \%97 & \%0 & \%100 & 0,43 & 0,42 \\
+ & Lasso (metrik + log) & 22,0 & \%99 & \%0 & \%100 & 0,37 & 0,38 \\
+ & LightGBM (metrik + log) & 16,3 & \%67 & \%14 & \%86 & 0,62 & 0,71 \\
+ & XGBoost (metrik + log) & 16,4 & \%69 & \%12 & \%100 & 0,58 & 0,68 \\
+ & CatBoost (metrik + log) & 16,1 & \%79 & \%0 & \%100 & 0,41 & 0,48 \\

@@ -1,0 +1,170 @@
+% =====================================================================
+% BULGULAR VE TARTIŞMA — Log anomalisi ve arıza öngörüsü (Aşama 4, S3)
+% =====================================================================
+
+\section{Arıza Öngörüsünün Sonuçları}
+\label{sec:b-ariza}
+
+Bu bölümde, \autoref{sec:ariza-yontem}'da anlatılan arıza öngörüsünün doğrulama ve test sonuçları verilmekte, S3 sorusu yanıtlanmakta ve olumsuz sonucun nedeni incelenmektedir.
+
+\subsection{Model ve Özellik Sayısı}
+\label{sec:b-ariza-modelk}
+
+24 saatlik ufukta model ve özellik sayısına göre en iyi doğrulama PR-AUC değerleri \autoref{tab:ariza-modelk}'de verilmektedir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{24 saatlik arıza öngörüsünde model ve özellik sayısına göre doğrulama PR-AUC değerleri (her hücre dört seçim yönteminin en iyisidir)}
+    \label{tab:ariza-modelk}
+    \begin{tabular}{llrrrr}
+        \hline
+        Havuz & Model & 25 & 50 & 100 & Tümü \\
+        \hline
+        \tabloinput{uretilen/tablo_asama4_modelk.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+Log havuzunda en yüksek değer \ArizaDogrPr{} ile, \ArizaYontem{} yöntemiyle seçilen \ArizaK{} özellik kullanan \ArizaModelAd{} modelinde elde edilmiştir.
+Bu havuzda bütün özelliklerin kullanılması lojistik regresyonun sonucunu belirgin biçimde kötüleştirmiştir.
+Seçilen modelin doğrulama değeri, pozitif saatlerin oranı olan \ArizaDogrOran{}'nin yaklaşık iki katıdır.
+Ancak aynı modelin eğitim içi çapraz doğrulamadaki ortalama PR-AUC değeri yalnızca \ArizaCv{}'dir.
+Aradaki büyük fark, doğrulamadaki başarının 192 deney arasından seçilmiş olmaktan kaynaklanabileceğine işaret etmektedir ve test sonucuyla birlikte değerlendirilmelidir.
+
+\subsection{Doğrulama ve Test Sonuçları}
+\label{sec:b-ariza-sonuc}
+
+24 saatlik ufkun sonuçları \autoref{tab:ariza-sonuc}'de verilmektedir.
+Doğrulamada kaydırma testini geçen bir eşiği bulunmayan yöntemler uyarı üretememiş, bu yöntemlerin yalnızca PR-AUC değerleri raporlanmıştır.
+
+\begin{table}[htbp]
+    \centering
+    \caption{24 saatlik arıza öngörüsünün sonuçları (Saat ve Olay: saatlik ve olay düzeyinde PR-AUC; Y. alarm: günlük yanlış alarm; Öncül: medyan öncül süre, saat; Süre: uyarı altında geçen sürenin payı; $p$: kaydırma testi)}
+    \label{tab:ariza-sonuc}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{llrrrrrrrr}
+        \hline
+        Dönem & Yöntem & Saat & Olay & Yakalanan & Kesinlik & Y. alarm & Öncül & Süre & $p$ \\
+        \hline
+        \tabloinput{uretilen/tablo_asama4_sonuc.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+Doğrulamada model, zamanın yalnızca \ArizaDogrSure{}'unda uyarı vererek \ArizaDogrOlay{} olayın \ArizaDogrYakalanan{}'ini önceden yakalamıştır ($p = \ArizaDogrP{}$).
+Bu sonuç teste taşınmamıştır.
+Test döneminde \ArizaTestOlay{} olaydan yalnızca \ArizaTestYakalanan{}'si önceden yakalanmıştır; aynı sayıda ve uzunluktaki uyarılar rastgele zamanlara yerleştirildiğinde beklenen duyarlılık da \ArizaTestRast{}'dir ($p = \ArizaTestP{}$).
+Saatlik PR-AUC değeri \ArizaTestPr{}, pozitif saatlerin oranı ise \ArizaTestOran{}'dir; yani model rastgele bir sıralamadan daha iyi değildir.
+Uyarı eşiği ve test olayları \autoref{fig:ariza-test}'de görülmektedir.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{asama4_test_zaman.png}
+    \caption{Test döneminde modelin 24 saatlik arıza olasılığı, uyarı eşiği ve gerçekleşen olaylar (olayların sürdüğü saatler değerlendirmeye alınmadığından boştur)}
+    \label{fig:ariza-test}
+\end{figure}
+
+İlk yazılan eşik kuralının sonucu, ölçütlerin neden sıkılaştırıldığını göstermektedir.
+Bu kuralla seçilen eşikte model test süresinin \ArizaIlkTestSure{}'unda uyarı vermekte, duyarlılığı \ArizaIlkTestDuy{} ve günlük yanlış alarmı \ArizaIlkTestYanlis{} olmaktadır.
+Duyarlılık ve yanlış alarm koşulları kâğıt üzerinde sağlanmakta, ancak kaydırma testi ($p = \ArizaIlkTestP{}$) bu uyarıların hiçbir bilgi taşımadığını göstermektedir.
+
+6 ve 72 saatlik ufukların test sonuçları \autoref{tab:ariza-ikincil}'de verilmektedir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{6 ve 72 saatlik arıza öngörüsünün test sonuçları (sütunlar \autoref{tab:ariza-sonuc} ile aynıdır)}
+    \label{tab:ariza-ikincil}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{llrrrrrrrr}
+        \hline
+        Ufuk & Yöntem & Saat & Olay & Yakalanan & Kesinlik & Y. alarm & Öncül & Süre & $p$ \\
+        \hline
+        \tabloinput{uretilen/tablo_asama4_ikincil.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+İkincil ufuklarda da hiçbir yöntem şanstan anlamlı olarak iyi değildir.
+Metriklerin eklenmesi sonucu değiştirmemiştir.
+
+\subsection{S3 Sorusunun Yanıtı}
+\label{sec:b-ariza-yanit}
+
+Önceden belirlenen koşullardan günlük yanlış alarm (\ArizaTestYanlis{}) ve medyan öncül süre koşulları sağlanmış, diğerleri sağlanmamıştır.
+Duyarlılık \ArizaTestDuy{} ile 0,5'in altındadır.
+Olay düzeyindeki PR-AUC değerinin robust z-skor yönteminden farkı $\ArizaPrFark{}$ olmuştur (yüzde 95'lik tek yönlü alt sınır $\ArizaPrFarkAlt{}$) ve uyarılar rastgele uyarılardan ayırt edilememektedir.
+Bu nedenle S3 sorusunun yanıtı ``\UcYanit{}'' olmuştur: bu veride ham loglardan, arızaları bir gün önceden kabul edilebilir yanlış alarmla haber veren bir mekanizma kurulamamıştır ve H0 reddedilememiştir.
+Test döneminde yalnızca \ArizaTestOlay{} olay bulunduğundan bu sonucun belirsizliği yüksektir.
+
+\subsection{Olumsuz Sonucun Nedeni}
+\label{sec:b-ariza-neden}
+
+Olumsuz sonucun bir hatadan kaynaklanıp kaynaklanmadığını anlamak için, sonuç görüldükten sonra ek bir analiz yapılmıştır.
+Bütün olaylar başlangıç saatlerine göre hizalanmış ve robust z-skorunun bu saat çevresindeki seyri \autoref{fig:ariza-cevre}'te çizilmiştir.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{asama4_olay_cevresi.png}
+    \caption{Olayların başladığı saatin çevresinde medyan robust z-skoru (sıfır, olayın başladığı saattir)}
+    \label{fig:ariza-cevre}
+\end{figure}
+
+Skor, olayın başladığı saatte keskin biçimde yükselmekte, önceki saatlerde ise olağan düzeyde kalmaktadır.
+Bu, etiketlerin ve zaman ekseninin doğru hizalandığını ve logların arızaları açıkça yansıttığını, ancak bunu arıza başladığında yaptığını göstermektedir.
+Olay kayıtları da bu bulguyu desteklemektedir.
+\TaniOlay{} olayın yalnızca \TaniOncul{}'inde ilk belirtinin zamanı kayıtlıdır ve belirti ile başlangıç arasındaki medyan süre \TaniOnculDk{} dakikadır.
+Saatlik çözünürlükte, başlangıçtan önceki bir karar anında belirtisi görülebilecek olay sayısı \TaniGorulebilir{}'dir; bu, olayların \TaniTavan{}'üdür.
+Kayıtlı belirtiler esas alındığında, yüzde 50'lik duyarlılık hedefine bu veride ulaşılması baştan beri olası değildi.
+Ağ bölünmesi, sunucu arızası ya da süresi dolan sertifika gibi olaylar bu veride çoğunlukla loglarda önceden görülebilen bir iz bırakmadan ortaya çıkmıştır.
+
+\subsection{Olay Sırasında Tespit}
+\label{sec:b-ariza-tespit}
+
+Aynı loglar, arızaların başladıktan sonra fark edilmesinde başarılıdır.
+Anomali yöntemlerinin test dönemindeki tespit sonuçları \autoref{tab:ariza-tespit}'te, olayların tek tek durumu \autoref{tab:ariza-olaylar}'te verilmektedir.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Test döneminde olay sırasında tespit (gecikme: olayın başlangıcından ilk uyarıya kadar geçen medyan süre, saat)}
+    \label{tab:ariza-tespit}
+    \begin{tabular}{lrrr}
+        \hline
+        Yöntem & Tespit edilen & Gecikme & Olay dışı uyarı (günlük) \\
+        \hline
+        \tabloinput{uretilen/tablo_asama4_tespit.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Test dönemindeki arıza ve bozulmalar (Öngörü: modelin ilk uyarısının olaydan kaç saat önce geldiği; son iki sütun: tespit gecikmesi, saat)}
+    \label{tab:ariza-olaylar}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{lllrrr}
+        \hline
+        Başlangıç & Tür & Öncül kaydı & Öngörü & Robust z & Zincirleme \\
+        \hline
+        \tabloinput{uretilen/tablo_asama4_olaylar.tex}
+        \hline
+    \end{tabular}
+\end{table}
+
+Robust z-skor, olayların \TespitZ{}'unu medyan \TespitZGecikme{} saat gecikmeyle tespit etmiş ve olay dışında günde yalnızca \TespitZYanlis{} uyarı vermiştir.
+Zincirleme yöntemi aynı sayıda olayı biraz daha erken (\TespitZincirGecikme{} saat) fark etmiştir.
+Saatlik toplama nedeniyle bir olay en erken, başladığı saatin sonunda fark edilebilir; gecikmenin önemli bir bölümü bundan kaynaklanmaktadır.
+Tespit edilemeyen iki olay (adres havuzunun tükenmesi ve tek bir sunucudaki sanallaştırma hizmetinin donması) log serilerinde anomali eşiğini aşan bir artışa yol açmamıştır.
+API isteği seli ve süresi dolan uygulama kimliği gibi yavaş gelişen olaylar ise saatler, hatta bir günden uzun süre sonra fark edilmiştir.
+
+\subsection{Arıza Öngörüsü Bulgularının Değerlendirmesi}
+\label{sec:b-ariza-deger}
+
+Bu sonuçlar üç noktada özetlenebilir.
+Birincisi, incelenen platformda arızaların çoğu loglarda önceden görülebilen bir iz bırakmamaktadır; bu nedenle logların değeri öngörüde değil, hızlı tespittedir.
+İkincisi, basit bir istatistiksel yöntem bu görevde yeterlidir; daha karmaşık Isolation Forest daha az olayı (\TespitForest{}) tespit etmiştir.
+Üçüncüsü, yalnızca duyarlılık ve yanlış alarm sayısına bakan bir değerlendirme, sürekli uyarı veren işe yaramaz bir yöntemi başarılı gösterebilmektedir; şansa karşı bir test ve uyarı altında geçen süre birlikte raporlanmalıdır.
+
+Bu nedenle öneri katmanına arıza olasılığı güvenilir bir öngörü olarak değil, sınırlılığıyla birlikte aktarılacak; aktif anomaliler ise tespit bilgisi olarak kullanılacaktır.

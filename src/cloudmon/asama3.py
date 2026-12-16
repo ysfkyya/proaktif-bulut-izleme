@@ -145,8 +145,8 @@ def tree_fit(cfg: dict, r: str, d: pd.Timestamp):
     return m, feats
 
 
-def tree_forecast(m, feats: list[str], r: str, d: pd.Timestamp) -> np.ndarray:
-    X, _, Ud = data()
+def tree_inputs(feats: list[str], d: pd.Timestamp) -> pd.DataFrame:
+    X = data()[0]
     Xv = pd.DataFrame(np.repeat(X.loc[[d], feats].to_numpy(), len(HS), axis=0), columns=feats,
                       index=pd.DatetimeIndex([d] * len(HS)))
     Xv["ufuk"] = np.asarray(HS, dtype=float)
@@ -154,7 +154,28 @@ def tree_forecast(m, feats: list[str], r: str, d: pd.Timestamp) -> np.ndarray:
     cal = takvim_yapisal(Xv.index, np.asarray(HS))
     for j, c in enumerate(CAL_COLS):
         Xv[c] = cal[:, j]
-    return Ud[r].loc[d] + m.predict(Xv) * np.asarray(HS)
+    return Xv
+
+
+def tree_forecast(m, feats: list[str], r: str, d: pd.Timestamp) -> np.ndarray:
+    return data()[2][r].loc[d] + m.predict(tree_inputs(feats, d)) * np.asarray(HS)
+
+
+def tree_shap(m, feats: list[str], d: pd.Timestamp) -> dict:
+    """CatBoost TreeSHAP (birim: günlük değişim hızı); linear_forecast ile aynı biçimde saklanır (φ = katsayı·z, katsayı = 1)."""
+    from catboost import Pool
+    Xv = tree_inputs(feats, d).iloc[[h - 1 for h in C.COEF_HORIZONS]]
+    phi = m.get_feature_importance(Pool(Xv), type="ShapValues")[:, :-1]
+    return {h: {"ozellik": list(Xv.columns), "katsayi": [1.0] * Xv.shape[1], "z": phi[i].round(8).tolist()}
+            for i, h in enumerate(C.COEF_HORIZONS)}
+
+
+def final_path(cfg: dict, r: str, d: pd.Timestamp) -> tuple[np.ndarray, list[str]]:
+    """d gününde yeniden eğitilen nihai modelin 1–90 günlük yolu (doğrusal ya da ağaç aile)."""
+    if cfg["aile"] in LINEAR:
+        return linear_forecast(cfg, r, d)[:2]
+    m, feats = tree_fit(cfg, r, d)
+    return tree_forecast(m, feats, r, d), feats
 
 
 # ------------------------------------------------------- taban çizgisi tahmini
@@ -209,6 +230,8 @@ def model_task(cfg: dict, r: str, orig: pd.DatetimeIndex) -> None:
                 m, feats = tree_fit(cfg, r, d)
                 extra[d.strftime("%Y-%m-%d")] = {"ozellikler": feats}
             rows[d] = tree_forecast(m, feats, r, d)
+            if cfg["aile"] == C.FINAL_FAMILY == "catboost":
+                extra[d.strftime("%Y-%m-%d")] = {"ozellikler": feats, "katsayilar": tree_shap(m, feats, d)}
     save(tid, rows, {"yapilandirma": cfg, "baslangiclar": extra})
     logging.info("%s %d başlangıç %.0fs", tid, len(orig), time.time() - t0)
 

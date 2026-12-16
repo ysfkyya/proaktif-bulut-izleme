@@ -1,13 +1,30 @@
-event_id,event_type,baslangic,donem,aciklama,olaydaki_yuzde,metrik_7g_maks_bellek,metrik_7g_maks_vcpu,metrik_anlik_disk
-CHG-001,capacity_order,2025-04-04 09:30:00,egitim,Purchase order for 16 gen-b compute nodes (7-day peak RAM allocation 84.6%),84.6,77.3276,93.8161,
-CHG-002,compute_expansion,2025-06-10 10:00:31,egitim,16 gen-b compute nodes (96 threads / 768 GB each) enabled in nova,,,,
-CHG-003,storage_order,2025-07-25 10:00:00,egitim,Ceph expansion ordered: +140 TB usable (cluster at 75.0%),75.0,,,74.9495
-CHG-004,api_scaleout_order,2025-09-18 10:00:00,egitim,Control-plane scale-out planned: +2 API nodes (7-day peak API utilisation 88%),,,,
-CHG-005,snapshot_retention_change,2025-09-22 10:30:00,egitim,Volume snapshot retention reduced from 14 to 10 days (cleanup job),,,,
-CHG-006,api_scaleout,2025-10-14 21:54:41,egitim,"API nodes api-04, api-05 added behind haproxy",,,,
-CHG-007,capacity_order,2025-12-23 09:30:00,egitim,Purchase order for 16 gen-c compute nodes (7-day peak RAM allocation 85.0%),85.0,77.587,76.9289,
-CHG-008,storage_order,2026-01-24 10:00:00,dogrulama,Ceph expansion ordered: +160 TB usable (cluster at 75.1%),75.1,,,75.0611
-CHG-009,compute_expansion,2026-01-27 10:00:05,dogrulama,16 gen-c compute nodes (128 threads / 1024 GB each) enabled in nova,,,,
-CHG-010,db_pool_tuning,2026-02-09 11:20:00,dogrulama,"Problem mgmt after repeated pool-exhaustion incidents: oslo.db max_pool_size 10->30, max_overflow 20->60; galera max_connections 4096->8192",,,,
-CHG-011,compute_decommission,2026-02-18 10:00:00,dogrulama,"Hardware refresh: 8 gen-a nodes drained (live-migration) and removed: cmp-a-001, cmp-a-002, cmp-a-003, cmp-a-004, cmp-a-005, cmp-a-006, cmp-a-007, cmp-a-008",,,,
-CHG-012,capacity_order,2026-06-25 09:30:00,test,Purchase order for 20 gen-c compute nodes (7-day peak RAM allocation 84.8%),84.8,77.3687,82.3011,
+event_id,event_type,baslangic,donem,aciklama,olaydaki_yuzde,metrik_anlik_disk,metrik_7g_maks_bellek,metrik_7g_maks_vcpu
+CHG-0001,storage_order,2025-02-27 23:30:00,egitim,Ceph expansion ordered (cluster at 75.5%),75.5,75.4881,,
+CHG-0002,storage_expansion,2025-03-19 10:00:00,egitim,6 units added for disk (+120),,,,
+CHG-0003,capacity_order,2025-03-27 23:30:00,egitim,Purchase order for CPU-optimised compute nodes (7-day peak vCPU allocation 85.6%),,,,
+CHG-0004,compute_expansion,2025-04-24 10:00:00,egitim,6 units added for vcpu (+768),,,,
+CHG-0005,capacity_order,2025-04-28 23:30:00,egitim,Purchase order for memory-optimised compute nodes (7-day peak RAM allocation 81.6%),81.6,,81.5657,88.674
+CHG-0006,compute_expansion,2025-06-07 10:00:00,egitim,5 units added for memory (+7680),,,,
+CHG-0007,capacity_order,2025-06-23 23:30:00,egitim,Purchase order for CPU-optimised compute nodes (7-day peak vCPU allocation 85.9%),,,,
+CHG-0008,storage_order,2025-07-04 23:30:00,egitim,Ceph expansion ordered (cluster at 75.6%),75.6,75.6393,,
+CHG-0009,compute_expansion,2025-07-13 10:00:00,egitim,10 units added for vcpu (+1280),,,,
+CHG-0010,storage_expansion,2025-07-28 10:00:00,egitim,9 units added for disk (+180),,,,
+CHG-0011,capacity_order,2025-08-11 23:30:00,egitim,Purchase order for memory-optimised compute nodes (7-day peak RAM allocation 80.9%),80.9,,80.9097,79.0036
+CHG-0012,capacity_order,2025-09-09 23:30:00,egitim,Purchase order for CPU-optimised compute nodes (7-day peak vCPU allocation 85.9%),,,,
+CHG-0013,compute_expansion,2025-09-20 10:00:00,egitim,7 units added for memory (+10752),,,,
+CHG-0014,compute_expansion,2025-10-10 10:00:00,egitim,13 units added for vcpu (+1664),,,,
+CHG-0015,storage_order,2025-10-13 23:30:00,egitim,Ceph expansion ordered (cluster at 75.6%),75.6,75.5656,,
+CHG-0016,storage_expansion,2025-11-21 10:00:00,egitim,9 units added for disk (+180),,,,
+CHG-0017,capacity_order,2025-12-08 23:30:00,egitim,Purchase order for memory-optimised compute nodes (7-day peak RAM allocation 80.7%),80.7,,80.7439,85.1212
+CHG-0018,capacity_order,2025-12-09 23:30:00,egitim,Purchase order for CPU-optimised compute nodes (7-day peak vCPU allocation 85.5%),,,,
+CHG-0019,compute_expansion,2026-01-08 10:00:00,dogrulama,15 units added for vcpu (+1920),,,,
+CHG-0020,compute_expansion,2026-01-09 10:00:00,dogrulama,10 units added for memory (+15360),,,,
+CHG-0021,capacity_order,2026-03-02 23:30:00,dogrulama,Purchase order for memory-optimised compute nodes (7-day peak RAM allocation 80.7%),80.7,,80.736,83.1627
+CHG-0022,storage_order,2026-03-12 23:30:00,dogrulama,Ceph expansion ordered (cluster at 75.4%),75.4,75.423,,
+CHG-0023,capacity_order,2026-03-16 23:30:00,dogrulama,Purchase order for CPU-optimised compute nodes (7-day peak vCPU allocation 86.2%),,,,
+CHG-0024,storage_expansion,2026-04-05 10:00:00,test,14 units added for disk (+280),,,,
+CHG-0025,compute_expansion,2026-04-08 10:00:00,test,13 units added for memory (+19968),,,,
+CHG-0026,compute_expansion,2026-04-24 10:00:00,test,19 units added for vcpu (+2432),,,,
+CHG-0027,capacity_order,2026-06-05 23:30:00,test,Purchase order for memory-optimised compute nodes (7-day peak RAM allocation 80.8%),80.8,,80.8437,82.6021
+CHG-0028,capacity_order,2026-06-15 23:30:00,test,Purchase order for CPU-optimised compute nodes (7-day peak vCPU allocation 87.2%),,,,
+CHG-0029,storage_order,2026-06-28 23:30:00,test,Ceph expansion ordered (cluster at 75.6%),75.6,75.587,,
