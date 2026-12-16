@@ -142,3 +142,16 @@ STAGE3_DIR = RESULTS / "asama3"
 SURV_MODELS = ["cox", "rsf"]
 SURV_REFIT_DAYS = {"cox": 1, "rsf": TREE_REFIT_DAYS}
 SURV_MIN_EVENTS = 5               # eğitimde daha az aşım gözlemi varsa model kurulmaz → "90 günde yok"
+
+# --- Aşama 4: log anomalisi ve arıza öngörüsü (S3) ------------------------------
+STAGE4_DIR = RESULTS / "asama4"
+FAIL_KINDS = ["incident", "degradation"]
+FAIL_HORIZONS = [24, 6, 72]       # saat; ilki ana ufuk (H0/H1), diğerleri ikincil
+FAIL_POOLS = {"log": ["log", "takvim"],            # S3 ana havuzu: ham loglardan
+              "metrik_log": ["log", "takvim", "metrik", "kapasite"]}
+FAIL_MODELS = ["lojistik", "lgbm"]
+FAIL_START = "2025-01-08"         # 168 saatlik z-skor penceresinin dolduğu ilk gün
+FAIL_FOLDS = [("2025-05-01", "2025-07-21"), ("2025-07-22", "2025-10-10"), ("2025-10-11", "2025-12-31")]
+FAIL_MAX_FA_DAY = 1.0             # kabul edilebilir yanlış alarm epizodu / gün (önceden sabit)
+FAIL_MIN_RECALL, FAIL_MIN_LEAD_H = 0.5, 1.0
+ANOMALY_Q, CASCADE_Q = 0.995, 0.99   # eğitimde (olaysız saatlerde) öğrenilen yüzdelikler

@@ -6,7 +6,7 @@
 .DEFAULT_GOAL := help
 PY := .venv/bin/python
 
-.PHONY: help setup test all tez audit logparse features asama2 asama3 durum
+.PHONY: help setup test all tez audit logparse features asama2 asama3 asama4 durum
 
 help:
 	@echo "make setup  -> .venv kur, requirements-lock.txt'den bağımlılıkları yükle"
@@ -28,7 +28,7 @@ setup:
 test:
 	$(PY) -m pytest -q
 
-all: audit features asama2 asama3
+all: audit features asama2 asama3 asama4
 
 audit:
 	$(PY) -m cloudmon.audit
@@ -61,6 +61,14 @@ asama3:
 	$(PY) -m cloudmon.aciklama
 	$(PY) -m cloudmon.sagkalim
 	$(PY) -m cloudmon.rapor_asama3
+
+# Test bir kez raporlanır: test.json varken `sec` ve `test` bilinçli olarak durur; temiz klonda çalışır
+asama4:
+	$(PY) -m cloudmon.ariza deney
+	@if [ -f results/asama4/test.json ]; then echo "asama4: dondurulmus test sonucu kullaniliyor"; \
+	else $(PY) -m cloudmon.ariza sec && $(PY) -m cloudmon.ariza test; fi
+	$(PY) -m cloudmon.ariza tani
+	$(PY) -m cloudmon.rapor_asama4
 
 durum:
 	$(PY) -m cloudmon.durum
