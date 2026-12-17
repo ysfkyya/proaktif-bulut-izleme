@@ -15,7 +15,7 @@ Doğrulama dönemindeki saatlik PR-AUC değerleri \autoref{tab:ariza-modelk}'te 
 
 \begin{table}[htbp]
     \centering
-    \caption{24 saatlik arıza öngörüsünde model ve özellik sayısına göre doğrulama PR-AUC değerleri (her hücre dört seçim yönteminin en iyisidir)}
+    \caption{24 saatlik arıza öngörüsünde model ve özellik sayısına göre doğrulama \mbox{PR-AUC} değerleri (her hücre dört seçim yönteminin en iyisidir)}
     \label{tab:ariza-modelk}
     \begin{tabular}{llrrrr}
         \hline
@@ -27,8 +27,8 @@ Doğrulama dönemindeki saatlik PR-AUC değerleri \autoref{tab:ariza-modelk}'te 
 \end{table}
 
 Doğrulama saatlerinin \ArizaDogrOran{} oranındaki bölümü olumlu etiketlidir; rastgele bir modelin PR-AUC değeri bu kadar olurdu.
-Bütün kombinasyonlar bu değerin yaklaşık iki katına ulaşmıştır ve aralarındaki farklar küçüktür.
-Log havuzunda en yüksek değer (\ArizaDogrPr{}), Lasso yöntemiyle sıralanan ve ön elemeden geçen özelliklerin tümünü (\ArizaK{}) kullanan \ArizaModelAd{} modelinde elde edilmiştir.
+Bütün kombinasyonlar bu değerin yaklaşık iki katına ulaştı ve aralarındaki farklar küçüktür.
+Log havuzunda en yüksek değer (\ArizaDogrPr{}), Lasso yöntemiyle sıralanan ve ön elemeden geçen özelliklerin tümünü (\ArizaK{}) kullanan \ArizaModelAd{} modelinde elde edildi.
 Seçilen kombinasyonun eğitim içi çapraz doğrulamadaki değeri \ArizaCv{}'dur.
 
 \subsection{Doğrulama ve Test Sonuçları}
@@ -51,11 +51,11 @@ Dondurulan modelin ve anomali yöntemlerinin sonuçları \autoref{tab:ariza-sonu
     \end{tabular}
 \end{table}
 
-Model test dönemindeki \ArizaTestOlay{} olayın \ArizaTestYakalanan{}'sini önceden yakalamıştır.
+Model test dönemindeki \ArizaTestOlay{} olayın \ArizaTestYakalanan{}'sini önceden yakaladı.
 Uyarı epizotlarının kesinliği \ArizaTestKesinlik{}, yanlış alarm günde \ArizaTestYanlis{}, yani yaklaşık haftada birdir.
 Zamanın yalnızca \ArizaTestSure{}'unda uyarı verilmektedir ve medyan öncül süre yarım güne yakındır.
 Aynı süre uyarı veren, ancak zamanları rastgele kaydırılmış bir yöntem olayların ortalama \ArizaTestRast{} oranındaki bölümünü yakalardı; aradaki fark anlamlıdır ($p = \ArizaTestP{}$).
-Doğrulamadan teste geçerken PR-AUC \ArizaDogrPr{} değerinden \ArizaTestPr{} değerine inmiştir; bu küçük düşüş, model ve eşiğin doğrulamaya göre seçilmiş olmasıyla uyumludur.
+Doğrulamadan teste geçerken PR-AUC \ArizaDogrPr{} değerinden \ArizaTestPr{} değerine indi; bu küçük düşüş, model ve eşiğin doğrulamaya göre seçilmiş olmasıyla uyumludur.
 
 \begin{figure}[htbp]
     \centering
@@ -66,14 +66,15 @@ Doğrulamadan teste geçerken PR-AUC \ArizaDogrPr{} değerinden \ArizaTestPr{} d
 
 Robust z-skor daha çok olay yakalamaktadır (\SucRobustYak{}), ancak kesinliği \SucRobustKes{} ve yanlış alarmı günde \SucRobustFa{}'tür.
 Rastgele kaydırılmış uyarıları da olayların \SucRobustRast{} oranındaki bölümünü yakaladığından, yüksek yakalama sayısının büyük bölümü sık uyarı vermekten gelmektedir.
-Isolation Forest'ın sonucu şanstan ayırt edilememiştir ($p = \SucForestP{}$).
-Zincirleme yönteminde ise doğrulamada koşulları sağlayan bir eşik bulunamamıştır.
+Isolation Forest'ın sonucu şanstan ayırt edilemedi ($p = \SucForestP{}$).
+Zincirleme yönteminde ise doğrulamada koşulları sağlayan bir eşik bulunamadı.
 
-Metriklerin eklenmesi sonucu iyileştirmemiştir.
-Doğrulamada iki havuz aynı düzeydeyken testte metrikli model yalnızca \SucModelMetrikYak{} olay yakalamıştır.
+Metriklerin eklenmesi sonucu iyileştirmedi.
+Doğrulamada iki havuz aynı düzeydeyken testte metrikli model yalnızca \SucModelMetrikYak{} olay yakaladı.
 Metrik düzeyleri platform büyüdükçe eğitimde görülmemiş değerlere çıkmakta ve bu durum modelin olasılıklarını kaydırmaktadır; loglar bu kaymadan daha az etkilenmektedir.
+Bunun nedeni, log hacminin dönem boyunca yaklaşık sabit kalmasıdır (\autoref{sec:veri-ozellik}); hacmin büyüdüğü bir platformda log modeli de benzer bir kaymayla karşılaşabilir.
 
-Altı ve 72 saatlik ufukların sonuçları \autoref{tab:ariza-ikincil}'te verilmektedir.
+Altı ve 72 saatlik ufukların sonuçları \autoref{tab:ariza-ikincil}'da verilmektedir.
 
 \begin{table}[htbp]
     \centering
@@ -90,15 +91,15 @@ Altı ve 72 saatlik ufukların sonuçları \autoref{tab:ariza-ikincil}'te verilm
     \end{tabular}
 \end{table}
 
-Altı saatlik ufukta model olayların yarısından biraz fazlasını yakalamış, kesinlik ise yarıya inmiştir.
+Altı saatlik ufukta model olayların yarısından biraz fazlasını yakaladı, kesinlik ise yarıya indi.
 Bunun nedeni, uyarıların çoğunun arızadan 6 saatten daha önce gelmesi ve bu ufukta yanlış alarm sayılmasıdır.
-72 saatlik ufukta ise saatlerin büyük çoğunluğu olumlu etiketli olduğundan, sürekli uyarı vermekten anlamlı biçimde daha iyi olan bir eşik bulunamamıştır.
+72 saatlik ufukta ise saatlerin büyük çoğunluğu olumlu etiketli olduğundan, sürekli uyarı vermekten anlamlı biçimde daha iyi olan bir eşik bulunamadı.
 Arızaların bu kadar sık olduğu bir veride üç günlük ufuk bilgi taşımamaktadır.
 
 \subsection{S3 Sorusunun Yanıtı}
 \label{sec:b-ariza-yanit}
 
-Önceden yazılan koşulların durumu \autoref{tab:ariza-kosul}'da verilmektedir.
+Önceden yazılan koşulların durumu \autoref{tab:ariza-kosul}'de verilmektedir.
 
 \begin{table}[htbp]
     \centering
@@ -123,10 +124,10 @@ Bütün koşullar sağlandığından S3 sorusunun yanıtı \UcYanit{}'tir.
 \subsection{Başarının Kaynağı ve Sınırları}
 \label{sec:b-ariza-neden}
 
-Yanıtın neye dayandığını anlamak için sonuçlar görüldükten sonra üç ek inceleme yapılmıştır.
+Yanıtın neye dayandığını anlamak için sonuçlar görüldükten sonra üç ek inceleme yapıldı.
 
-Birincisinde olaylar, veride öncül belirtisi olan ve olmayan olarak ayrılmıştır (\autoref{tab:ariza-oncul}).
-Test döneminde model, öncül belirtisi olan olayların \YakalaTestOnculVar{}'sini, olmayanların ise yalnızca \YakalaTestOnculYok{}'sini yakalamıştır.
+Birincisinde olaylar, veride öncül belirtisi olan ve olmayan olarak ayrıldı (\autoref{tab:ariza-oncul}).
+Test döneminde model, öncül belirtisi olan olayların \YakalaTestOnculVar{}'sini, olmayanların ise yalnızca \YakalaTestOnculYok{}'sini yakaladı.
 Yani öngörü, arızanın önceden iz bırakıp bırakmamasıyla sınırlıdır.
 Robust z-skorun belirtisiz olayların çoğunu da yakalamış görünmesi, gerçek bir öngörü değil, sık uyarı vermesinin sonucudur.
 Yakalanabilecek olayların üst sınırı da bu oranla belirlenmektedir: bütün veride olayların \TaniTavan{}'ünde öncül belirti vardır.
@@ -150,29 +151,29 @@ Modelin yararı, birçok seride aynı anda görülen bu zayıf artışları birl
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth]{asama4_olay_cevresi.png}
+    \includegraphics[width=\textwidth]{asama4_olay_cevresi.png}
     \caption{Öncül belirti kaydı olan ve olmayan olayların başlangıcı çevresinde medyan robust z-skoru (sıfır, olayın başladığı saattir)}
     \label{fig:ariza-cevre}
 \end{figure}
 
-İkinci incelemede yanlış uyarılar sınıflandırılmıştır.
-\YanlisEpizot{} yanlış uyarı epizodunun \YanlisBelirti{}'i, arızaya dönüşmeyen yanıltıcı belirtiler sırasında verilmiştir.
-Test dönemindeki \BelirtiSayisi{} yanıltıcı belirtinin \BelirtiUyari{}'ünde model uyarı vermiştir; yani model gerçek ve yanıltıcı belirtileri ayırt edememektedir.
-Yanıltıcı belirtilerin \BelirtiEgitim{}'si eğitim, \BelirtiDogr{}'u doğrulama dönemindedir ve test dönemine rastlantı sonucu yalnızca \BelirtiSayisi{} tanesi düşmüştür.
+İkinci incelemede yanlış uyarılar sınıflandırıldı.
+\YanlisEpizot{} yanlış uyarı epizodunun \YanlisBelirti{}'i, arızaya dönüşmeyen yanıltıcı belirtiler sırasında verildi.
+Test dönemindeki \BelirtiSayisi{} yanıltıcı belirtinin \BelirtiUyari{}'ünde model uyarı verdi; yani model gerçek ve yanıltıcı belirtileri ayırt edememektedir.
+Yanıltıcı belirtilerin \BelirtiEgitim{}'si eğitim, \BelirtiDogr{}'u doğrulama dönemindedir ve test dönemine rastlantı sonucu yalnızca \BelirtiSayisi{} tanesi düştü.
 Test döneminde bu belirtiler daha sık olsaydı kesinlik daha düşük çıkacaktı.
 
-Üçüncü inceleme verinin tasarımından gelen bir kolaylığı ele almaktadır.
+Üçüncü inceleme, arızalar arasındaki sürenin sonuca etkisini ele almaktadır.
 \autoref{fig:ariza-test}'de her olaydan hemen sonra olasılığın sıfıra yaklaştığı görülmektedir.
-Üreteç arızaları aralarında en az \ArizaAralik{} saat kalacak biçimde yerleştirdiğinden, bir arızanın ardından uzun süre yeni arıza gelmez ve model bu düzeni loglardan öğrenebilmektedir.
-Gerçek sistemlerde ise bir arızayı kısa sürede bir başkası izleyebilir.
-Yalnızca son arızanın bitişinden en az \ArizaAralik{} saat sonraki \UzakSaat{} saat değerlendirildiğinde saatlik PR-AUC model için \UzakModel{}, robust z-skor için \UzakRobust{} olmuştur; bu saatlerde olumlu etiket oranı \UzakOran{}'tür.
+Bu veride arızalar arasında en az \ArizaAralik{} saat bulunduğundan, bir arızanın ardından uzun süre yeni arıza gelmez ve model bu düzeni loglardan öğrenebilmektedir.
+Arızaların birbirini kısa sürede izlediği bir platformda bu bilgi bulunmaz.
+Yalnızca son arızanın bitişinden en az \ArizaAralik{} saat sonraki \UzakSaat{} saat değerlendirildiğinde saatlik PR-AUC model için \UzakModel{}, robust z-skor için \UzakRobust{} oldu; bu saatlerde olumlu etiket oranı \UzakOran{}'tür.
 Modelin üstünlüğü sürmekte, ancak fark belirgin biçimde küçülmektedir.
-Demek ki tabloda görülen üstünlüğün bir bölümü bu tasarım özelliğinden kaynaklanmaktadır.
+Demek ki tabloda görülen üstünlüğün bir bölümü arızaların bu düzeninden kaynaklanmaktadır.
 
 \subsection{Olay Türlerine Göre Sonuçlar}
 \label{sec:b-ariza-kirilim}
 
-Test olaylarının türlere göre dağılımı \autoref{tab:ariza-tur}'de verilmektedir.
+Test olaylarının türlere göre dağılımı \autoref{tab:ariza-tur}'da verilmektedir.
 
 \begin{table}[htbp]
     \centering
@@ -210,9 +211,9 @@ Anomali yöntemlerinin, başlamış bir olayı ne kadar sürede fark ettiği \au
     \end{tabular}
 \end{table}
 
-Robust z-skor olayların \TespitZ{}'unu medyan \TespitZGecikme{} saat içinde fark etmiş ve olay dışında günde yalnızca \TespitZYanlis{} uyarı vermiştir.
+Robust z-skor olayların \TespitZ{}'unu medyan \TespitZGecikme{} saat içinde fark etti ve olay dışında günde yalnızca \TespitZYanlis{} uyarı verdi.
 Saatlik toplama nedeniyle bir olay en erken, başladığı saatin sonunda fark edilebilir; gecikmenin önemli bir bölümü bundan kaynaklanmaktadır.
-Olayların tek tek durumu \autoref{tab:ariza-olaylar}'da gösterilmektedir.
+Olayların tek tek durumu \autoref{tab:ariza-olaylar}'de gösterilmektedir.
 
 \begin{table}[htbp]
     \centering
@@ -230,8 +231,8 @@ Olayların tek tek durumu \autoref{tab:ariza-olaylar}'da gösterilmektedir.
 \end{table}
 
 Tabloda iki görevin birbirini tamamladığı görülmektedir.
-Önceden yakalanamayan yedi olayın tümü robust z-skorla başladıktan sonra fark edilmiştir.
-Tespit edilemeyen üç olay ise önceden yakalanmıştır.
+Önceden yakalanamayan yedi olayın tümü robust z-skorla başladıktan sonra fark edildi.
+Tespit edilemeyen üç olay ise önceden yakalandı.
 Uygulamada öngörü modelinin ve tespit yönteminin birlikte çalıştırılması, ikisinden birinin tek başına kullanılmasından daha iyi bir kapsama sağlayacaktır.
 
 \subsection{Arıza Öngörüsü Bulgularının Değerlendirmesi}
@@ -240,4 +241,4 @@ Uygulamada öngörü modelinin ve tespit yönteminin birlikte çalıştırılmas
 Loglarda öncül belirti bulunduğunda, basit bir doğrusal sınıflandırıcı bu belirtileri kabul edilebilir bir yanlış alarmla uyarıya dönüştürebilmektedir.
 Belirti bulunmadığında ise öngörü yapılamamaktadır.
 Bu nedenle bir kuruluşun böyle bir sistemi kurmadan önce sorması gereken ilk soru hangi modelin kullanılacağı değil, kendi arızalarının ne kadarının loglarda önceden iz bıraktığıdır.
-Bu tezde söz konusu oran tasarımla belirlenmiştir; gerçek bir platformda geçmiş olaylar incelenerek ölçülmelidir.
+Bu oran her platformda geçmiş olaylar incelenerek ölçülmelidir.

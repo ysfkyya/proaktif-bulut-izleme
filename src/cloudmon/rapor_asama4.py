@@ -123,7 +123,7 @@ def main() -> None:
 
 
 def kaydet(fig, ad: str) -> None:
-    duzenle(fig).savefig(C.FIGURES / ad, dpi=200, bbox_inches="tight")
+    duzenle(fig).savefig(C.FIGURES / ad, dpi=300)
     plt.close(fig)
     shutil.copy(C.FIGURES / ad, FIG_THESIS / ad)
 

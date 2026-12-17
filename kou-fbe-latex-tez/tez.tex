@@ -56,6 +56,16 @@
 % Şekil arama yolu — cloudmon çıktıları make figures ile buraya kopyalanır
 \graphicspath{{resimler/}}
 \usepackage{multirow,longtable}
+% Yüzen ögeler: yalnız tablo/şekil içeren yarı boş sayfaları azaltır (kontrol listesi: gereksiz boşluk bırakılmaz)
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\AtBeginDocument{\setlength{\floatsep}{18pt}\widowpenalty=10000 \clubpenalty=10000 }
+\makeatletter\setlength{\@fpsep}{12pt plus 4pt}\setlength{\@fpbot}{0pt plus 1fil}\makeatother
 \usepackage{icomma} % ondalık virgülden sonra boşluk bırakmaz
 % İçindekiler başlıkları \MakeUppercase ile yazılır; bağlantı başlığa sarılırsa bağlantı kodu da büyük harfe çevrilip bozulur → bağlantı yalnız sayfa numarasında
 \hypersetup{linktoc=page}
@@ -76,7 +86,7 @@
   \tl_replace_all:Nnn \l_ing_tl {,} {.}\tl_remove_all:Nn \l_ing_tl {\%}\tl_use:N \l_ing_tl}
 \ExplSyntaxOff
 % Eklerdeki istem, girdi ve yanıt metinleri
-\lstdefinestyle{ekmetin}{nolol=true, basicstyle=\ttfamily\scriptsize, frame=none, breakindent=0pt, aboveskip=6pt, belowskip=6pt,
+\lstdefinestyle{ekmetin}{nolol=true, basicstyle=\ttfamily\scriptsize, frame=single, framesep=4pt, xleftmargin=5pt, xrightmargin=5pt, breakindent=0pt, aboveskip=6pt, belowskip=6pt,
   literate={ç}{{\c c}}1 {Ç}{{\c C}}1 {ğ}{{\u g}}1 {Ğ}{{\u G}}1 {ı}{{\i}}1 {İ}{{\.I}}1 {ö}{{\"o}}1 {Ö}{{\"O}}1 {ş}{{\c s}}1 {Ş}{{\c S}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1}
 
 % babel dil değişiminde hyperref adları sıfırlandığı için Türkçe adlar \extrasturkish'e eklenir
@@ -89,6 +99,9 @@
   \renewcommand{\equationautorefname}{Denklem}}
 \addto\extrasturkish{\turkceatifadlari}
 \turkceatifadlari
+
+% Tablo altı açıklama: 8 punto, tablodan 6 nk sonra (TYK 3.6, kontrol listesi)
+\newcommand{\tablonotu}[1]{\par\vspace{6pt}\begin{minipage}{\textwidth}\fontsize{8}{9.6}\selectfont #1\end{minipage}\par}
 
 \begin{document}
 
@@ -159,10 +172,10 @@
 \input{bolumler/yeni/ekler.tex}
 
 % Kişisel yayın ve eser bölümü
-% (yayın olduğunda aşağıdaki üç satır açılır)
-% \begin{refsection}
-% \input{bolumler/kisiseleser.tex}
-% \end{refsection}
+% (TYK 2: zorunlu bölüm; yayın çıkınca kisiseleser.tex içine yazılır)
+\begin{refsection}
+\input{bolumler/kisiseleser.tex}
+\end{refsection}
 % Özgeçmiş bölümü
 \input{bolumler/ozgecmis.tex}
 

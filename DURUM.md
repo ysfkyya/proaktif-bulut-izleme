@@ -4,7 +4,9 @@
 > Yetkili görev tanımı: `yönergeler.md`. Resmî konu: `Tez Konusu Bildirimi Formu.docx`.
 
 ## Şu anki durum
-- **2026-12-16 gece: TEZİN TAMAMI YENİ (SENTETİK) VERİYE TAŞINDI ve bütün bölümler yazıldı.** PDF 128 sayfa (metin 95), çözülmemiş atıf 0, taşma 0, ek hatası 0, testler 32/32, veri özetleri doğru. **Commit YAPILMADI**; kullanıcı okuyup onaylayacak.
+- **2026-12-16 gece (son): TASLAK TAMAM, BAŞTAN SONA DENETLENDİ.** PDF 131 sayfa; çözülmemiş atıf, taşma ve ek hatası 0; özet ≤ 250 sözcük; testler 32/32; veri özetleri 10/10. **Commit yapıldı (2026-12-17, kullanıcı onayıyla); push kullanıcıda.**
+- **NEREDE KALDIK / SIRADAKİ:** (1) kullanıcı tezi okuyacak → düzeltmeler; (2) **bildiri**: yayın şartı (aşağıda "Mezuniyet şartı"). Not edilen ICNES 2026'nın son tarihi 13.12.2026'da geçti; yeni kongre seçilecek, danışman onayı gerekli.
+- **Kullanıcı kararı (2026-12-16):** verinin kaynağı ve nasıl oluşturulduğu yalnız Malzeme ve Yöntem'in başında (§3.1) açıkça anlatılır; diğer bölümlerde yinelenmez. Giriş §1.1 okuru §3.1'e yönlendirir.
 - **Yanıtlar:** S1 = evet, S2 = kısmen, S3 = evet, S4 = kısmen (önceki veri: kısmen, hayır, hayır, kısmen).
 - **S4:** 12 senaryo × 5 = 60 yanıt, 259 öneri, 1,99 $. Metinde uydurma %0,2, kanıt alanında %1,2; Jaccard 0,94; kapsama 0,52 (< 0,8); ek öneri 2,5.
 - **Dizin düzeni:** `sentetik-veri/` (veri, üreteç, `deney/` koşu kopyası) → sonuçlar kökteki `results/` içine alındı; önceki verinin sonuçları, tabloları ve tezi silinmedi, `onceki-veri/` altında.
@@ -320,5 +322,11 @@ soru için aşağıdadır; sonuç ne çıkarsa çıksın "evet / hayır / kısme
 | Arıza aralığı analizi (sonradan) | Üreteç arızaları ≥ 38 saat arayla koyuyor, model bundan yararlanıyor. 38 saat geçtikten sonraki 975 saatte PR-AUC 0,76'ya karşı robust z 0,69 (bütünde 0,73'e karşı 0,51) |
 | Öncül belirtili/belirtisiz ayrımı, yanıltıcı belirti sayımı, kapsamanın bileşen düzeyi, 40 günlük tedarik sınaması (hepsi sonradan) | Sonucun kaynağını açıklar; hiçbir yanıtı değiştirmez, tezde "sonradan" diye işaretli |
 | Kaynakçadan doğrulanamayan `makedonas2022` çıkarıldı; `wu2023` → `wu2021` | Böyle bir yayın bulunamadı; uydurma kaynak kullanılamaz |
-| Yayını olmadığı için "Kişisel Yayın ve Eserler" sayfası kapatıldı | Boş sayfa basılıyordu |
+| "Kişisel Yayın ve Eserler" sayfası yeniden açıldı ("yayın henüz bulunmamaktadır") | Kılavuzda zorunlu bölüm; bildiri çıkınca doldurulacak |
+| Veri açıklaması §3.1'de toplandı; Genel Bilgiler'deki veri üretimi bölümü kaldırıldı | Kullanıcı kararı; tek yerde, eksiksiz |
+| Kendi yaptıklarımız görülen geçmiş zamanla (-di) yazıldı; literatür -miş | Kılavuz kuralı |
+| Giriş sırası: kapsam, sorular, katkılar, düzen, amaç | Kılavuz: Giriş'in son bölümü amaç |
+| Şekiller 15 cm, Times benzeri yazı, (a)(b)(c) harfli, açıklama altta | Kılavuz: şekil yazısı ≥ 8 nk, çok parçalı şekiller harfli |
+| Kapasite genişletme notları tablo altına, MAE/RMSE tablosu eklendi | Yönerge istiyor |
+| Yüzen öge oranları ayarlandı (134 → 131 sayfa) | Kontrol listesi: gereksiz boşluk bırakılmaz |
 | Ek denetleyicisinde "sekiz" ve "kırk" kuralları düzeltildi, parantezli denklem atıfları eklendi; `ek_duzelt.py` yazıldı | Denetleyici yanlış ekleri doğru sayıyordu |

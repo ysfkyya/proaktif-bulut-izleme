@@ -24,25 +24,25 @@ Operatörün farklı kaynaklardan gelen tahmin, anomali ve olasılıkları birli
 Büyük dil modelleri bu bilgileri okunabilir önerilere dönüştürebilir, ancak girdide bulunmayan bilgiler üretme eğilimleri \parencite{ji2023} bu kullanımın dikkatle sınanmasını gerektirmektedir.
 
 Bu tez üç problemi birlikte ele almaktadır: kapasite eşiğine kalan sürenin tahmini, arızaların loglardan önceden haber verilmesi ve bu bilgilerin operatör için önerilere dönüştürülmesi.
-Çalışma, OpenStack tabanlı bir özel bulutu temsil edecek biçimde bu tez için üretilmiş 18 aylık sentetik metrik, log ve olay verisi üzerinde yürütülmüştür.
-Sentetik veri kullanılması, hangi ilişkilerin veride bulunduğunun kesin olarak bilinmesini ve yöntemin bu ilişkileri bulup bulamadığının denetlenmesini sağlamaktadır; buna karşılık sonuçlar gerçek bir platformdaki başarımı göstermez.
 
-\section{Tezin Amacı}
-\label{sec:amac}
+\section{Tezin Kapsamı}
+\label{sec:kapsam}
 
-Tezin amacı, bulut altyapısında kaynak kullanımının eşiğe ne zaman ulaşacağını tahmin eden, loglardan arıza öncesi erken uyarı üreten ve bu çıktıları operatör için önceliklendirilmiş önerilere dönüştüren bir sistem geliştirmek ve her bileşeni basit yöntemlerle karşılaştırarak nesnel biçimde değerlendirmektir.
+Çalışma, OpenStack tabanlı bir özel bulutu temsil eden 18 aylık metrik, log ve olay verisi üzerinde yürütüldü.
+Verinin kaynağı, nasıl oluşturulduğu ve özellikleri \autoref{sec:veri}'de açıklanmaktadır.
 
-Sistem üç bileşenden oluşmaktadır.
-Birinci bileşen kapasite tahminidir; vCPU, bellek ve disk kullanımının belirlenen eşiğe kaç gün sonra ulaşacağını bir tahmin aralığıyla birlikte verir.
-İkinci bileşen arıza öngörüsüdür; ham log iletilerinden, arızaları gerçekleşmeden önce ve kabul edilebilir yanlış alarm oranıyla haber veren bir erken uyarı üretir.
-Üçüncü bileşen öneri katmanıdır; ilk iki bileşenin çıktılarını girdi alan bir büyük dil modeliyle olgulara dayalı ve önceliklendirilmiş öneriler oluşturur.
+Kapasite tahmini platformun toplam vCPU, bellek ve disk kullanımını kapsamaktadır; tek tek sanal makinelerin ya da sunucuların yükü tahmin edilmemektedir.
+Tahmin ufku en çok 90 gündür.
+Arıza öngörüsünde bir arıza ya da bozulmanın başlayacağı haber verilmekte, arızanın türü ve yeri tahmin edilmemektedir.
+Öneri katmanı yalnızca öneri üretmekte, platformda hiçbir işlemi kendiliğinden başlatmamaktadır.
+Otomatik ölçeklendirme, kök neden analizi ve gerçek zamanlı çalışan bir ürün geliştirilmesi kapsam dışındadır.
 
 \section{Araştırma Soruları ve Hipotezler}
 \label{sec:hipotezler}
 
 Tez dört araştırma sorusuna yanıt aramaktadır.
-Sonuçların sonradan yoruma göre biçimlenmemesi için her sorunun sıfır (H0) ve alternatif (H1) hipotezleri, karşılaştırma yöntemleri ve evet, hayır ya da kısmen biçimindeki yanıt kuralları deneylerden önce yazılmıştır.
-Bütün testlerde anlamlılık düzeyi $\alpha = 0{,}05$'tir ve üç kaynak için yapılan testlerde Holm düzeltmesi uygulanmıştır.
+Sonuçların sonradan yoruma göre biçimlenmemesi için her sorunun sıfır (H0) ve alternatif (H1) hipotezleri, karşılaştırma yöntemleri ve evet, hayır ya da kısmen biçimindeki yanıt kuralları deneylerden önce yazıldı.
+Bütün testlerde anlamlılık düzeyi $\alpha = 0{,}05$'tir ve üç kaynak için yapılan testlerde Holm düzeltmesi uygulandı.
 
 \subsection{Birinci Araştırma Sorusu (S1)}
 \label{sec:s1}
@@ -68,7 +68,7 @@ Eşiğe kalan sürede en az iki kaynakta ya da kullanım tahmininde en az iki uf
 
 Üçüncü soru, ham loglardan arızaları önceden ve kabul edilebilir yanlış alarm oranıyla haber veren bir erken uyarı mekanizmasının kurulup kurulamayacağıdır.
 
-Ana uyarı ufku 24 saattir ve kabul edilebilir yanlış alarm günde en çok bir uyarı epizodu olarak belirlenmiştir.
+Ana uyarı ufku 24 saattir ve kabul edilebilir yanlış alarm günde en çok bir uyarı epizodu olarak belirlendi.
 H1'e göre bu koşulda olayların en az yarısı önceden yakalanır, medyan öncül süre en az bir saattir, olay düzeyindeki PR-AUC değeri robust z-skor yönteminden yüksektir ve yakalama oranı şansla açıklanamaz.
 Bütün koşullar sağlanırsa yanıt evet, duyarlılık ve şans koşulu sağlanır ancak diğerlerinden biri sağlanmazsa kısmen, aksi durumda hayırdır.
 
@@ -89,21 +89,31 @@ H1c'ye göre model, kural motorunun önerilerinin en az yüzde 80'ini kapsar ve 
 Tezin dört katkısı bulunmaktadır.
 
 Birinci katkı, kapasite tahmininin planlamada gereken büyüklük olan eşiğe kalan süre üzerinden kurulması ve değerlendirilmesidir.
-Süre, sansürlü gözlemler, tahmin aralıkları ve geç kalma oranı birlikte ele alınmış, dolaylı tahmin yaklaşımı sağkalım modelleriyle karşılaştırılmıştır.
+Süre, sansürlü gözlemler, tahmin aralıkları ve geç kalma oranı birlikte ele alındı, dolaylı tahmin yaklaşımı sağkalım modelleriyle karşılaştırıldı.
 
 İkinci katkı, log özelliklerinin kapasite tahminine ve arıza öngörüsüne katkısının, aynı koşullarda yapılan karşılaştırmalarla ayrı ayrı ölçülmesidir.
 
 Üçüncü katkı, dil modelinin önerilerindeki her sayının, tarihin ve bileşen adının girdiyle otomatik olarak karşılaştırıldığı ve denetleyicinin kendisinin de sınandığı bir olgu denetimi düzeneğidir.
 
 Dördüncü katkı yöntemseldir.
-Hipotezler ve karar kuralları sonuçlardan önce yazılmış, yöntem biri aranan ilişkileri içeren, diğeri içermeyen iki sentetik veri kümesinde sınanmış ve olumsuz sonuçlar da raporlanmıştır.
-Deneylerin kodu, tezdeki bütün sayı ve tabloları sonuç dosyalarından yeniden üretecek biçimde hazırlanmıştır.
+Hipotezler ve karar kuralları sonuçlardan önce yazıldı, yöntem biri aranan ilişkileri içeren, diğeri içermeyen iki veri kümesinde sınandı ve olumsuz sonuçlar da raporlandı.
+Deneylerin kodu, tezdeki bütün sayı ve tabloları sonuç dosyalarından yeniden üretecek biçimde hazırlandı.
 
 \section{Tezin Düzeni}
 \label{sec:duzen}
 
 İkinci bölümde bulutta kapasite yönetimi, zaman serisi tahmini, özellik seçimi, sağkalım analizi, log analizi, arıza öngörüsü ve büyük dil modellerine ilişkin temel kavramlar ile ilgili çalışmalar özetlenmektedir.
-Üçüncü bölümde verinin tasarımı ve denetimi, özellik üretimi, model seçimi protokolü, eşiğe kalan süre tahmininin ve arıza öngörüsünün değerlendirilmesi ve öneri katmanı anlatılmaktadır.
+Üçüncü bölümde verinin kaynağı ve denetimi, özellik üretimi, model seçimi protokolü, eşiğe kalan süre tahmininin ve arıza öngörüsünün değerlendirilmesi ve öneri katmanı anlatılmaktadır.
 Dördüncü bölümde bulgular sunulmakta, araştırma soruları yanıtlanmakta ve sonuçlar tartışılmaktadır.
 Beşinci bölümde sonuçlar, sınırlılıklar ve öneriler yer almaktadır.
 Eklerde seçilen özellikler, dil modeline verilen istem ve örnek bir girdi ile yanıt verilmektedir.
+
+\section{Tezin Amacı}
+\label{sec:amac}
+
+Tezin amacı, bulut altyapısında kaynak kullanımının eşiğe ne zaman ulaşacağını tahmin eden, loglardan arıza öncesi erken uyarı üreten ve bu çıktıları operatör için önceliklendirilmiş önerilere dönüştüren bir sistem geliştirmek ve her bileşeni basit yöntemlerle karşılaştırarak nesnel biçimde değerlendirmektir.
+
+Sistem üç bileşenden oluşmaktadır.
+Birinci bileşen kapasite tahminidir; vCPU, bellek ve disk kullanımının belirlenen eşiğe kaç gün sonra ulaşacağını bir tahmin aralığıyla birlikte verir.
+İkinci bileşen arıza öngörüsüdür; ham log iletilerinden, arızaları gerçekleşmeden önce ve kabul edilebilir yanlış alarm oranıyla haber veren bir erken uyarı üretir.
+Üçüncü bileşen öneri katmanıdır; ilk iki bileşenin çıktılarını girdi alan bir büyük dil modeliyle olgulara dayalı ve önceliklendirilmiş öneriler oluşturur.

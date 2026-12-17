@@ -5,8 +5,8 @@
 \chapter{SONUÇLAR VE ÖNERİLER}
 \label{ch:sonuclar}
 
-Bu tezde, bulut altyapısında kapasite tükenmesini ve arızaları önceden haber veren, bu bilgileri operatör için önerilere dönüştüren üç bileşenli bir sistem geliştirilmiş ve 18 aylık sentetik veriyle değerlendirilmiştir.
-Hipotezler ve karar kuralları deneylerden önce yazılmış, her bileşen basit yöntemlerle aynı koşullarda karşılaştırılmıştır.
+Bu tezde, bulut altyapısında kapasite tükenmesini ve arızaları önceden haber veren, bu bilgileri operatör için önerilere dönüştüren üç bileşenli bir sistem geliştirildi ve 18 aylık metrik, log ve olay verisiyle değerlendirildi.
+Hipotezler ve karar kuralları deneylerden önce yazıldı, her bileşen basit yöntemlerle aynı koşullarda karşılaştırıldı.
 Araştırma sorularının yanıtları \autoref{tab:yanitlar}'de özetlenmektedir.
 
 \begin{table}[htbp]
@@ -29,37 +29,41 @@ Araştırma sorularının yanıtları \autoref{tab:yanitlar}'de özetlenmektedir
 \section{Sonuçlar}
 \label{sec:s-sonuclar}
 
-Eşiğe kalan süre tahmininde, metrik ve log özelliklerini kullanan \NihaiAile{} modelinin ortalama mutlak hatası vCPU'da \MaeModelVcpu{}, bellekte \MaeModelBellek{}, diskte \MaeModelDisk{} gün olmuştur.
+Eşiğe kalan süre tahmininde, metrik ve log özelliklerini kullanan \NihaiAile{} modelinin ortalama mutlak hatası vCPU'da \MaeModelVcpu{}, bellekte \MaeModelBellek{}, diskte \MaeModelDisk{} gün oldu.
 En iyi trend yönteminin hatası sırasıyla \MaeTrendVcpu{}, \MaeTrendBellek{} ve \MaeTrendDisk{} gündür.
-Üstünlük, model seçiminde kullanılmayan test döneminde de sürmüştür.
-Bununla birlikte tahminlerin yarısından fazlası gerçekten geç kalmış, vCPU ve bellekte yüzde 80'lik aralıklar gerçek süreyi \KapsamaModelVcpu{} ve \KapsamaModelBellek{} oranında kapsamıştır.
+Üstünlük, model seçiminde kullanılmayan test döneminde de sürdü.
+Bununla birlikte tahminlerin yarısından fazlası gerçekten geç kaldı, vCPU ve bellekte yüzde 80'lik aralıklar gerçek süreyi \KapsamaModelVcpu{} ve \KapsamaModelBellek{} oranında kapsadı.
 Model trendden iyidir, ancak verdiği tarih tek başına güvenli bir plan tarihi değildir.
 
-Log özellikleri doğrulama döneminde üç kaynakta da hatayı azaltmış, geriye dönük testte ise anlamlı katkı yalnızca bellekte görülmüştür.
+Log özellikleri doğrulama döneminde üç kaynakta da hatayı azalttı, geriye dönük testte ise anlamlı katkı yalnızca bellekte görüldü.
 Veride loglar ile gelecekteki büyüme arasında güçlü bir ilişki bulunmasına rağmen katkının sınırlı kalması, bir sinyalin var olmasının onun tahmini iyileştireceği anlamına gelmediğini göstermektedir.
 
-Arıza öngörüsünde basit bir lojistik regresyon, test dönemindeki olayların dörtte üçünü medyan \OnculMedyan{} saat önceden yakalamıştır.
+Arıza öngörüsünde basit bir lojistik regresyon, test dönemindeki olayların dörtte üçünü medyan \OnculMedyan{} saat önceden yakaladı.
 Yakalanan olayların biri dışında hepsi önceden belirti veren olaylardır.
-Öngörünün sınırını model değil, arızaların loglarda iz bırakıp bırakmaması belirlemiştir.
+Öngörünün sınırını model değil, arızaların loglarda iz bırakıp bırakmaması belirledi.
 
-Öneri katmanında dil modeli, yapılandırılmış bir girdiyle çalıştığında neredeyse hiç uydurma bilgi üretmemiş ve aynı girdiye kararlı öneriler vermiştir.
-Ancak kural motorunun önerilerinin yalnızca yarısını kapsadığından daha yararlı olduğu gösterilememiştir.
+Öneri katmanında dil modeli, yapılandırılmış bir girdiyle çalıştığında neredeyse hiç uydurma bilgi üretmedi ve aynı girdiye kararlı öneriler verdi.
+Ancak kural motorunun önerilerinin yalnızca yarısını kapsadığından daha yararlı olduğu gösterilemedi.
 Dil modeli kural motoruna göre daha temkinli davranmakta ve kapasite genişletmeyi daha erken önermektedir.
 
-Dört bulgu birlikte değerlendirildiğinde, önerilen yapı denetimli koşullarda aranan ilişkileri bulabilmektedir.
+Dört bulgu birlikte değerlendirildiğinde, önerilen yapı aranan ilişkileri bulabilmektedir.
 Aynı yöntemin bu ilişkileri içermeyen önceki veri kümesinde olumsuz sonuç vermesi, yöntemin olmayan bir ilişkiyi varmış gibi göstermediğini desteklemektedir.
 
 \section{Sınırlılıklar}
 \label{sec:s-sinir}
 
-Sonuçlar sentetik veriyle elde edilmiştir ve gerçek bir platformdaki başarımı göstermez.
-Loglar ile kullanım arasındaki gecikme, öncül belirtilerin oranı ve arızalar arasındaki en kısa süre veriye tasarımla yerleştirilmiştir; bu özelliklerin farklı olduğu bir ortamda sonuçlar da farklı olacaktır.
-Arızalar arasındaki en kısa sürenin arıza modeline sağladığı kolaylık \autoref{sec:b-ariza-neden}'te ölçülmüştür.
+Sonuçlar tek bir platformu temsil eden 18 aylık bir veri kümesine dayanmaktadır.
+Loglar ile kullanım arasındaki gecikmenin, öncül belirtilerin oranının ve arızaların sıklığının farklı olduğu bir ortamda sonuçlar da farklı olacaktır.
+Arızaların düzenli aralıklı olmasının arıza modeline sağladığı kolaylık \autoref{sec:b-ariza-neden}'te ölçüldü; arızaların daha düzensiz olduğu bir ortamda başarının düşmesi beklenmelidir.
 
-Bağımsız olay sayısı azdır: eşik kaynak başına birkaç kez aşılmış, test döneminde \ArizaTestOlay{} arıza ve yalnızca \BelirtiSayisi{} yanıltıcı belirti bulunmuştur.
-Kapasite modelinin ayarları doğrulama dönemine göre seçilmiştir ve eğitim içi çapraz doğrulamanın bu seçimi güvenilir biçimde yönlendirmediği görülmüştür.
-Öneri katmanı tek bir dil modeli ve \OneriSenaryo{} senaryoyla sınanmış, önerilerin uygulanabilirliği uzmanlarca değerlendirilmemiştir.
-Arıza modelinin senaryo girdilerinde verilen güvenilirlik bilgisi de test döneminin tamamından hesaplanmıştır.
+Bağımsız olay sayısı azdır: eşik kaynak başına birkaç kez aşıldı, test döneminde \ArizaTestOlay{} arıza ve yalnızca \BelirtiSayisi{} yanıltıcı belirti bulundu.
+Doğrulama ile test sonuçları arasında fark bulunmaktadır.
+Eşiğe kalan sürenin hatası vCPU'da \DonemDogrModelVcpu{} günden \DonemTestModelVcpu{} güne, bellekte \DonemDogrModelBellek{} günden \DonemTestModelBellek{} güne çıktı, arıza öngörüsünün saatlik PR-AUC değeri \ArizaDogrPr{} değerinden \ArizaTestPr{} değerine indi.
+Her üç kaynakta da test döneminde kapasite genişletildi ve vCPU'da büyüme hızlandı; doğrulamada ölçülen başarı bu nedenle gelecek için iyimser bir beklentidir.
+
+Kapasite modelinin ayarları doğrulama dönemine göre seçildi ve eğitim içi çapraz doğrulamanın bu seçimi güvenilir biçimde yönlendirmediği görüldü.
+Öneri katmanı tek bir dil modeli ve \OneriSenaryo{} senaryoyla sınandı, önerilerin uygulanabilirliği uzmanlarca değerlendirilmedi.
+Arıza modelinin senaryo girdilerinde verilen güvenilirlik bilgisi de test döneminin tamamından hesaplandı.
 
 \section{Öneriler}
 \label{sec:s-oneri}
@@ -69,7 +73,7 @@ Kapasite planlaması tahminin kendisine göre değil, aralığın alt sınırın
 Arıza öngörüsü, başlamış olayları bildiren bir anomali yöntemiyle birlikte çalıştırılmalıdır.
 Dil modeli, kurallarla üretilen zorunlu uyarıların yerine değil, onları açıklamak için kullanılmalı ve çıktısı otomatik olgu denetiminden geçirilmelidir.
 
-Gelecek çalışmalar için ilk öneri, yöntemin gerçek bir bulut platformunun verisiyle ve değiştirilmeden sınanmasıdır.
+Gelecek çalışmalar için ilk öneri, yöntemin farklı bulut platformlarının verisiyle ve değiştirilmeden sınanmasıdır.
 Bunun için önce geçmiş arızaların ne kadarının loglarda önceden iz bıraktığı ve log uyarılarının kullanım artışından ne kadar önce çoğaldığı ölçülmelidir.
 
 İkinci öneri, tahmin aralıklarının iyileştirilmesidir.

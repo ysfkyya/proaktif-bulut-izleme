@@ -44,7 +44,7 @@ def yaz(name: str, body: str) -> None:
 
 
 def kaydet(fig, ad: str) -> None:
-    duzenle(fig).savefig(C.FIGURES / ad, dpi=200, bbox_inches="tight")
+    duzenle(fig).savefig(C.FIGURES / ad, dpi=300)
     plt.close(fig)
     shutil.copy(C.FIGURES / ad, FIG_THESIS / ad)
 
@@ -204,7 +204,7 @@ def shap_sekli(M: dict, O: dict) -> None:
     axs[-1].set_xlabel("Ortalama mutlak SHAP değeri (günlük değişim hızı; vCPU, GB, TB)")
     from matplotlib.patches import Patch
     axs[0].legend(handles=[Patch(color=renk[k], label=a) for k, a in (("metrik", "Metrik"), ("log", "Log"), ("kapasite", "Kapasite"),
-                  ("takvim", "Takvim"), ("ufuk", "Ufuk"))], loc="lower center", bbox_to_anchor=(0.3, 1.12), ncol=5, frameon=False)
+                  ("takvim", "Takvim"), ("ufuk", "Ufuk"))], loc="lower center", bbox_to_anchor=(0.1, 1.12), ncol=5, frameon=False)
     fig.tight_layout()
     kaydet(fig, "ek_shap.png")
 
@@ -380,6 +380,91 @@ def ariza_araligi(M: dict) -> None:
         M[f"Uzak{ad}"] = num(float(average_precision_score(y[q], T[c].to_numpy()[q])), 2)
 
 
+def zayifliklar(M: dict, O: dict) -> None:
+    """Sentetik verinin gerçek platformlardan ayrıldığı noktalar (Sınırlılıklar'da kullanılır)."""
+    m = pd.read_csv(C.METRICS_CSV, parse_dates=["timestamp"]).set_index("timestamp")
+    e = pd.read_csv(C.EVENTS_CSV, parse_dates=["start", "end"])
+    a = e[e.kind.isin(C.FAIL_KINDS)].sort_values("start")
+    g = pd.read_csv(C.RAW_LOGS_CSV, parse_dates=["timestamp"])
+    ay = g.groupby(g.timestamp.dt.to_period("M")).size()
+    vm = m.vm_count.resample("MS").mean()
+    ara = (a.start - a.end.shift()).dt.total_seconds() / 3600
+    icinde = np.zeros(len(m), bool)
+    for b, s in zip(a.start, a.end):
+        icinde |= (m.index >= b.floor("h")) & (m.index <= s)
+    ilk = g.groupby("host").timestamp.min()
+    assert (ilk < m.index[0] + 31 * DAY).all(), "sunucuların hepsi ilk ayda görülmüyor; metni güncelleyin"
+    assert ara.min() > 0, "üst üste binen arıza var; metni güncelleyin"
+    x = {"log_ay_min": int(ay.min()), "log_ay_maks": int(ay.max()), "vm_kat": float(vm.iloc[-1] / vm.iloc[0]),
+         "ariza_gun": len(m) / 24 / len(a), "ariza_bosluk_min_saat": float(ara.min()), "sunucu": len(ilk)}
+    for r, (_, _, p) in C.RESOURCES.items():
+        x[f"doluluk_ariza_{r}"], x[f"doluluk_normal_{r}"] = float(m[p][icinde].mean()), float(m[p][~icinde].mean())
+        x[f"esik_ustu_gun_{r}"] = float((m[p].resample("D").max() >= C.THRESHOLDS[r]).mean())
+        M[f"EsikGunPayi{RN[r]}"] = "\\%" + num(100 * x[f"esik_ustu_gun_{r}"], 0)
+    O["veri_zayifliklari"] = x
+    M.update({"LogAyMin": num(x["log_ay_min"]), "LogAyMaks": num(x["log_ay_maks"]), "VmKat": num(x["vm_kat"], 1),
+              "ArizaGun": num(x["ariza_gun"], 0), "ArizaBosluk": num(np.floor(x["ariza_bosluk_min_saat"]), 0), "SunucuSayisi": str(len(ilk)),
+              "DolulukArizaVcpu": "\\%" + num(x["doluluk_ariza_vcpu"], 0), "DolulukNormalVcpu": "\\%" + num(x["doluluk_normal_vcpu"], 0)})
+
+
+def kullanim_hatasi(S: dict, M: dict, O: dict) -> None:
+    """Kayan başlangıçlı testte kullanım tahmininin MAE ve RMSE değerleri (kaynağın biriminde) ve naife karşı DM testleri."""
+    from cloudmon.ttt import H_USAGE, abs_err, load
+    blocks = {}
+    for r in C.RESOURCES:
+        K = S["kaynaklar"][r]
+        idx = pd.read_csv(C.STAGE3_DIR / f"ttt_baslangic_{r}.csv", parse_dates=["baslangic"])["baslangic"]
+        rows, b = [], 1 if r == "disk" else 0
+        for ad, (tur, isim) in {"Seçilen model": ("model", f"{C.FINAL_FAMILY}__{K['secilen_havuz']}"),
+                                T_AD[K["en_iyi_trend"]]: ("taban", K["en_iyi_trend"]), "ETS": ("taban", "ets"), "Naif": ("taban", "naif")}.items():
+            e = {h: abs_err(load(tur, isim, r)[0].reindex(idx), r, h).dropna() for h in H_USAGE}
+            mae, rm = [float(v.mean()) for v in e.values()], [float(np.sqrt((v ** 2).mean())) for v in e.values()]
+            O.setdefault("kullanim_hatasi", {}).setdefault(r, {})[ad] = {"mae": mae, "rmse": rm, "n": [len(v) for v in e.values()]}
+            rows.append(f"{ad} & " + " & ".join(num(v, b) for v in mae + rm))
+        blocks[r] = rows
+    yaz("kullanim_hatasi", rows_multirow(blocks))
+    P = [t["p_tek_yonlu"] for r in C.RESOURCES for t in S["testler"]["naife_karsi_dm"][r].values()]
+    M["NaifDmEnBuyuk"] = num(max(P), 3)
+
+
+def genisletme_notu(M: dict) -> None:
+    """Tabloların altına yazılan not: hangi dönemde hangi kaynağın kapasitesi genişletildi (yönerge 7)."""
+    ad, d = {"vCPU": "vCPU", "Bellek": "bellek", "Disk": "disk"}, {}
+    for s in (C.THESIS_GEN / "tablo_kapasite_degisimleri.tex").read_text(encoding="utf-8").splitlines():
+        if not s.startswith("%") and "&" in s:
+            h = [x.strip() for x in s.rstrip("\\ ").split("&")]
+            d.setdefault(h[4], {}).setdefault(ad[h[0]], []).append(h[1])
+    bas = pd.Timestamp(DONEM["2025 ikinci yarı"][0])
+    sec = lambda p: "; ".join(f"{k} " + ", ".join(v) for k, v in p.items() if v)  # noqa: E731
+    geri = {k: [t for p in d.values() for t in p.get(k, []) if pd.to_datetime(t, dayfirst=True) >= bas] for k in ad.values()}
+    M["GenNotDogr"] = f"Doğrulama dönemindeki kapasite genişletmeleri: {sec(d['Doğrulama'])}"
+    M["GenNotTest"] = f"Test dönemindeki kapasite genişletmeleri: {sec(d['Test'])}"
+    M["GenNotGeri"] = f"Değerlendirilen aralıktaki kapasite genişletmeleri: {sec(geri)}"
+
+
+def metin_ornekleri(S: dict, M: dict) -> None:
+    """Metinde tek tek anılan örnek tahminler."""
+    e = max((o for o in S["kaynaklar"]["vcpu"]["olaylar"] if o["once_gun"] == 1),
+            key=lambda o: o[f"{C.FINAL_FAMILY}_{S['kaynaklar']['vcpu']['secilen_havuz']}"])
+    M["HataliTarih"] = f"{pd.Timestamp(e['epizot']):%d.%m.%Y}"
+    M["HataliTahmin"] = num(e[f"{C.FINAL_FAMILY}_{S['kaynaklar']['vcpu']['secilen_havuz']}"], 0)
+    for r, g in (("disk", "2026-06-01"), ("vcpu", "2026-05-03")):
+        q = pd.read_csv(C.STAGE3_DIR / f"ttt_baslangic_{r}.csv", index_col="baslangic").loc[g]
+        k = next(s["girdi"]["kapasite"][r] for s in oku(C.LLM_DIR / "senaryolar.json")["senaryolar"]
+                 if s["girdi"]["kapasite_verisi_gunu"] == g)   # model karar günü yeniden eğitilmiştir (tablo_ek_ornek ile aynı)
+        M[f"OrnekTahmin{RN[r]}"] = num(k["tahmini_esige_kalan_gun"], 0)
+        M[f"OrnekGercek{RN[r]}"] = num(q["ttt"], 0)
+
+
+def surumler(M: dict) -> None:
+    import platform
+    from importlib.metadata import version
+    M["SurumPython"] = ".".join(platform.python_version_tuple()[:2])
+    for ad, p in (("Pandas", "pandas"), ("Sklearn", "scikit-learn"), ("Lgbm", "lightgbm"), ("Xgb", "xgboost"), ("Catboost", "catboost"),
+                  ("Statsmodels", "statsmodels"), ("Sksurv", "scikit-survival"), ("Drain", "drain3"), ("Shap", "shap"), ("Matplotlib", "matplotlib")):
+        M[f"Surum{ad}"] = version(p)
+
+
 def yapilandirma(S: dict) -> None:
     """Geriye dönük testte kullanılan nihai ayarlar."""
     ad = {"learning_rate": "öğrenme oranı", "l2_leaf_reg": "L2", "iterations": "ağaç", "depth": "derinlik"}
@@ -417,6 +502,11 @@ def main() -> None:
     ariza(M, O)
     tasarim(M)
     ariza_araligi(M)
+    zayifliklar(M, O)
+    genisletme_notu(M)
+    metin_ornekleri(S, M)
+    surumler(M)
+    kullanim_hatasi(S, M, O)
     yapilandirma(S)
     ekler()
     if (C.LLM_DIR / "degerlendirme.json").exists():

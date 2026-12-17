@@ -182,7 +182,7 @@ def figures(d: pd.DataFrame, t: pd.DataFrame, A: dict) -> list[str]:
     axes[3].legend(h_, l_, loc="center", fontsize=11, frameon=False)
     fig.tight_layout()
     p = C.FIGURES / "asama2_model_k.png"
-    duzenle(fig).savefig(p, dpi=200)
+    duzenle(fig).savefig(p, dpi=300)
     plt.close(fig)
     out.append(p.name)
     # 2) ufuk bazında: her kaynağın en iyi modeli vs taban çizgileri
@@ -207,7 +207,7 @@ def figures(d: pd.DataFrame, t: pd.DataFrame, A: dict) -> list[str]:
     axes[3].legend(h_, l_, loc="center", fontsize=11, frameon=False)
     fig.tight_layout()
     p = C.FIGURES / "asama2_ufuk.png"
-    duzenle(fig).savefig(p, dpi=200)
+    duzenle(fig).savefig(p, dpi=300)
     plt.close(fig)
     out.append(p.name)
     FIG_THESIS.mkdir(parents=True, exist_ok=True)

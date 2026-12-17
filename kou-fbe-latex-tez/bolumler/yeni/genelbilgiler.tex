@@ -7,7 +7,7 @@
 
 Bu bölümde tezde kullanılan kavramlar ve yöntemler tanıtılmakta, ardından ilgili çalışmalar özetlenerek tezin bu çalışmalar arasındaki yeri gösterilmektedir.
 Önce bulut altyapısında kapasite yönetimi ve izleme verisi, sonra zaman serisi tahmini, özellik seçimi, süre tahmini ve belirsizlik konuları ele alınmaktadır.
-Bölümün ikinci yarısı log analizi, arıza öngörüsü, açıklanabilirlik, büyük dil modelleri ve sentetik veriyle değerlendirme konularına ayrılmıştır.
+Bölümün ikinci yarısı log analizi, arıza öngörüsü, açıklanabilirlik ve büyük dil modelleri konularına ayrılmıştır.
 
 \section{Bulut Altyapısında Kapasite Yönetimi}
 \label{sec:g-bulut}
@@ -128,8 +128,8 @@ Eşiğe kalan sürenin bulunabilmesi için yalnızca ertesi gün değil, önüm�
 Bunun iki temel yolu vardır \parencite{bentaieb2012}.
 Özyinelemeli stratejide bir adımlık model kendi tahminlerini girdi alarak ilerler; tek bir model yeterlidir, ancak hatalar birikir.
 Doğrudan stratejide her ufuk için ayrı bir tahmin yapılır; hata birikmez, buna karşılık ufuklar arasında tutarlılık güvencesi yoktur.
-Bu tezde doğrudan strateji kullanılmış, ağaç modellerinde ufuk modele bir girdi olarak verilmiştir.
-Dikkat mekanizması kullanan derin ağlar da aynı işi tek modelle yapabilmektedir \parencite{lim2021}; ancak bu modeller çok sayıda seri ya da uzun bir geçmiş gerektirdiğinden, üç serinin ve yaklaşık bir yıllık günlük eğitim verisinin bulunduğu bu çalışmada kullanılmamıştır.
+Bu tezde doğrudan strateji kullanıldı, ağaç modellerinde ufuk modele bir girdi olarak verildi.
+Dikkat mekanizması kullanan derin ağlar da aynı işi tek modelle yapabilmektedir \parencite{lim2021}; ancak bu modeller çok sayıda seri ya da uzun bir geçmiş gerektirdiğinden, üç serinin ve yaklaşık bir yıllık günlük eğitim verisinin bulunduğu bu çalışmada kullanılmadı.
 
 \section{Özellik Kullanan Öğrenme Modelleri}
 \label{sec:g-modeller}
@@ -161,7 +161,7 @@ Gradyan artırmada ağaçlar sırayla eklenir ve her yeni ağaç, o ana kadarki 
 burada $f_m$ $m$. ağacı, $\nu$ ise öğrenme oranını göstermektedir.
 Denklem~(\ref{eq:g-artirma})'teki öğrenme oranı küçüldükçe daha çok ağaç gerekir, ancak aşırı öğrenme azalır.
 
-Tezde bu yaklaşımın üç yaygın uygulaması kullanılmıştır.
+Tezde bu yaklaşımın üç yaygın uygulaması kullanıldı.
 XGBoost, ağaçların karmaşıklığını cezalandırır ve eksik değerleri kendiliğinden işler \parencite{chen2016}.
 LightGBM, özellik değerlerini aralıklara bölerek ve ağacı yaprak öncelikli büyüterek eğitimi hızlandırır \parencite{ke2017}.
 CatBoost ise her gözlemin hata yönünü yalnızca kendisinden önce gelen gözlemlerle hesaplayan sıralı artırmayı önererek küçük veri kümelerinde görülen sapmayı azaltmayı amaçlar \parencite{prokhorenkova2018}.
@@ -179,7 +179,7 @@ Tezde düzey yerine günlük değişim hızının tahmin edilmesinin temel neden
 Filtre yöntemleri her özelliğin hedefle ilişkisini modelden bağımsız olarak ölçer; korelasyon ve karşılıklı bilgi \parencite{kraskov2004} bu gruptadır.
 Sarmalayıcı yöntemler farklı özellik kümeleriyle modeli tekrar tekrar eğitir; doğruluğu yüksek, hesaplama yükü ağırdır.
 Gömülü yöntemlerde ise seçim modelin eğitiminin bir parçasıdır; Lasso katsayıları ve ağaç önemleri buna örnektir.
-Bu tezde iki filtre ve iki gömülü yöntem karşılaştırılmıştır.
+Bu tezde iki filtre ve iki gömülü yöntem karşılaştırıldı.
 
 Seçimin hangi veriyle yapıldığı, hangi yöntemle yapıldığından daha önemli olabilir.
 Seçim bütün veri üzerinde yapılıp model sonra çapraz doğrulamayla değerlendirilirse hata olduğundan küçük görünür \parencite{ambroise2002}.
@@ -234,12 +234,12 @@ Konformal tahmin, herhangi bir modelin geçmiş hatalarından aralık üreten bi
 Model, eğitimde kullanılmamış $n$ gözlemde denenir, mutlak hatalar küçükten büyüğe sıralanır ve yaklaşık yüzde 80'lik sıradaki hata yeni tahminin iki yanına eklenir.
 Gözlemler değiştirilebilir olduğunda kapsama güvencesi modelden bağımsız olarak geçerlidir.
 Zaman serilerinde bu varsayım tam olarak sağlanmaz; verinin dağılımı değiştiğinde kapsama düşer ve bunu gidermeye yönelik uyarlamalar önerilmiştir \parencite{gibbs2021, stankeviciute2021}.
-Bu tezde bu nedenle kapsama varsayılmamış, ölçülmüştür.
+Bu tezde bu nedenle kapsama varsayılmadı, ölçüldü.
 
 Zaman serilerinde sık kullanılan ikinci araç blok bootstraptır \parencite{kunsch1989}.
 Sıradan bootstrap gözlemleri tek tek yeniden örnekler ve ardışık gözlemler arasındaki bağımlılığı bozar.
 Blok bootstrapta ise ardışık gözlemlerden oluşan bloklar birlikte örneklenir.
-Bu yöntem tezde hem trend yöntemlerinin aralıkları hem de iki yöntemin hataları arasındaki farkın anlamlılığı için kullanılmıştır.
+Bu yöntem tezde hem trend yöntemlerinin aralıkları hem de iki yöntemin hataları arasındaki farkın anlamlılığı için kullanıldı.
 İki tahmin yönteminin aynı ufuktaki hatalarını karşılaştırmak için yaygın test ise Diebold--Mariano testidir \parencite{diebold1995}; küçük örneklerde Harvey, Leybourne ve Newbold'un düzeltmesi önerilir \parencite{harvey1997}.
 
 \section{Log Analizi}
@@ -281,7 +281,7 @@ Beş derin öğrenme modelinin dört açık veri kümesinde yeniden incelendiği
 Zaman serisi anomalilerinde yaygın kullanılan veri kümelerinin de önemli kusurlar taşıdığı ve bildirilen ilerlemenin bir bölümünün yanıltıcı olabileceği ileri sürülmüştür \parencite{wu2021}.
 Derin öğrenmeyle log anomalisi alanının güncel bir derlemesi Landauer ve diğerlerinin çalışmasında bulunmaktadır \parencite{landauer2023}.
 
-Bu tezde derin diziler yerine şablon sayımlarına dayanan daha basit yöntemler kullanılmıştır.
+Bu tezde derin diziler yerine şablon sayımlarına dayanan daha basit yöntemler kullanıldı.
 Robust z-skor, bir saatteki sayımı önceki haftanın medyanı ve çeyrekler açıklığıyla karşılaştırır.
 Isolation Forest, rastgele bölmelerle kolayca ayrılabilen gözlemleri olağan dışı sayar \parencite{liu2008}.
 
@@ -355,22 +355,10 @@ RCACopilot ise önce olayla ilgili tanı bilgisini toplamakta, sonra dil modeliy
 Bu modellerin temel sorunu, akıcı ancak doğru olmayan içerik üretebilmeleridir.
 Bu duruma uydurma (hallucination) denir ve veriden metin üretme görevinde de görülür \parencite{ji2023}.
 Kapasite yönetiminde uydurma bir tarih ya da doluluk değeri yanlış bir satın alma kararına yol açabilir.
-Bu tezde risk iki yolla sınırlanmıştır: modele yalnızca yapılandırılmış bir girdi verilmiş ve çıktıdaki her sayı, tarih ve bileşen adı girdiyle otomatik olarak karşılaştırılmıştır.
+Bu tezde risk iki yolla sınırlandı: modele yalnızca yapılandırılmış bir girdi verildi ve çıktıdaki her sayı, tarih ve bileşen adı girdiyle otomatik olarak karşılaştırıldı.
 
 Aynı istemle tekrarlanan çağrıların farklı yanıtlar verebilmesi ikinci bir sorundur.
 İki öneri kümesinin benzerliği, ortak ögelerin sayısının bütün farklı ögelerin sayısına oranı olan Jaccard indeksiyle ölçülür \parencite{jaccard1912}.
-
-\section{Sentetik Veriyle Değerlendirme}
-\label{sec:g-sentetik}
-
-Bulut işletim verileri kurumsal gizlilik nedeniyle nadiren paylaşılır; paylaşılan kümelerde ise metrikler, loglar ve arıza kayıtları çoğunlukla bir arada bulunmaz.
-Bu durumda yöntemler, özellikleri tasarlanmış sentetik veriyle sınanabilir.
-Sentetik verinin üstünlüğü, veriye hangi ilişkilerin konduğunun kesin olarak bilinmesidir; böylece bir yöntemin var olan bir ilişkiyi bulup bulamadığı denetlenebilir.
-
-Aynı özellik temel sınırlılığı da belirler.
-Sentetik veride elde edilen başarı, ilişkinin gerçek sistemlerde var olduğunu göstermez; yalnızca böyle bir ilişki varsa yöntemin onu bulabildiğini gösterir.
-Veriyi tasarlayan ile yöntemi geliştiren aynı kişi olduğunda, verinin yöntemin güçlü yanlarına göre biçimlenmesi tehlikesi de vardır.
-Bu tehlikeye karşı bu tezde veri, modeller çalıştırılmadan dondurulmuş, yöntemi zorlaştıran unsurlar veriye bilerek eklenmiş ve hangi ilişkilerin tasarlandığı açıkça yazılmıştır (\autoref{sec:veri}).
 
 \section{İlgili Çalışmaların Karşılaştırması}
 \label{sec:g-ilgili}
@@ -398,7 +386,7 @@ Bu çalışmaların bu tezle ilişkisi \autoref{tab:g-ilgili}'de özetlenmektedi
         \textcite{lin2018} & Metrik ve olay & Düğüm arızası & Kapasite ve öneri katmanı yoktur \\
         \textcite{chen2019} & Uyarı sinyalleri & Kesinti öngörüsü & Kapasite ve öneri katmanı yoktur \\
         \textcite{ahmed2023}, \textcite{chen2024} & Olay metni ve tanı bilgisi & Kök neden ve giderme önerisi & Olaydan sonra çalışır, önceden tahmin içermez \\
-        Bu tez & Metrik, log ve olay & Eşiğe kalan süre, arıza öngörüsü ve öneri & Sentetik veriyle sınanmıştır \\
+        Bu tez & Metrik, log ve olay & Eşiğe kalan süre, arıza öngörüsü ve öneri & Üç bileşen aynı veri üzerinde birlikte ele alınır \\
         \hline
     \end{tabular}
 \end{table}
@@ -408,4 +396,4 @@ Birincisi, kapasite tahminleri çoğunlukla kullanımın kendisine odaklanmakta,
 İkincisi, loglar neredeyse yalnızca anomali ve arıza için kullanılmakta, kapasite tahminine katkıları sistematik olarak sınanmamaktadır.
 Üçüncüsü, tahmin, arıza öngörüsü ve öneri katmanları ayrı çalışmalarda incelenmektedir.
 Bu tez üç parçayı aynı veri üzerinde birleştirmekte ve her birini önceden yazılmış kurallarla basit yöntemlere karşı sınamaktadır.
-Bu değerlendirme, incelenen çalışmalarla sınırlıdır; yazının tamamını kapsayan sistematik bir tarama yapılmamıştır.
+Bu değerlendirme, incelenen çalışmalarla sınırlıdır; yazının tamamını kapsayan sistematik bir tarama yapılmadı.
