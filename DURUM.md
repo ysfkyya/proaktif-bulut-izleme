@@ -330,3 +330,4 @@ soru için aşağıdadır; sonuç ne çıkarsa çıksın "evet / hayır / kısme
 | Kapasite genişletme notları tablo altına, MAE/RMSE tablosu eklendi | Yönerge istiyor |
 | Yüzen öge oranları ayarlandı (134 → 131 sayfa) | Kontrol listesi: gereksiz boşluk bırakılmaz |
 | Ek denetleyicisinde "sekiz" ve "kırk" kuralları düzeltildi, parantezli denklem atıfları eklendi; `ek_duzelt.py` yazıldı | Denetleyici yanlış ekleri doğru sayıyordu |
+| Sonuçlar'da "önceki veri kümesi" cümlesi kendi başına anlaşılır yapıldı (ne olduğu + §3.1.3 ve §4.11 atfı); Giriş katkılarına §3.1.3 atfı (2026-12-17) | Kullanıcı: Sonuçlar'ı tek başına okuyan önceki kümeyi bilmiyor. "İlişkileri içermeyen" yerine "ilişkilerin zayıf olduğu" yazıldı, çünkü önceki kümede ilişkiler zayıftı, yok değildi |
